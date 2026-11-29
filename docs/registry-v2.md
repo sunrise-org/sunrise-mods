@@ -311,19 +311,19 @@ a reader applies `revoked` and each member's `fits` as it does for a project on 
 
 ### Download counts
 
-A project may carry `downloads`: the sum of GitHub's `download_count` for the `.smod` asset of each
-of its release rows. A collection may carry `downloads`, the number of times the collection itself
-was installed, and `counter`, the address a reader downloads once when a player installs the
-collection (`https://github.com/<registry>/releases/download/collection-installs/<collection>`).
-Installing a member on its own counts only towards that member, never the collection. The
-`collection counters` workflow uploads one small counter file per collection to the
-`collection-installs` pre-release of this repository.
+A project may carry `downloads`, the number of times players installed it, and `counter`, the
+address a reader downloads once when a player installs the project. A collection may carry the
+same two fields for installs of the collection itself; installing a member on its own counts only
+towards that member, never the collection. Each counter is a small file in this repository's
+`install-counters` pre-release, `project-<id>` or `collection-<id>`
+(`https://github.com/<registry>/releases/download/install-counters/<name>`), uploaded by the
+`install counters` workflow when a project or collection is added.
 
-`downloads.py` reads both from GitHub at each publish, listing every author repository's releases
-once, and the index generator copies them in (`index --downloads`). Neither is signed fact about a
-release, only a count: a project or collection GitHub could not be asked about leaves the fields
-out for that publish, and a publish never fails over a count. The registry's own downloads (the
-watcher's check and the judging job's) are counted too.
+Only readers installing for a player download counters, so a count is installs and never the
+registry's own downloads of the `.smod` (the watcher, the release check and the judging job).
+`downloads.py` reads the counters' download counts from the one release at each publish, and the
+index generator copies them in (`index --downloads`). They are counts, not signed facts about a
+release: a publish that cannot read them leaves the fields out, and never fails over a count.
 
 ### Reader rules
 
@@ -338,9 +338,9 @@ watcher's check and the judging job's) are counted too.
    raises `schema` and uses a new address.
 3. Refuse a serial lower than the last accepted serial. Do not use `generated` for rollback checks.
 4. Apply project and digest takedowns even if the listing or release is still present.
-5. Treat `downloads` as informational and absent as unknown, never zero. Download a collection's
-   `counter` only when the player installs that collection, and only when it is that collection's
-   `collection-installs` asset on github.com.
+5. Treat `downloads` as informational and absent as unknown, never zero. Download a project's or a
+   collection's `counter` once when the player installs that project or collection, and only when
+   it is that very project's or collection's `install-counters` asset on github.com.
 6. Use the release's exact fit list for the selected build. Do not infer compatibility from a version
    number or from the `sunrise` field alone.
 7. Treat `id` as the project identity, `slug` as the page address, and `mod` as a slot. No array order

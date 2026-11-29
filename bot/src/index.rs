@@ -9,20 +9,20 @@ use serde::{Deserialize, Serialize};
 use crate::{builds::Build, dependency, fit, registry::Registry, schema::*};
 use sunrise_mod_package::index::v2::collection::Member;
 
-/// How often each project and collection was downloaded, as `.github/registry-v2/downloads.py`
-/// writes it. An id it leaves out gets no `downloads` in the index.
+/// How often each project and collection was installed, as `.github/registry-v2/downloads.py`
+/// writes it from the `install-counters` release. An id it leaves out gets no `downloads`.
 #[derive(Default, Deserialize)]
 pub struct Downloads {
     #[serde(default)]
-    projects: BTreeMap<String, u64>,
+    projects: BTreeMap<String, Count>,
     #[serde(default)]
-    collections: BTreeMap<String, CollectionCount>,
+    collections: BTreeMap<String, Count>,
 }
 
-/// A collection's installs: its counter asset's download count, and the counter's address that
-/// the launcher downloads once per collection install.
+/// One counter: its download count, which is installs by players, and its address, which the
+/// launcher downloads once per install.
 #[derive(Deserialize)]
-struct CollectionCount {
+struct Count {
     installs: u64,
     counter: String,
 }
@@ -33,24 +33,31 @@ impl Downloads {
         serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))
     }
 
-    /// The collection's count and counter, when the counter is this registry's
-    /// `collection-installs` asset for exactly that collection.
-    fn collection(&self, id: &str) -> Option<(u64, &str)> {
-        let count = self.collections.get(id)?;
-        let url = count.counter.as_str();
-        let owned = url
-            .strip_prefix("https://github.com/")
-            .and_then(|rest| {
-                rest.strip_suffix(&format!("/releases/download/collection-installs/{id}"))
-            })
-            .is_some_and(|repository| {
-                repository.split('/').count() == 2
-                    && repository
-                        .bytes()
-                        .all(|b| b.is_ascii_alphanumeric() || b"/._-".contains(&b))
-            });
-        owned.then_some((count.installs, url))
+    fn project(&self, id: &str) -> Option<(u64, &str)> {
+        counted(self.projects.get(id)?, "project", id)
     }
+
+    fn collection(&self, id: &str) -> Option<(u64, &str)> {
+        counted(self.collections.get(id)?, "collection", id)
+    }
+}
+
+/// The count and counter, when the counter is this registry's `install-counters` asset for
+/// exactly this `kind` and `id` on github.com.
+fn counted<'a>(count: &'a Count, kind: &str, id: &str) -> Option<(u64, &'a str)> {
+    let url = count.counter.as_str();
+    let owned = url
+        .strip_prefix("https://github.com/")
+        .and_then(|rest| {
+            rest.strip_suffix(&format!("/releases/download/install-counters/{kind}-{id}"))
+        })
+        .is_some_and(|repository| {
+            repository.split('/').count() == 2
+                && repository
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"/._-".contains(&b))
+        });
+    owned.then_some((count.installs, url))
 }
 
 #[derive(Serialize)]
@@ -87,8 +94,12 @@ struct IndexProject<'a> {
     repository: IndexRepository<'a>,
     workflow: &'a Text,
     releases: Vec<IndexRelease<'a>>,
+    /// Installs by players, from the project's counter.
     #[serde(skip_serializing_if = "Option::is_none")]
     downloads: Option<u64>,
+    /// What the launcher downloads once when a player installs the project.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    counter: Option<&'a str>,
 }
 
 #[derive(Serialize)]
@@ -291,7 +302,8 @@ pub fn write(
                         }
                     })
                     .collect(),
-                downloads: downloads.projects.get(project.id.as_str()).copied(),
+                downloads: downloads.project(project.id.as_str()).map(|(n, _)| n),
+                counter: downloads.project(project.id.as_str()).map(|(_, url)| url),
             })
         })
         .collect::<io::Result<Vec<_>>>()?;
