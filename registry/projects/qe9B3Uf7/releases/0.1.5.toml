@@ -1,0 +1,24 @@
+version = "0.1.5"
+kind = "native-mod"
+tag = "butterflies/v0.1.5"
+published = "2026-12-03T11:17:49Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449407242
+
+[file]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/butterflies/v0.1.5/butterflies-0.1.5.smod"
+size = 105674
+sha256 = "aea69d1264c97ffbf1302b0726b42a52a5adc7f60535b6a75c1279d9ab13bbb2"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/butterflies/v0.1.5/butterflies-0.1.5.smod.sigstore.json"
+
+[page]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/butterflies/v0.1.5/butterflies-0.1.5.page.tar"
+size = 128512
+sha256 = "4c526fd2d78ac3af1a6dccb1b405cf2521b65c7553a0247089af83d3de622887"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/butterflies/v0.1.5/butterflies-0.1.5.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "creature"
+version = "^0.4.7"
+required = true
