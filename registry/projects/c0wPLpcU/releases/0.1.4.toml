@@ -1,0 +1,24 @@
+version = "0.1.4"
+kind = "native-mod"
+tag = "jellyfish/v0.1.4"
+published = "2026-12-03T11:18:45Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449407242
+
+[file]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/jellyfish/v0.1.4/jellyfish-0.1.4.smod"
+size = 167778
+sha256 = "6a8cb0cf17ceedea1d4eda79bf34fcf50ed74025b7b2870e0d0e2edfe79b6f11"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/jellyfish/v0.1.4/jellyfish-0.1.4.smod.sigstore.json"
+
+[page]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/jellyfish/v0.1.4/jellyfish-0.1.4.page.tar"
+size = 28672
+sha256 = "0e719fee6f8345046fc22709d01441b7c20920a91f52e87f3719698180bca686"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/jellyfish/v0.1.4/jellyfish-0.1.4.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "creature"
+version = "^0.4.7"
+required = true
