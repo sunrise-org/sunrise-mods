@@ -1,0 +1,67 @@
+name = "Sunny Evolution"
+summary = "Alpha for Dev 814d486 with energy vaults, stellar reactors, fusion crafting, modular gear, displacers and the Eclipse Warden."
+description = """
+**Alpha for Sunrise Dev 814d486.** Late-game technology for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3), in the spirit of
+Draconic Evolution. Sunny Evolution is a clean-room mod: its code was written from a description of how things behave,
+and none of the original's code was read or used. The art and sounds are Draconic Evolution's, by brandon3055 and
+contributors, under CC BY-NC-SA 4.0. See `NOTICE` and `CREDITS-ART.md`.
+
+What it adds:
+
+- **Solarium**: ore in all three dimensions and a four-tier material ladder (solarium, corona, radiant, eclipse) with cores and energy cells.
+- **Energy vault**: a multiblock battery from size 1 to 8, with stabilizers, pylons and a build guide that shows the missing blocks.
+- **Energy nodes**: relay, input/output and wireless nodes in three tiers, linked with the node linker. No cables needed.
+- **Fusion crafting**: a fusion core with injectors in four tiers. The ingredients fly into the core.
+- **Stellar reactor**: turns radiant solarium into eclipse matter and huge amounts of energy. If the containment field fails while it's hot, it explodes.
+- **Modular tools and armour**: each has a module grid (speed, damage, area, shields, flight, auto-feed, magnets and more), configured in its own screen.
+- **Displacers**: personal teleporters with a named location list, a pedestal, and portals.
+- **Eclipse Isle**: a floating isle in the End, guarded by the Eclipse Warden and its fourteen crystals.
+- **Machines and devices**: a combustion generator, mob grinder, steady spawner, solarium chest, enchant extractor, entity sensors, flow gates, rain sensor, signal dial, sky controller, charging station, item magnets and bottled souls.
+- **Field guide**: GuideME pages in English, Spanish and German. The multiblocks are shown formed and the fusion craft is animated. Press W over an item, or use the Field Guide item.
+
+The server checks every click, and everything is saved with the world.
+
+Known limitations in this alpha:
+
+- **The Eclipse Warden** completed summoning and defeat on Dev 814d486. An administrator using `/setblock` to remove
+  the centre crystal during an active fight can disrupt the encounter.
+- **The chestpiece slot for modular armour** (a Curios-style extra slot) waits for Sunrise's built-in equivalent
+  (sunrise#1033). The chestpiece works in the normal armour slot.
+- **Windows native builds** on the tested public launcher omitted `sunrise_controllers`, `sunrise_video_plus` and
+  `geckolib`. The verified workaround restores those three folders from the matching public Dev's
+  `sunrise-native-mods/` into an isolated copy of the generated native build. A normal launcher install still needs verification.
+
+On Dev 814d486, the Windows test fixture with 46 idle Sunny Evolution blocks averaged 1.50 ms per client frame and
+3.56 ms per server tick. The same fixture without the mod averaged 0.60 ms per frame and 2.67 ms per tick.
+The observed increases of 0.91 ms per frame and 0.90 ms per tick exceed the 0.10 ms targets. The traces include engine
+rendering and block-entity work. The fly-through captures did not isolate the mod's contribution to individual hitches.
+
+Idle machines sleep until something changes.
+"""
+authors = [
+    "Joeypc6",
+    "Art and sounds: brandon3055 and contributors (CC BY-NC-SA 4.0)",
+]
+license = "LicenseRef-PolyForm-Shield-1.0.0-Sunrise AND CC-BY-NC-SA-4.0"
+icon = "icon.png"
+categories = []
+
+[[screenshots]]
+path = "stellar-reactor-dev-preview.png"
+caption = "A running stellar reactor on the Dev 814d486 test build."
+
+[[screenshots]]
+path = "1-energy-vault-guide.jpg"
+caption = "A formed energy vault with its stabilizers and pylon in the field guide."
+
+[[screenshots]]
+path = "3-fusion-crafting-guide.jpg"
+caption = "Fusion crafting in the field guide."
+
+[[screenshots]]
+path = "eclipse-isle-crystal-dev-preview.png"
+caption = "The Eclipse Isle’s central crystal on the Dev 814d486 test build."
+
+[[screenshots]]
+path = "warden-crystal-cage-dev-preview.png"
+caption = "A shielded Warden crystal during the Eclipse Warden fight on the Dev 814d486 test build."

@@ -1,0 +1,9 @@
+id = "0NwJHcGf"
+slug = "sunnyevolution"
+mod = "sunnyevolution"
+kind = "native-mod"
+owners = ["Joeypc6"]
+repository = 1478815663
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-03"

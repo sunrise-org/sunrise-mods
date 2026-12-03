@@ -1,0 +1,24 @@
+version = "0.1.0-alpha.2"
+kind = "native-mod"
+tag = "v0.1.0-alpha.2"
+published = "2026-12-03T13:37:05Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1478815663
+
+[file]
+url = "https://github.com/Joeypc6/SunnyEvolution-Sunrise/releases/download/v0.1.0-alpha.2/sunnyevolution-0.1.0-alpha.2.smod"
+size = 11024227
+sha256 = "64f903ca453650b386ba4c7e9fce048ac0870682cd4e47c0f34963d2703f69c9"
+attestation = "https://github.com/Joeypc6/SunnyEvolution-Sunrise/releases/download/v0.1.0-alpha.2/sunnyevolution-0.1.0-alpha.2.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/SunnyEvolution-Sunrise/releases/download/v0.1.0-alpha.2/sunnyevolution-0.1.0-alpha.2.page.tar"
+size = 5276160
+sha256 = "bdcaf2e93665df61e1b74b3d60c102dd00de81cb142ec612cbcb59fc2139c18f"
+attestation = "https://github.com/Joeypc6/SunnyEvolution-Sunrise/releases/download/v0.1.0-alpha.2/sunnyevolution-0.1.0-alpha.2.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false
