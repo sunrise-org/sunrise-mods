@@ -1,0 +1,24 @@
+version = "0.1.7"
+kind = "native-mod"
+tag = "fairies/v0.1.7"
+published = "2026-12-03T11:18:22Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449407242
+
+[file]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/fairies/v0.1.7/fairies-0.1.7.smod"
+size = 263625
+sha256 = "7ace0d23c87b70ddad68e0bfbbf6866f53c4ca7427cb62cdfde735f1355db884"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/fairies/v0.1.7/fairies-0.1.7.smod.sigstore.json"
+
+[page]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/fairies/v0.1.7/fairies-0.1.7.page.tar"
+size = 105984
+sha256 = "b7b0cb6fdd788aeddd41cd86f36e5c30388db28652a9d71ec759ed89b827e62a"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/fairies/v0.1.7/fairies-0.1.7.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "creature"
+version = "^0.4.7"
+required = true
