@@ -1,0 +1,24 @@
+version = "3.3.8-alpha.1"
+kind = "native-mod"
+tag = "v3.3.8-alpha.1"
+published = "2026-12-03T12:29:23Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1482102876
+
+[file]
+url = "https://github.com/Joeypc6/BloodMagic-Sunrise/releases/download/v3.3.8-alpha.1/bloodmagic-3.3.8-alpha.1.smod"
+size = 3106108
+sha256 = "bb5ded6384d7523e69d8c552578815b036fd7043fbda24e507ef00068c1a42b3"
+attestation = "https://github.com/Joeypc6/BloodMagic-Sunrise/releases/download/v3.3.8-alpha.1/bloodmagic-3.3.8-alpha.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/BloodMagic-Sunrise/releases/download/v3.3.8-alpha.1/bloodmagic-3.3.8-alpha.1.page.tar"
+size = 873472
+sha256 = "45a7da898b54496ec556855780d09101cce622b7b29c6a6206fa3557574dc50e"
+attestation = "https://github.com/Joeypc6/BloodMagic-Sunrise/releases/download/v3.3.8-alpha.1/bloodmagic-3.3.8-alpha.1.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false

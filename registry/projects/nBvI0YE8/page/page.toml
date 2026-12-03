@@ -1,0 +1,45 @@
+name = "Blood Magic"
+summary = "First public alpha: Blood Magic on Sunrise. Sacrifice, the Blood Altar, sigils, rituals, demon will, alchemy and Living Armour."
+description = """
+**First public alpha.** Built for Sunrise Dev 814d486 (Minecraft Java 26.3). The port has the playable systems below and several known gaps.
+
+A port of [Blood Magic](https://github.com/WayofTime/BloodMagic) by WayofTime and contributors to [Sunrise](https://playsunrise.net) (Minecraft Java 26.3). One native mod on Sunrise's mod API: the code is a rewrite, checked against the original 1.20.1 release; the textures, models, sounds, recipes, language files and guide text are the original mod's ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). See `NOTICE` for credits and changes.
+
+What it has:
+
+- The Blood Altar with its runes and six tiers, the Sacrificial Knife and the Dagger of Sacrifice, blood orbs and the Soul Network, incense and the Incense Altar.
+- Sigils: Divination, Seer's, Water, Lava, Air, Void, Green Grove, Fast Miner, Magnetism, Frost, Blood Lamp, Suppression, Holding, Teleposition.
+- Arcane Ashes and the alchemy arrays (crafting, binding, movement, updraft, spike, bounce, day and night).
+- The Alchemy Table, the Hellfire Forge, the Alchemical Reaction Chamber (with its tools and the ore-processing chain), alchemy flasks and Blood Magic's potion effects, anointments, explosive charges.
+- 28 rituals (Living Armour's Evolve, Upgrade Remove and Downgrade among them) with the Ritual Diviner and the Ritual Tinkerer, demon will in rituals.
+- Demon will: souls, tartaric gems, the will aura, crystals, the Demon Crucible, Crystallizer and Pylon, the sentient tools (sword, axe, pickaxe, shovel, scythe) and the will gauge.
+- Living Armour with its upgrades and downgrades, upgrade tomes; the Tome of Peritia (stored experience).
+- Item routing (nodes, the Node Router, exact, tag, mod and enchantment filters), the Teleposer, the demon dungeon's decorative blocks, the Weak and Strong Tau.
+- The HUD (altar and incense readouts, the Holding sigil's bar) and, with the `guideme` library, the W guide (Blood Magic's book as 200+ short pages).
+
+Known gaps in this alpha:
+
+- The Blood Altar comparator stayed unpowered with bloodstone beneath the altar in testing.
+- The demon dungeons and meteors aren't generated; the dungeon, meteor and crafting rituals aren't ported.
+- Routing's composite filter and the beams drawn between linked nodes aren't in yet.
+- Living Armour: the trainer, the Elytra upgrade and the jump bonuses aren't in yet.
+- The HUD editor (moving the HUD's elements) isn't in yet.
+- Throwing daggers, mimic blocks, the dungeon keys and anointed explosive charges aren't in yet.
+- The Lava Crystal isn't a furnace fuel (Sunrise has no fuel hook yet).
+- No JEI integration yet; no `/bloodmagic` commands; the config file's values are the defaults, compiled in.
+
+Performance on Sunrise Dev 814d486 with 18 ticking Blood Magic blocks: two paired runs averaged about 0.104 ms added client CPU time per frame and 0.160 ms added block-entity time per server tick. Both averages exceeded the 0.1 ms targets in this scene.
+"""
+authors = [
+    "Sunrise port: Joeypc6",
+    "WayofTime",
+]
+license = "CC-BY-4.0"
+homepage = "https://joeypc6.github.io/BloodMagic-Sunrise/"
+issues = "https://github.com/Joeypc6/BloodMagic-Sunrise/issues"
+icon = "icon.png"
+categories = ["magic"]
+
+[[screenshots]]
+path = "blood-altar.png"
+caption = "A Blank Slate floating over a filled Blood Altar after crafting, captured on Sunrise Dev 814d486."
