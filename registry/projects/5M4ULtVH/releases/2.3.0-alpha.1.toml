@@ -1,0 +1,24 @@
+version = "2.3.0-alpha.1"
+kind = "native-mod"
+tag = "v2.3.0-alpha.1"
+published = "2026-12-03T12:34:25Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1482111617
+
+[file]
+url = "https://github.com/Joeypc6/StorageDrawers-Sunrise/releases/download/v2.3.0-alpha.1/storagedrawers-2.3.0-alpha.1.smod"
+size = 991313
+sha256 = "eb33cccefa8d247454ebb45a48a58edff2bace3839d1d6f79c517daf0ecc220c"
+attestation = "https://github.com/Joeypc6/StorageDrawers-Sunrise/releases/download/v2.3.0-alpha.1/storagedrawers-2.3.0-alpha.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/StorageDrawers-Sunrise/releases/download/v2.3.0-alpha.1/storagedrawers-2.3.0-alpha.1.page.tar"
+size = 498176
+sha256 = "3c4f2e6e5e4d041847e89775287708b7fa2b2b231609312e099ea977b08dbfb5"
+attestation = "https://github.com/Joeypc6/StorageDrawers-Sunrise/releases/download/v2.3.0-alpha.1/storagedrawers-2.3.0-alpha.1.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false

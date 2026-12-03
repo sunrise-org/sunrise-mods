@@ -1,0 +1,50 @@
+name = "Storage Drawers"
+summary = "Storage Drawers alpha for Sunrise Dev 814d486, with compacting drawers, controllers, trim, framed drawers and upgrades."
+description = """
+Compartmental storage. Each drawer slot holds many stacks of a single item, shown on the drawer's front.
+
+This first public alpha targets Sunrise Dev `dev-2026-12-02-814d486` (Minecraft 26.3).
+
+A port of the GTNH 1.7.10 fork of [Storage Drawers](https://github.com/GTNewHorizons/StorageDrawers) (Justin Aquadro, GTNH Team) to [Sunrise](https://playsunrise.net) (Minecraft Java 26.3). One native mod on Sunrise's mod API: the code is a rewrite, checked against the 2.3.0-GTNH source; the textures and language files are the original mod's. LGPL-3.0-or-later, see `LICENSE` and `NOTICE`.
+
+What it does:
+
+- Drawers in six woods: full 1x1, 1x2 and 2x2, and half-depth 1x2 and 2x2 (32, 16, 8, 8 and 4 stacks per slot).
+- Right-click the front to put in what you hold, twice quickly to put in every matching stack you carry. Left-click to take one item, sneak and left-click to take a stack.
+- The compacting drawer links blocks, ingots and nuggets (or any 3x3 / 2x2 compression from the crafting recipes) in one pool.
+- The controller feeds a whole wall of drawers: right-click its front to store into the drawers that hold the item; hoppers and pipes reach every drawer through it or a controller slave.
+- Upgrades: storage (iron to tanzanite, x2 to x34), status, void, creative storage and vending, redstone (combined, max, min) and downgrade; up to five per drawer, by right-click or in the drawer's screen (sneak and right-click with an empty hand).
+- Keys: lock (keeps a slot's item when empty), concealment, quantify (shows counts) and personal; packing tape seals a drawer so it breaks with its contents.
+- Trim and framed drawers: the framing table makes framed drawers and trim in any full block's materials.
+- The optional W guide covers every block and item in English plus nine translations. The combined build with GuideME is pending verification on this Dev because the launcher rejected the linked build.
+
+Differences from the original:
+
+- Ordinary upgrade clicks work. Dragging a stack across multiple Upgrades slots does not distribute it. [Sunrise #8000](https://github.com/sunrise-org/sunrise/issues/8000).
+- Framed drawer *items* show the plain (unframed) look in inventories until Sunrise can retexture an item per stack ([sunrise#5951](https://github.com/sunrise-org/sunrise/issues/5951)). Placed framed drawers show their materials.
+- The quantify key's counts don't fade with distance (the drawer fronts are cached for performance).
+- No ore-dictionary item conversion (26.3 has none), and no add-on wood packs or integrations for other 1.7.10 mods.
+
+Performance on Sunrise Dev 814d486:
+
+- On a Core i9-10850K and RTX 5070 Ti, a matched 32-drawer test added about 0.115 ms of client CPU time per frame at idle and while walking past four feeding hoppers.
+- The server's block-entity pass added about 0.001 ms per tick at idle and 0.132 ms while the hoppers were active. Whole-tick wall time increased by about 0.111 ms at idle and 0.257 ms with transfers. Client CPU time and active hopper processing exceeded the 0.1 ms budget.
+"""
+authors = [
+    "Sunrise port: Joeypc6",
+    "Justin Aquadro (jaquadro)",
+    "GTNH Team",
+]
+license = "LGPL-3.0-or-later"
+homepage = "https://joeypc6.github.io/StorageDrawers-Sunrise/"
+issues = "https://github.com/Joeypc6/StorageDrawers-Sunrise/issues"
+icon = "icon.png"
+categories = ["storage"]
+
+[[screenshots]]
+path = "upgrades.png"
+caption = "A placed 2×2 drawer with its five upgrade slots and an installed iron storage upgrade."
+
+[[screenshots]]
+path = "framing-table.png"
+caption = "The Framing Table has slots for a drawer and its side, trim, and front materials."

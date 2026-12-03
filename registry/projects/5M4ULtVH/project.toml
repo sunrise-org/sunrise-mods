@@ -1,0 +1,9 @@
+id = "5M4ULtVH"
+slug = "storagedrawers"
+mod = "storagedrawers"
+kind = "native-mod"
+owners = ["Joeypc6"]
+repository = 1482111617
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-03"
