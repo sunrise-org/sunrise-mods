@@ -1,7 +1,7 @@
 name = "Sunny Lyrics"
-summary = "Early Access: the synced lyrics of the song you're listening to, on your HUD and in the world."
+summary = "Alpha: synced lyrics from the song you are listening to, on your HUD and in the world."
 description = """
-**Early Access.** Sunny Lyrics shows the synced lyrics of the song you're listening to, line by line, on your HUD and floating in the world around you, for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3).
+**0.1.1 alpha.1** targets Sunrise Dev `814d486`. Sunny Lyrics shows the synced lyrics of the song you're listening to, line by line, on your HUD and floating in the world around you, for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3).
 
 What it does:
 
@@ -12,9 +12,9 @@ What it does:
 - Listening parties over LAN or a server: members get the host's song and lyrics in sync; co-hosts and host handover.
 - Mutes the game's own music while a song plays. Lyrics panel on `;`, settings in Options > Mods, a W guide page in 8 languages.
 
-Performance: by default the lyrics show on the HUD in the Classic style, the lightest setup. Lyrics cost nothing when hidden (about 0.004 ms a frame). While they show, the game lays out every letter again each frame, so long lines cost more: about 0.05 to 0.1 ms a frame on the HUD, and up to 0.3 ms more with lyrics in the world, more for Arabic. The fix needs a Sunrise feature to keep laid-out text between frames ([sunrise#7264](https://github.com/sunrise-org/sunrise/issues/7264)); until then, in a big modpack keep Classic on the HUD.
+One matched Windows run at 120 FPS added 0.204 ms to client tick plus render while idle and 0.146 ms while walking and turning. Integrated server mean tick time increased by 0.038 ms idle and 0.141 ms walking. Both client results and the walking server result exceeded the 0.1 ms budget. The run did not establish which hitches came from Sunny Lyrics.
 
-Still to test (why it's Early Access): the Spotify party player (a member's own Spotify following the host, with their own Spotify app id), Kopuz, and Linux.
+Album cover upload and the combined W-guide check with GuideME remain unverified. Launcher 1.3.11 rejected the current GuideME package in combined builds. Spotify party playback, Kopuz, and Linux gameplay also remain unverified.
 
 An original mod by Joeypc6, designed clean-room from a one-line public description. Cat art by xmilon (Sunrise team), used with permission.
 """
@@ -44,3 +44,19 @@ caption = "Turkish lyrics in a karaoke style."
 [[screenshots]]
 path = "4-panel.jpg"
 caption = "The Lyrics panel: now playing, controls, sync and the source."
+
+[[screenshots]]
+path = "5-hud-settings-preview.png"
+caption = "HUD layout, line count and position settings with two cat coats from an unreleased development preview."
+
+[[screenshots]]
+path = "6-english-hud.jpg"
+caption = "0.1.1 prerelease: English lyrics from a local file on the karaoke HUD."
+
+[[screenshots]]
+path = "7-english-scene.jpg"
+caption = "0.1.1 prerelease: English lyrics from a local file in Scene mode and on the HUD."
+
+[[screenshots]]
+path = "8-cat-reaction.png"
+caption = "0.1.1 prerelease: the right panel cat turns toward the player after a click."
