@@ -3,7 +3,7 @@ summary = "A desert vulture you tame with raw chicken, saddle and fly like a pla
 description = """
 > **Beta.** Played and tested in single player; multiplayer and balance come later. Reports are welcome on the [issues](https://github.com/EAnathos/sunrise-creatures/issues).
 
-A mod of the [Sunrise Creatures](https://github.com/EAnathos/sunrise-creatures/blob/vulture/v0.2.6/README.md) series: a desert vulture you tame with raw chicken, saddle and fly like
+A mod of the [Sunrise Creatures](https://github.com/EAnathos/sunrise-creatures/blob/vulture/v0.2.7/README.md) series: a desert vulture you tame with raw chicken, saddle and fly like
 a plane, with two chests and talons. **Requires** [Sunrise Creatures](https://playsunrise.net/mods/creature), the series' library.
 
 ## Finding one
@@ -27,7 +27,7 @@ Its owner's right-click:
 - rotten flesh makes two grown vultures want a baby, which takes after both parents;
 - anything else: sit or follow.
 
-**Sneak + right-click** opens its screen: the saddle, sit / follow, and the chests' slots.
+**Sneak + right-click** opens its screen: the saddle, sit / follow, and the chests' slots. The library's **whistle** (G) also tells it to sit, wander about or follow you, one at a time or all of them.
 
 ## Flying
 
@@ -42,7 +42,7 @@ It always flies forward and goes where you look, banking into its turns.
 | W | Flap, up to cruising speed |
 | (nothing) | Glide, slowly losing height |
 | S | Brake; on the ground, back up slowly |
-| R | Talons: catch the small creature below, let it go |
+| R ("Special ability" in Controls) | Talons: catch the small creature below, let it go |
 | Sneak on the ground | Get off |
 
 ## Credits

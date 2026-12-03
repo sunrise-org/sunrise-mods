@@ -1,0 +1,24 @@
+version = "0.2.7"
+kind = "native-mod"
+tag = "vulture/v0.2.7"
+published = "2026-12-03T11:20:22Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449407242
+
+[file]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/vulture/v0.2.7/vulture-0.2.7.smod"
+size = 283805
+sha256 = "03ae3bea04f2b7f96eaa8bfa719855d3f467345c95f053f2002b21a07c0b6314"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/vulture/v0.2.7/vulture-0.2.7.smod.sigstore.json"
+
+[page]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/vulture/v0.2.7/vulture-0.2.7.page.tar"
+size = 137216
+sha256 = "04af04bba649e7775825cb3e1df9179cf4663c8c445cce78d01d4aec5b5e4b12"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/vulture/v0.2.7/vulture-0.2.7.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "creature"
+version = "^0.4.7"
+required = true
