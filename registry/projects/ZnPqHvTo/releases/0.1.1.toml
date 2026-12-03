@@ -1,0 +1,24 @@
+version = "0.1.1"
+kind = "native-mod"
+tag = "elephant/v0.1.1"
+published = "2026-12-03T11:18:11Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449407242
+
+[file]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/elephant/v0.1.1/elephant-0.1.1.smod"
+size = 258705
+sha256 = "d6b4fd53c2b40de1a8a3ce554e936e75d2b1fec83bd3f3ad1a30398fc24074de"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/elephant/v0.1.1/elephant-0.1.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/elephant/v0.1.1/elephant-0.1.1.page.tar"
+size = 234496
+sha256 = "5a95922cd42272de171a29b65faf3931347b62c6b9b5a96512f9e84c0c28c5af"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/elephant/v0.1.1/elephant-0.1.1.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "creature"
+version = "^0.4.7"
+required = true

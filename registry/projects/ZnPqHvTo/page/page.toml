@@ -3,7 +3,7 @@ summary = "A savanna elephant to tame with sugar cane, ride with a friend, load 
 description = """
 > **Beta.** Played and tested in single player; multiplayer and balance come later. Reports are welcome on the [issues](https://github.com/EAnathos/sunrise-creatures/issues).
 
-A mod of the [Sunrise Creatures](https://github.com/EAnathos/sunrise-creatures/blob/elephant/v0.1.0/README.md) series: a savanna elephant, five blocks tall, to tame, ride with a
+A mod of the [Sunrise Creatures](https://github.com/EAnathos/sunrise-creatures/blob/elephant/v0.1.1/README.md) series: a savanna elephant, five blocks tall, to tame, ride with a
 friend, load with chests, breed and raise. **Requires** [Sunrise Creatures](https://playsunrise.net/mods/creature), the
 series' library.
 
@@ -18,11 +18,12 @@ throws you back, then lets you go. Each has its own health and pace.
 ## Taming and riding
 
 - **Taming**: throw sugar cane near a wild elephant. It walks to it and eats it; each piece has a one in four chance to
-  tame it for you. Tamed, it follows you on foot or stays where you tell it (an empty-handed right-click), and never
+  tame it for you. Tamed, it follows you on foot or stays where you tell it (an empty-handed right-click; the library's **whistle**, G, can also send it wandering), and never
   despawns. A hay bale heals it.
 - **Riding**: give it a saddle; it wears a woven blanket you can dye with any dye. Right-click to get on: you ride in
-  front and steer it where you look; a friend can sit behind you. In deep water it swims with its head out and its
-  riders fall off, as from a horse.
+  front and steer it where you look; a friend can sit behind you. Press R ("Special ability" in Controls) and it
+  charges forward, trumpeting, striking and throwing back the first creature in its way (once every few seconds). In
+  deep water it swims with its head out and its riders fall off, as from a horse.
 - **Chests**: give it two chests at once and it carries them on a flank, 54 slots a side, 108 in all. Sneak and
   right-click to open its screen: its saddle, staying or following, and a chest per side (click to open that side,
   shift-click to take the chests off with what they hold).
