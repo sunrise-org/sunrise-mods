@@ -1,0 +1,47 @@
+name = "Iron Chests"
+summary = "Alpha for Sunrise Dev 814d486 with eleven chest tiers, in-place upgrades and visible crystal-chest contents."
+description = """
+Iron Chests adds bigger chests and upgrades that preserve their contents when you apply them in place.
+
+**Version 7.0.0-alpha.1** targets Minecraft 26.3 on Sunrise Dev `dev-2026-12-02-814d486`. The standalone suite passed 68 of 69 checks. A focused DirtChest retest confirmed it dropped one chest and no guide book. Save/reload passed all six checks.
+
+The first Windows performance comparison measured an additional 0.262 ms of client CPU time per frame and 0.241 ms per server tick in an idle 12-chest stockroom. The walk-and-open route measured 1.285 ms and 0.675 ms respectively. Normal-play p99 wall frame time rose by 1.565 ms. The offscreen frame cap shifted between 60 and 30 FPS and the route windows differed in length, so those timings are provisional and the hitch has not been attributed to the mod. The 0.1 ms budgets remain unverified.
+
+A port of [Iron Chests](https://github.com/GTNewHorizons/ironchest) (cpw; GT: New Horizons' 1.7.10 fork, version 7.0) to [Sunrise](https://playsunrise.net) (Minecraft Java 26.3). One native mod on Sunrise's mod API: the code is a rewrite of the Java mod; the textures and language files are the original mod's. GPL-3.0, as the original; see `LICENSE` and `NOTICE`.
+
+What it has:
+
+- Eleven chests: Copper (45 slots), Iron (54), Steel and Silver (72), Gold (81), Diamond, Crystal and Obsidian (108), Netherite and Dark Steel (135), and the DirtChest 9000 (one stack of dirt, with its guide book).
+- Each with its own screen, sized to fit, as in Java.
+- Seventeen upgrades: use one on a chest (or a vanilla chest, for the wood ones) and it becomes the next tier in place, keeping its contents and facing.
+- The crystal chest shows its eight biggest stacks inside it (turning as in the original with `transparentRenderSpin = true`).
+- Obsidian and Netherite chests are blast proof.
+- The chest's lid opens while anyone has it open, with the chest's sounds; a solid block or a sitting cat on top keeps it shut.
+- Hoppers, pipes and comparators work with every chest.
+- The Java mod's recipes; steel, silver and dark steel come from other mods (`c:ingots/steel`, `c:ingots/silver`, `c:ingots/dark_steel`).
+- The Java mod's options in `config/ironchest.toml`.
+- English and German guide pages are included. In-game W access requires GuideME compatible with this Dev build. Published GuideME 0.1.5 is incompatible with 814d486, so W access remains unverified for this alpha.
+"""
+authors = [
+    "Sunrise port: Joeypc6",
+    "cpw",
+    "Alkalus",
+    "GTNewHorizons",
+]
+license = "GPL-3.0-only"
+homepage = "https://github.com/Joeypc6/IronChests-Sunrise"
+issues = "https://github.com/Joeypc6/IronChests-Sunrise/issues"
+icon = "icon.png"
+categories = ["storage"]
+
+[[screenshots]]
+path = "chest-tiers.png"
+caption = "All eleven chest tiers and their capacities, assembled from individual in-game captures on Dev 814d486."
+
+[[screenshots]]
+path = "chest-lineup.jpg"
+caption = "All eleven chests placed together in the Sunrise Dev 814d486 display world."
+
+[[screenshots]]
+path = "crystal-chest.jpg"
+caption = "The Crystal Chest displays its stored items through the case in Sunrise Dev 814d486."

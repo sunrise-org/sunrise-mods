@@ -1,0 +1,9 @@
+id = "1s3Kg5b7"
+slug = "ironchest-1s3kg5b7"
+mod = "ironchest"
+kind = "native-mod"
+owners = ["Joeypc6"]
+repository = 1482096865
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-03"
