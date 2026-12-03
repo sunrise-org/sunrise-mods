@@ -1,0 +1,24 @@
+version = "0.1.2"
+kind = "native-mod"
+tag = "toucan/v0.1.2"
+published = "2026-12-03T11:20:07Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449407242
+
+[file]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/toucan/v0.1.2/toucan-0.1.2.smod"
+size = 205234
+sha256 = "374e1c264c57879575add34f9983e464685033d78afdd839ab5a4d65c15d8c26"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/toucan/v0.1.2/toucan-0.1.2.smod.sigstore.json"
+
+[page]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/toucan/v0.1.2/toucan-0.1.2.page.tar"
+size = 200192
+sha256 = "4f451f0ebb2592d176440b6befb3d52cade7b8ccfb3f09028313f43e45b3b1ad"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/toucan/v0.1.2/toucan-0.1.2.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "creature"
+version = "^0.4.7"
+required = true
