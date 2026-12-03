@@ -1,0 +1,24 @@
+version = "1.0.0-alpha.1"
+kind = "native-mod"
+tag = "v1.0.0-alpha.1"
+published = "2026-12-03T13:32:31Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1482137325
+
+[file]
+url = "https://github.com/Joeypc6/Ztones-Sunrise/releases/download/v1.0.0-alpha.1/ztones-1.0.0-alpha.1.smod"
+size = 2810980
+sha256 = "a18fbda4c17688a567e1f2108607f92cdf4d49429716303b214a8fda1e0a1569"
+attestation = "https://github.com/Joeypc6/Ztones-Sunrise/releases/download/v1.0.0-alpha.1/ztones-1.0.0-alpha.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/Ztones-Sunrise/releases/download/v1.0.0-alpha.1/ztones-1.0.0-alpha.1.page.tar"
+size = 1169920
+sha256 = "d82663cdd5b3c9250df14771e4301c9d2b90ad2e36d1600498a79529a2fa5581"
+attestation = "https://github.com/Joeypc6/Ztones-Sunrise/releases/download/v1.0.0-alpha.1/ztones-1.0.0-alpha.1.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false

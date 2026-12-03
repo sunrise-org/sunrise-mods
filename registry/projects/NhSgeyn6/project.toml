@@ -1,0 +1,9 @@
+id = "NhSgeyn6"
+slug = "ztones"
+mod = "ztones"
+kind = "native-mod"
+owners = ["Joeypc6"]
+repository = 1482137325
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-03"

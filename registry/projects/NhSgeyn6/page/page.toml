@@ -1,0 +1,46 @@
+name = "Ztones"
+summary = "36 decorative stones in 16 patterns each, flat lamps, a booster pad, garden soil and a pocket crafting table."
+description = """
+Ztones: 36 kinds of decorative stone, each in 16 patterns (576 blocks), from the classic 1.7.10 mod.
+
+This alpha targets Sunrise Dev 814d486 (Minecraft 26.3). Garden Soil supports wheat and saplings. Sugar cane, cactus and bamboo still depend on Sunrise #7250. The optional GuideME integration is unverified on this build. The mob-spawn test was inconclusive because neither test room spawned mobs.
+
+Across three matched Windows runs, the active server averaged 0.108 ms/tick above control, slightly over the 0.1 ms budget. Mean active client CPU time was 0.038 ms/frame above control without tracing. With tracing, mean render-thread CPU time was 0.662 ms/frame above control. The 1 ms hitch target remains unverified. The longest active CPU frame was 7.30 ms with Ztones and 6.55 ms in control across the runs. The test did not isolate the source of the spikes or the server overage.
+
+A port of [Ztones](https://www.curseforge.com/minecraft/mc-mods/ztones) (riciJak), from GT: New Horizons' rewrite [Ztones-Unofficial](https://github.com/GTNewHorizons/Ztones-Unofficial) (OneEyeMaker, MIT), to [Sunrise](https://playsunrise.net) (Minecraft Java 26.3). One native mod on Sunrise's mod API: the code is a rewrite of the Java mod; MIT. The textures are new art made for this port (not from Ztones), so the original's look is kept in colour and spirit, not pixel for pixel. See `LICENSE` and `NOTICE`.
+
+What it has:
+
+- 36 decorative stones in 16 variants each: Agon, Azur, Bitt, Cray, Fort, Glaxx (see-through), Iszm, Jelt, Korp, Kryp, Lair, Lave, Mint, Myst, Reds, Reed, Roen, Sols, Sync, Tank, Test, Tile, Vect, Vena, Zane, Zech, Zest, Zeta, Zion, Zkul, Zoea, Zome, Zone, Zorg, Ztyl and Zyth. They declare a no-spawn rule.
+- Change a stack's variant with Left Ctrl + mouse wheel, or pick one by crafting it with the Ofanix.
+- Aurora, Garden Soil, three Flat Lamps (light 15 panels for floors, walls and ceilings) and the Booster pad (Speed IV and a push).
+- Tools: Diamond Zane (pickaxe, shovel and axe in one), Splat Axe (kills slimes at a hit), Terrain Eater (places torches), Totem Tool (turns ore into its block), and the Ofanix (endless cobblestone and a pocket crafting table).
+- Mini Coal and Mini Charcoal (fuel for one item) and the MSG Pill.
+- The tools are found in dungeon, mineshaft, temple and village chests.
+- English and Chinese, and a W guide (with the `guideme` library) with a page for every block and item.
+
+Differences from the original:
+
+- Each variant is a block of its own (26.3 has no metadata). MAPPING.md lists every 1.7.10 id.
+- No Chisel integration and no config file: the original's defaults are used.
+- New textures and a vanilla booster sound (the original art is all rights reserved).
+- Sugar cane, cactus and bamboo need Sunrise's fix sunrise-org/sunrise#7250 to grow on Garden Soil without water or sand.
+"""
+authors = [
+    "Joeypc6",
+    "OneEyeMaker",
+    "riciJak",
+]
+license = "MIT"
+homepage = "https://github.com/Joeypc6/Ztones-Sunrise"
+issues = "https://github.com/Joeypc6/Ztones-Sunrise/issues"
+icon = "icon.png"
+categories = ["decoration"]
+
+[[screenshots]]
+path = "glaxx.png"
+caption = "Translucent Glaxx blocks beside blue patterned stone and colored masonry."
+
+[[screenshots]]
+path = "flat-lamps.png"
+caption = "Three wall-mounted Flat Lamp variants and a lit panel on an Aurora block."
