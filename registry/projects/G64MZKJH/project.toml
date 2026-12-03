@@ -1,0 +1,9 @@
+id = "G64MZKJH"
+slug = "backpack"
+mod = "backpack"
+kind = "native-mod"
+owners = ["Joeypc6"]
+repository = 1482103634
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-03"

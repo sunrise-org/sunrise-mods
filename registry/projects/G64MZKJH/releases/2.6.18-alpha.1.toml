@@ -1,0 +1,24 @@
+version = "2.6.18-alpha.1"
+kind = "native-mod"
+tag = "v2.6.18-alpha.1"
+published = "2026-12-03T13:36:41Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1482103634
+
+[file]
+url = "https://github.com/Joeypc6/Backpack-Sunrise/releases/download/v2.6.18-alpha.1/backpack-2.6.18-alpha.1.smod"
+size = 3306900
+sha256 = "07e91afc122fb1f219f567aad88181797bc089ac07dc856fb5f8a4506e56bbcb"
+attestation = "https://github.com/Joeypc6/Backpack-Sunrise/releases/download/v2.6.18-alpha.1/backpack-2.6.18-alpha.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/Backpack-Sunrise/releases/download/v2.6.18-alpha.1/backpack-2.6.18-alpha.1.page.tar"
+size = 3032576
+sha256 = "f095e970dbf4acab35addd82a4f62baea15412bd0f2e8935d57008ea2ec595a7"
+attestation = "https://github.com/Joeypc6/Backpack-Sunrise/releases/download/v2.6.18-alpha.1/backpack-2.6.18-alpha.1.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false
