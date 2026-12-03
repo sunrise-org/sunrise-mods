@@ -33,16 +33,16 @@ categories = ["decoration"]
 
 [[screenshots]]
 path = "1-signs.jpg"
-caption = "Wall signs: hazard symbols, voltage tiers, first aid, fire extinguisher, exit, arrows, numbers and letters."
+caption = "Wall signs for electrical hazards, voltage tiers, first aid and exits above yellow floor arrows. Captured on Dev 814d486."
 
 [[screenshots]]
 path = "2-floor.jpg"
-caption = "Floor markings: a yellow lane with a T crossing and arrows, white lanes, hazard lines, signs and letters."
+caption = "Yellow floor lines and arrows, white lanes, black-and-white hazard stripes and lettering. Captured on Dev 814d486."
 
 [[screenshots]]
 path = "3-guide.jpg"
-caption = "The W guide (with GuideME): a page for every group of markings."
+caption = "The W guide with GuideME, captured on v0.4.0."
 
 [[screenshots]]
 path = "4-stonecutter.jpg"
-caption = "The stonecutter turns any floor marking into any other floor marking, and the same for wall markings."
+caption = "Stonecutter showing alternate floor-marking patterns, captured on v0.4.0."

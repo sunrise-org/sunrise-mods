@@ -1,0 +1,24 @@
+version = "0.4.1-alpha.1"
+kind = "native-mod"
+tag = "v0.4.1-alpha.1"
+published = "2026-12-03T12:26:03Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1476404367
+
+[file]
+url = "https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/download/v0.4.1-alpha.1/modernmarkings-0.4.1-alpha.1.smod"
+size = 2350493
+sha256 = "a1af5cb8f1fac81a214e6ad997e665e9d027930d5aa56cbfea5b495684f758b5"
+attestation = "https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/download/v0.4.1-alpha.1/modernmarkings-0.4.1-alpha.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/download/v0.4.1-alpha.1/modernmarkings-0.4.1-alpha.1.page.tar"
+size = 1098240
+sha256 = "6cb9e9cf9900874cfc942177c527100e294697efb1e6c6b2cb82e812feccba98"
+attestation = "https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/download/v0.4.1-alpha.1/modernmarkings-0.4.1-alpha.1.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false
