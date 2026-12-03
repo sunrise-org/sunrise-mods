@@ -1,0 +1,24 @@
+version = "0.1.5"
+kind = "native-mod"
+tag = "flying_fish/v0.1.5"
+published = "2026-12-03T11:18:44Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449407242
+
+[file]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/flying_fish/v0.1.5/flying_fish-0.1.5.smod"
+size = 200430
+sha256 = "883a53412301e1577dd71de40660fbb0a916303a0791aa31850443f0aa8a08b8"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/flying_fish/v0.1.5/flying_fish-0.1.5.smod.sigstore.json"
+
+[page]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/flying_fish/v0.1.5/flying_fish-0.1.5.page.tar"
+size = 80896
+sha256 = "12736898ce89a6f3201cc96385198e730983827952dac84e74ec4e7cc227bf84"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/flying_fish/v0.1.5/flying_fish-0.1.5.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "creature"
+version = "^0.4.7"
+required = true
