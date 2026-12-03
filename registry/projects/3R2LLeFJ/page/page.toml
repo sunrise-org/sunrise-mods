@@ -1,0 +1,21 @@
+name = "Strangely Charming"
+summary = "Learn 26 runic glyphs, build the Grand Gate, and explore five biomes in the Outerlands."
+description = """
+Discover a rune circle and try a pearl against a carved capstone. Keep a journal of your discoveries, take quests from Loremasters, and use what you learn to build the Grand Gate. Across the Outerlands, look for buried vaults, legendary treasure, and a way home.
+
+Back in the Overworld, use the Kiln and Table Saw for building materials and personalize items at the Writing Desk. Strangely Charming runs as a native mod on the matching stock Sunrise build specified by the release.
+"""
+authors = ["EvanderFox"]
+license = "MIT AND CC-BY-NC-ND-4.0 AND CC0-1.0 AND LicenseRef-Sunrise"
+homepage = "https://evander.wtf/sc/"
+issues = "https://github.com/rewenx/strangely-charming/issues"
+icon = "icon.png"
+categories = ["adventure"]
+
+[[screenshots]]
+path = "runic-research.png"
+caption = "Following the glyphs in the Strangely Charming Journal."
+
+[[screenshots]]
+path = "outerlands.png"
+caption = "Briar Fields in the Outerlands."

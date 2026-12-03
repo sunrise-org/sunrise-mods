@@ -1,0 +1,9 @@
+id = "3R2LLeFJ"
+slug = "strangely_charming"
+mod = "strangely_charming"
+kind = "native-mod"
+owners = ["rewenx"]
+repository = 1449679895
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-03"
