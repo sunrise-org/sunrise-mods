@@ -1,0 +1,24 @@
+version = "0.1.3"
+kind = "native-mod"
+tag = "phasmids/v0.1.3"
+published = "2026-12-03T11:19:11Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449407242
+
+[file]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/phasmids/v0.1.3/phasmids-0.1.3.smod"
+size = 85290
+sha256 = "a76f00a3134004952038ba84fbc12d938ea90279527fc08613615f6c56ac1eab"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/phasmids/v0.1.3/phasmids-0.1.3.smod.sigstore.json"
+
+[page]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/phasmids/v0.1.3/phasmids-0.1.3.page.tar"
+size = 146432
+sha256 = "28dd30af360ccb07a98b54133417eb262e99f02b653e59ffa2cfceff14b0927a"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/phasmids/v0.1.3/phasmids-0.1.3.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "creature"
+version = "^0.4.7"
+required = true
