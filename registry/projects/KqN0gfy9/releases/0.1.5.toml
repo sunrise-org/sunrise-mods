@@ -1,0 +1,24 @@
+version = "0.1.5"
+kind = "native-mod"
+tag = "fireflies/v0.1.5"
+published = "2026-12-03T11:18:28Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449407242
+
+[file]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/fireflies/v0.1.5/fireflies-0.1.5.smod"
+size = 63281
+sha256 = "71534640642956a9d6c7ba9aac5b775ce91544920155c412636f5a65d00a188e"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/fireflies/v0.1.5/fireflies-0.1.5.smod.sigstore.json"
+
+[page]
+url = "https://github.com/EAnathos/sunrise-creatures/releases/download/fireflies/v0.1.5/fireflies-0.1.5.page.tar"
+size = 33280
+sha256 = "ba56cc62775908b6dcfdaab01839036d0397b23a252cef7d7b5db4b10de1c80a"
+attestation = "https://github.com/EAnathos/sunrise-creatures/releases/download/fireflies/v0.1.5/fireflies-0.1.5.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "creature"
+version = "^0.4.7"
+required = true
