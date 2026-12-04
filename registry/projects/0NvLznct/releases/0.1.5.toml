@@ -1,0 +1,20 @@
+version = "0.1.5"
+kind = "native-mod"
+tag = "v0.1.5"
+published = "2026-12-04T16:38:17Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1467385590
+dependencies = []
+
+[file]
+url = "https://github.com/Flo-bot-png/chunksmith-bridge/releases/download/v0.1.5/chunksmith_bridge-0.1.5.smod"
+size = 202423
+sha256 = "dc7ecd59af450bc965536eb32b0628c1098f57a3457dff4c55da9c3899fa670d"
+attestation = "https://github.com/Flo-bot-png/chunksmith-bridge/releases/download/v0.1.5/chunksmith_bridge-0.1.5.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Flo-bot-png/chunksmith-bridge/releases/download/v0.1.5/chunksmith_bridge-0.1.5.page.tar"
+size = 3633664
+sha256 = "a858e2e68b00ed7090bc06e1ce1bcf2e46d5aca42d0711ee52debbce6bb63792"
+attestation = "https://github.com/Flo-bot-png/chunksmith-bridge/releases/download/v0.1.5/chunksmith_bridge-0.1.5.page.tar.sigstore.json"
