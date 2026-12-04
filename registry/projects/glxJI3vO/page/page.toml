@@ -1,14 +1,14 @@
 name = "Sunrise Tweaks"
-summary = "A click menu of small client tweaks: Auto Tool, Autoclicker, Auto Eat, Fullbright, Light Overlay, Free Look and more."
+summary = "A click menu of small client tweaks: Auto Tool, Autoclicker, Auto Eat, Light Overlay, Free Look and more."
 description = """
 Press **Right Shift** to open a click menu with one panel per category. Left-click a module to turn it on or off, right-click it for its settings, and set any module's key right there.
 
 **Overlays**
 - **Light Overlay:** marks spots where mobs can spawn (red: always, yellow: only at night).
-- **Fullbright:** everything bright, even in caves and at night.
-- **No Darkness:** no dimming and no fog from the Darkness effect.
-- **No Pumpkin:** no pumpkin blur while you wear a carved pumpkin.
-- **Weather:** your own weather (clear, rain or thunder), only for you.
+- **Fullbright:** paused on this Sunrise build (the game no longer lets mods change it); back when it does.
+- **No Darkness:** no fog from the Darkness effect (its dimming is paused on this Sunrise build).
+- **No Pumpkin:** paused on this Sunrise build.
+- **Weather:** paused on this Sunrise build.
 
 **Automation**
 - **Auto Tool:** switches to the fastest fitting tool while you mine, and can spare tools that are almost broken.

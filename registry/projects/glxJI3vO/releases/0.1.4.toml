@@ -1,0 +1,20 @@
+version = "0.1.4"
+kind = "native-mod"
+tag = "v0.1.4"
+published = "2026-12-04T16:38:18Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1465959272
+dependencies = []
+
+[file]
+url = "https://github.com/Flo-bot-png/sunrise-tweaks/releases/download/v0.1.4/sunrise_tweaks-0.1.4.smod"
+size = 48021
+sha256 = "e438196ca27f155379f47906a40b39840748de96f1070507ea0d67465587bc04"
+attestation = "https://github.com/Flo-bot-png/sunrise-tweaks/releases/download/v0.1.4/sunrise_tweaks-0.1.4.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Flo-bot-png/sunrise-tweaks/releases/download/v0.1.4/sunrise_tweaks-0.1.4.page.tar"
+size = 1760256
+sha256 = "3f7916bb1d3a2a45372348d5f727d4cd15328f338e8b48a9c5f6008403de099f"
+attestation = "https://github.com/Flo-bot-png/sunrise-tweaks/releases/download/v0.1.4/sunrise_tweaks-0.1.4.page.tar.sigstore.json"
