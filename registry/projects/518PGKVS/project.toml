@@ -1,0 +1,9 @@
+id = "518PGKVS"
+slug = "universal_viewer"
+mod = "universal_viewer"
+kind = "native-mod"
+owners = ["Aiken1609"]
+repository = 1480159493
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-04"

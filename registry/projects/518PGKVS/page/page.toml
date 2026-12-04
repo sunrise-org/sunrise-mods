@@ -1,0 +1,44 @@
+name = "Universal Viewer"
+summary = "See inside maps, shulker boxes, bundles and your ender chest without opening them."
+description = """
+Universal Viewer shows what is inside the items you carry, right in your inventory and in any container screen.
+
+- **Maps:** the map picture on its slot icon, and a larger framed map in the tooltip (64, 96 or 128 px) with its ID, scale and lock status. Works on any server, even one without the mod.
+- **Shulker boxes and bundles:** hold **Shift** to see the contents as a grid, or **Alt** for a list sorted by count. Press **Ctrl** to lock the panel on screen.
+- **Ender chest memory:** the ender chest item shows what was inside the last time you opened one, per world and per server.
+- **Search:** a search box above container screens outlines matching slots and dims the rest, looking up to three levels deep (a bundle inside a shulker box).
+- **Rebindable keys** in Controls, and settings in the mod menu.
+
+Client side only: it joins servers that don't have it. English and Indonesian translations included.
+"""
+authors = ["Aiken1609"]
+license = "MIT"
+icon = "icon.png"
+categories = [
+    "utility",
+    "storage",
+]
+
+[[screenshots]]
+path = "1.png"
+caption = "Map pictures on chest slots, and the map tooltip with its ID, scale and lock status."
+
+[[screenshots]]
+path = "5.png"
+caption = "The map tooltip in a server menu; the server's own lines, such as prices, still show."
+
+[[screenshots]]
+path = "2.png"
+caption = "Hold Shift to see a shulker box or bundle as a grid."
+
+[[screenshots]]
+path = "6.png"
+caption = "Hold Alt to see the contents as a list, largest stacks first."
+
+[[screenshots]]
+path = "3.png"
+caption = "The ender chest item shows what was inside the last time you opened one."
+
+[[screenshots]]
+path = "4.png"
+caption = "The search box outlines matching slots and dims the rest."
