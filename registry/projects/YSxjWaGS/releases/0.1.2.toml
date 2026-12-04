@@ -1,0 +1,20 @@
+version = "0.1.2"
+kind = "native-mod"
+tag = "v0.1.2"
+published = "2026-12-04T14:01:23Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1469102490
+dependencies = []
+
+[file]
+url = "https://github.com/mathewneves/sunny-ultimine/releases/download/v0.1.2/sunny_ultimine-0.1.2.smod"
+size = 372269
+sha256 = "1b66cd830f4a1beed027fcf962677746c21f4a5c61dfb12f43a4bed0f37e8c59"
+attestation = "https://github.com/mathewneves/sunny-ultimine/releases/download/v0.1.2/sunny_ultimine-0.1.2.smod.sigstore.json"
+
+[page]
+url = "https://github.com/mathewneves/sunny-ultimine/releases/download/v0.1.2/sunny_ultimine-0.1.2.page.tar"
+size = 417792
+sha256 = "c7039fdf75a6072d64dc3f95f332e95e287d15b975f8a027976eae7714c0714f"
+attestation = "https://github.com/mathewneves/sunny-ultimine/releases/download/v0.1.2/sunny_ultimine-0.1.2.page.tar.sigstore.json"
