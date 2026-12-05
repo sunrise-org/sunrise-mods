@@ -1,0 +1,29 @@
+version = "26.3.17"
+kind = "native-mod"
+tag = "v26.3.17"
+published = "2026-12-05T14:01:07Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1463888576
+
+[file]
+url = "https://github.com/Joeypc6/Jade-Sunrise/releases/download/v26.3.17/jade-26.3.17.smod"
+size = 1295449
+sha256 = "79e7ff801bdf1c1993689fcb025bf528a47d0ff8e61a5267522911fcc079250f"
+attestation = "https://github.com/Joeypc6/Jade-Sunrise/releases/download/v26.3.17/jade-26.3.17.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/Jade-Sunrise/releases/download/v26.3.17/jade-26.3.17.page.tar"
+size = 727040
+sha256 = "ed051e8d04975fe973fa91e2ac2d9e9a54b4d6172f0b76942a5929377f5c48ed"
+attestation = "https://github.com/Joeypc6/Jade-Sunrise/releases/download/v26.3.17/jade-26.3.17.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false
+
+[[dependencies]]
+mod = "jei"
+version = "^26.3"
+required = false
