@@ -1,0 +1,39 @@
+version = "4.4.19"
+kind = "native-mod"
+tag = "v4.4.19"
+published = "2026-12-05T12:57:55Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1462487877
+
+[file]
+url = "https://github.com/Joeypc6/IronFurnaces-Sunrise/releases/download/v4.4.19/ironfurnaces-4.4.19.smod"
+size = 5513946
+sha256 = "d1ded23582840305de4929a9a33f13ae2781d65be59d1d4eb00eb81189798876"
+attestation = "https://github.com/Joeypc6/IronFurnaces-Sunrise/releases/download/v4.4.19/ironfurnaces-4.4.19.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/IronFurnaces-Sunrise/releases/download/v4.4.19/ironfurnaces-4.4.19.page.tar"
+size = 828928
+sha256 = "bbd3043b2f6a4b0ae57da0628e8f5ca42130969fccada3bd5c77914a4ab0131c"
+attestation = "https://github.com/Joeypc6/IronFurnaces-Sunrise/releases/download/v4.4.19/ironfurnaces-4.4.19.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "ae2"
+version = "^15.4.13"
+required = false
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false
+
+[[dependencies]]
+mod = "jei"
+version = "^26.3"
+required = false
+
+[[dependencies]]
+mod = "machine_work"
+version = "^0.1"
+required = false
