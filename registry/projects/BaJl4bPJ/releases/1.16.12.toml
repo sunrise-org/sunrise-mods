@@ -1,0 +1,24 @@
+version = "1.16.12"
+kind = "native-mod"
+tag = "v1.16.12"
+published = "2026-12-05T13:13:17Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1474217872
+
+[file]
+url = "https://github.com/Joeypc6/Elevator-Sunrise/releases/download/v1.16.12/elevatorid-1.16.12.smod"
+size = 580426
+sha256 = "a17c74111e4a3e30300f0623590234856004a312d83ff2829af30b50f8e47f6d"
+attestation = "https://github.com/Joeypc6/Elevator-Sunrise/releases/download/v1.16.12/elevatorid-1.16.12.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/Elevator-Sunrise/releases/download/v1.16.12/elevatorid-1.16.12.page.tar"
+size = 155136
+sha256 = "367f366386d2b2f0eb6bcbc36c89d80a849b8e1882961d3de868729e1a5cda7c"
+attestation = "https://github.com/Joeypc6/Elevator-Sunrise/releases/download/v1.16.12/elevatorid-1.16.12.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false
