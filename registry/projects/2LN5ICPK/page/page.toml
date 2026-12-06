@@ -1,0 +1,35 @@
+name = "ChopPop"
+summary = "Break one block and every connected block of the same kind comes with it."
+description = """
+ChopPop breaks the block you mined together with every connected block of the same kind, so a vein, a wall of glass or a whole tree comes down in one action.
+
+### What it does
+
+- Follows the block you broke through all 26 neighbours (faces, edges and corners) and collects matching blocks, up to the limit you set.
+- Logs in `#minecraft:logs` use a separate tree search, so diagonal trunks, acacia and large trees work too.
+- Every chained block goes through the normal player break flow: tools, durability, enchantments, loot, experience, statistics and protection mods behave as usual.
+- Drops and experience merge at the block you broke; container contents stay where the container was.
+- Hold the activation key to see the chain outline before you break. A harvest check hides the preview when your held item cannot collect the target; creative mode is exempt.
+
+### Good to know
+
+- Ordinary blocks and logs have separate limits: 64 blocks and 1024 logs by default.
+- Over the log limit, the chain is cancelled and the origin breaks normally. A chunk that is not loaded cancels the chain and leaves the origin intact.
+- A Sunrise client needs ChopPop on both sides, because the server refuses mismatched mods. A vanilla client can still join and chains by sneaking.
+- Works with [LeafPop](https://github.com/lete114/LeafPop) for the leaves.
+
+Settings are in **Options > Mods > ChopPop > Config**; the activation key is under **Options > Controls**.
+"""
+authors = ["lete114"]
+license = "MIT"
+homepage = "https://github.com/lete114/ChopPop"
+issues = "https://github.com/lete114/ChopPop/issues"
+icon = "icon.png"
+categories = [
+    "game-mechanics",
+    "utility",
+]
+
+[[screenshots]]
+path = "chain-preview.png"
+caption = "The chain outline while the activation key is held"
