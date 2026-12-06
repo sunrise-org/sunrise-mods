@@ -1,0 +1,9 @@
+id = "2LN5ICPK"
+slug = "lete114_chop_pop"
+mod = "lete114_chop_pop"
+kind = "native-mod"
+owners = ["lete114"]
+repository = 1485752322
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-06"
