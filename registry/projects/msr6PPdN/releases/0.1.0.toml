@@ -1,0 +1,20 @@
+version = "0.1.0"
+kind = "native-mod"
+tag = "v0.1.0"
+published = "2026-12-06T14:41:04Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1485752228
+dependencies = []
+
+[file]
+url = "https://github.com/lete114/LeafPop/releases/download/v0.1.0/lete114_leaf_pop-0.1.0.smod"
+size = 142790
+sha256 = "21fe787bdff2a0b27cdee05de31977fd6ee2c2e71b54881898e5151b99049f13"
+attestation = "https://github.com/lete114/LeafPop/releases/download/v0.1.0/lete114_leaf_pop-0.1.0.smod.sigstore.json"
+
+[page]
+url = "https://github.com/lete114/LeafPop/releases/download/v0.1.0/lete114_leaf_pop-0.1.0.page.tar"
+size = 646656
+sha256 = "eb6ebe58e6d44e6d810c055f0b6f62139d395c39ad4c040d98d5ebc6bd4f95f6"
+attestation = "https://github.com/lete114/LeafPop/releases/download/v0.1.0/lete114_leaf_pop-0.1.0.page.tar.sigstore.json"

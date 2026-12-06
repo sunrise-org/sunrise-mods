@@ -1,0 +1,38 @@
+name = "LeafPop"
+summary = "Fell a tree and the leaves that lost their log fall away in a few quick batches."
+description = """
+LeafPop is a small quality-of-life mod for [Sunrise](https://playsunrise.net). When a player fells a tree, the leaves that can no longer reach a log disappear in a few quick batches instead of waiting for vanilla's random ticks.
+
+### What it does
+
+- Watches for a player breaking a log, or any other block that counts as leaf support.
+- After a short delay it scans the area and picks out the natural leaves that have lost every nearby log.
+- Queues them with a random delay and clears a few per tick, so the crown comes down quickly but not all at once.
+- Keeps every leaf that still has a log nearby, including one from a neighbouring tree.
+- Never loads terrain to finish the job; leaves in unloaded chunks are left alone.
+
+### Good to know
+
+- Player-placed leaves (`persistent = true`) are never touched.
+- Vanilla random ticks keep running. With `randomTickSpeed = 0`, forced decay is off as well.
+- Works on its own or together with [ChopPop](https://github.com/lete114/ChopPop), which breaks the logs.
+
+The delay (10 ticks by default) and the decay speed (12 leaves per tick) are in **Options > Mods > LeafPop > Config**.
+"""
+authors = ["lete114"]
+license = "MIT"
+homepage = "https://github.com/lete114/LeafPop"
+issues = "https://github.com/lete114/LeafPop/issues"
+icon = "icon.png"
+categories = [
+    "game-mechanics",
+    "utility",
+]
+
+[[screenshots]]
+path = "after-chopping.png"
+caption = "Right after the trunk is broken: the crown is still full"
+
+[[screenshots]]
+path = "leaves-decaying.png"
+caption = "Two seconds later: the leaves are thinning out"

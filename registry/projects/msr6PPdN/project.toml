@@ -1,0 +1,9 @@
+id = "msr6PPdN"
+slug = "lete114_leaf_pop"
+mod = "lete114_leaf_pop"
+kind = "native-mod"
+owners = ["lete114"]
+repository = 1485752228
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-06"
