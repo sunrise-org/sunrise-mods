@@ -20,8 +20,9 @@ Differences from the original, each waiting on a piece of Sunrise's mod API:
 - On a server without Jade, entities show no overlay; with Jade on the server every line shows (sunrise-org/sunrise#4741, #5321, #5498).
 - Dropped items don't show their own tooltip lines (sunrise-org/sunrise#5332).
 - Narrate is silent while the Narrator option is "Chat only" (sunrise-org/sunrise#5496).
+- Show Recipes and Show Uses wait on Sunrise's native build turning on the built-in JEI's optional feature (sunrise-org/sunrise#8081).
 
-Not done yet in the port: the full provider API for other mods, the interactive pin screen, Save & Quit and Cancel in the config screens (which page their rows until sunrise-org/sunrise#7273), and REI and Polydex compatibility (recipe lookup works through JEI). The README lists them all.
+The config screens (with Save & Quit and Cancel), the `/jadec pin` screen and the provider API for other mods are in. Polydex and RRV compatibility is not included (neither mod is on Sunrise). The README and PARITY.md list the details.
 """
 authors = [
     "Sunrise port: Joeypc6",
