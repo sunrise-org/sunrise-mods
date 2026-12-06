@@ -1,0 +1,20 @@
+version = "0.1.9"
+kind = "native-mod"
+tag = "v0.1.9"
+published = "2026-12-06T01:38:32Z"
+sunrise = "dev-2026-11-26-ba1f24e"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1463524125
+dependencies = []
+
+[file]
+url = "https://github.com/GeorgeDev22/sunrise-motion-blur/releases/download/v0.1.9/motion_blur-0.1.9.smod"
+size = 45383
+sha256 = "31ce2ab371f4eaf5042eb7a685251d98ff6703d79a972b47064196714b7c8346"
+attestation = "https://github.com/GeorgeDev22/sunrise-motion-blur/releases/download/v0.1.9/motion_blur-0.1.9.smod.sigstore.json"
+
+[page]
+url = "https://github.com/GeorgeDev22/sunrise-motion-blur/releases/download/v0.1.9/motion_blur-0.1.9.page.tar"
+size = 379904
+sha256 = "b84b1679d16e54f47ca92a2436ea4b2ec211764c59e2d819f9607aaaefbc93d7"
+attestation = "https://github.com/GeorgeDev22/sunrise-motion-blur/releases/download/v0.1.9/motion_blur-0.1.9.page.tar.sigstore.json"
