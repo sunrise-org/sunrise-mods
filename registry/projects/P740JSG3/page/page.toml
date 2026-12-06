@@ -1,13 +1,14 @@
 name = "Sunny Lyrics"
-summary = "Alpha: synced lyrics from the song you are listening to, on your HUD and in the world."
+summary = "Synced lyrics from the song you are listening to, on your HUD and in the world."
 description = """
-**0.1.1 alpha.1** targets Sunrise Dev `814d486`. Sunny Lyrics shows the synced lyrics of the song you're listening to, line by line, on your HUD and floating in the world around you, for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3).
+**0.1.1** targets Sunrise Dev `814d486`. Sunny Lyrics shows the synced lyrics of the song you're listening to, line by line, on your HUD and floating in the world around you, for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3).
 
 What it does:
 
 - Finds the song through your system's media controls (Windows; Linux with `playerctl`): Spotify, browsers and other players. On macOS there is no song detection yet.
 - Looks the lyrics up on [LRCLIB](https://lrclib.net) while you play, or uses your own `.lrc` files in `config/sunnylyrics/lyrics/`. It ships no lyrics and keeps found ones in memory only. Only the song's title, artist, album and length are sent, to LRCLIB, and you can turn that off.
-- Karaoke styles, the Card and Compact layouts, a now-playing card with the album cover, and the Scene style with lyrics floating in the world.
+- Lyrics on the HUD (Ribbon, Card, Compact, Floating, Karaoke strip) and in the world (Ahead or Sky), drawn smooth at any distance; a now-playing card with the album cover; the Scene style.
+- Ten lyric fonts with matching Arabic, Cyrillic, Japanese and Chinese fonts; Classic, Vibrant, Rainbow and Album colour styles; colours from the surroundings.
 - Every language LRCLIB has, including Arabic, Persian and Urdu (joined letters, right to left), Hindi and the other Indic scripts, Thai, Chinese, Japanese, Korean, Russian, Turkish and Vietnamese.
 - Listening parties over LAN or a server: members get the host's song and lyrics in sync; co-hosts and host handover.
 - Mutes the game's own music while a song plays. Lyrics panel on `;`, settings in Options > Mods, a W guide page in 8 languages.
@@ -31,32 +32,32 @@ categories = [
 
 [[screenshots]]
 path = "1-arabic.jpg"
-caption = "Arabic lyrics on the HUD with the karaoke fill, and the same line floating in the world."
+caption = "Arabic lyrics on the HUD with the karaoke fill, and the same line floating in the world (Space font, Vibrant)."
 
 [[screenshots]]
 path = "2-japanese.jpg"
-caption = "Japanese lyrics: the HUD and the world text."
+caption = "Japanese lyrics in the Neon font: the HUD and the world text."
 
 [[screenshots]]
 path = "3-turkish.jpg"
-caption = "Turkish lyrics in a karaoke style."
+caption = "Turkish lyrics in the Handwritten font and the Rainbow style."
 
 [[screenshots]]
 path = "4-panel.jpg"
-caption = "The Lyrics panel: now playing, controls, sync and the source."
+caption = "The Lyrics panel: now playing, controls, timing and the source."
 
 [[screenshots]]
-path = "5-hud-settings-preview.png"
-caption = "HUD layout, line count and position settings with two cat coats from an unreleased development preview."
+path = "5-settings.jpg"
+caption = "Display settings with a live preview."
 
 [[screenshots]]
 path = "6-english-hud.jpg"
-caption = "0.1.1 prerelease: English lyrics from a local file on the karaoke HUD."
+caption = "English karaoke lyrics on the HUD in the Space font."
 
 [[screenshots]]
-path = "7-english-scene.jpg"
-caption = "0.1.1 prerelease: English lyrics from a local file in Scene mode and on the HUD."
+path = "7-english-world.jpg"
+caption = "English lyrics floating over the hills, and on the HUD."
 
 [[screenshots]]
 path = "8-cat-reaction.png"
-caption = "0.1.1 prerelease: the right panel cat turns toward the player after a click."
+caption = "The right panel cat turns toward the player after a click."
