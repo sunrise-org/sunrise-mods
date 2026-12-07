@@ -1,0 +1,20 @@
+version = "1.1.2"
+kind = "native-mod"
+tag = "auto_fishing/v1.1.2"
+published = "2026-12-07T16:11:54Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1465688029
+dependencies = []
+
+[file]
+url = "https://github.com/SkyeSlav/letmefish/releases/download/auto_fishing/v1.1.2/auto_fishing-1.1.2.smod"
+size = 39536
+sha256 = "aed352b0f2639fa430194fdbd7ce87e1e57d6157b51c21f39138441aea00e3fc"
+attestation = "https://github.com/SkyeSlav/letmefish/releases/download/auto_fishing/v1.1.2/auto_fishing-1.1.2.smod.sigstore.json"
+
+[page]
+url = "https://github.com/SkyeSlav/letmefish/releases/download/auto_fishing/v1.1.2/auto_fishing-1.1.2.page.tar"
+size = 297984
+sha256 = "c6608ec9de9b2d0ba51c8025348734f07d04a7739822b95499c777eca0efb512"
+attestation = "https://github.com/SkyeSlav/letmefish/releases/download/auto_fishing/v1.1.2/auto_fishing-1.1.2.page.tar.sigstore.json"
