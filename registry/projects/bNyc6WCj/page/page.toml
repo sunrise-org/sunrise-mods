@@ -1,0 +1,34 @@
+name = "Botania"
+summary = "Botania's mana loop, slice 2: Endoflame, Mana Spreader (burst entity, trail/impact particles, fire sound, rotating core, adjacent-pool pull) and Mana Pool (comparator output). Early alpha."
+description = """
+**Early alpha: slice 2 of a port of Botania (the mana loop, burst entity and pool polish).** Three blocks: the Endoflame burns dropped fuel into mana; the Mana Spreader pulls from adjacent pools, renders an aimed body with a rotating core, plays its fire sound, and fires 160-mana burst entities with wisp trails and impact particles to the first receiver on its traced path (spreaders included, walls stop bursts); and the Mana Pool stores up to 1,000,000 mana with comparator output. There are no crafting recipes yet, so get them with `/give` or the creative menu. Everything else in Botania (flowers, the Lexicon, tools, armour, rituals) is not here. What matches the original and what does not is tracked row by row in PARITY.md in the repository.
+
+Botania was created by Vazkii (with wiiv, williewillus, dylan4ever, Hubry, Alwinfy, artemisSystem, Falkory220 and Wormbo). This is an alteration of Botania, not Botania itself, and it is not endorsed by its authors. It is ported from AdLf0208's Horizon port of Botania 1.20.1-456, whose clean-room Rust rewrite of the mana loop and recorded numbers this work builds on. It is distributed under the Botania License: free of charge, with its source open; LICENSE and NOTICE travel with the mod.
+
+Made for Sunrise Dev 2026-12-02 (814d486).
+"""
+authors = [
+    "Sunrise port: nugwa",
+    "Horizon port: AdLf0208",
+    "Vazkii",
+    "wiiv",
+    "williewillus",
+    "dylan4ever",
+    "Hubry",
+    "Alwinfy",
+    "artemisSystem",
+    "Falkory220",
+    "Wormbo",
+]
+license = "LicenseRef-Botania-License"
+homepage = "https://github.com/Nugwa628/Botania-Sunrise"
+issues = "https://github.com/Nugwa628/Botania-Sunrise/issues"
+icon = "icon.png"
+categories = [
+    "magic",
+    "technology",
+]
+
+[[screenshots]]
+path = "mana-loop.png"
+caption = "Slice 1 in game: an Endoflame, a Mana Spreader and a Mana Pool, on Sunrise Dev 814d486 (offscreen capture from tests/ingame.sh)"
