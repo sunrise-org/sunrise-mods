@@ -1,5 +1,5 @@
 name = "Sunrise Tweaks"
-summary = "A click menu of small client tweaks: Auto Tool, Autoclicker, Auto Eat, Light Overlay, Free Look and more."
+summary = "A click menu of small client tweaks: Auto Tool, Autoclicker, Auto Eat, Auto Log, Light Overlay, Free Look and more."
 description = """
 Press **Right Shift** to open a click menu with one panel per category. Left-click a module to turn it on or off, right-click it for its settings, and set any module's key right there.
 
@@ -13,11 +13,12 @@ Press **Right Shift** to open a click menu with one panel per category. Left-cli
 **Automation**
 - **Auto Tool:** switches to the fastest fitting tool while you mine, and can spare tools that are almost broken.
 - **Autoclicker:** left or right, at a set CPS or whenever the attack cooldown is full.
-- **Auto Eat:** eats the best food from your hotbar when you get hungry, skipping food that poisons you.
+- **Auto Eat:** eats the best food from your hotbar when you get hungry, skipping food that poisons you and waiting while you aim at a door, chest or animal.
 
 **Conveniences**
 - **Free Look:** hold a key to look around while you keep walking straight.
 - **Easy Bridge:** look down and hold right-click with a block to bridge, like in Bedrock.
+- **Auto Log:** leaves the server when your health drops to a set number of hearts, then turns itself off.
 
 Client-side only. Some servers don't allow automation such as autoclickers: check a server's rules before you use them there.
 """
