@@ -1,11 +1,11 @@
 name = "Sunny Lyrics"
 summary = "Synced lyrics from the song you are listening to, on your HUD and in the world."
 description = """
-**0.1.2** targets Sunrise Dev `814d486`. Sunny Lyrics shows the synced lyrics of the song you're listening to, line by line, on your HUD and floating in the world around you, for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3).
+**0.1.3** targets Sunrise Dev `814d486`. Sunny Lyrics shows the synced lyrics of the song you're listening to, line by line, on your HUD and floating in the world around you, for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3).
 
 What it does:
 
-- Finds the song through your system's media controls (Windows; Linux with `playerctl`): Spotify, browsers and other players. On macOS there is no song detection yet.
+- Finds the song through your system's media controls (Windows; Linux with `playerctl`): Spotify, browsers and other players. On macOS, Spotify and Apple Music detection is written but not yet tested on a Mac.
 - Looks the lyrics up on [LRCLIB](https://lrclib.net) while you play, or uses your own `.lrc` files in `config/sunnylyrics/lyrics/`. It ships no lyrics and keeps found ones in memory only. Only the song's title, artist, album and length are sent, to LRCLIB, and you can turn that off.
 - Lyrics on the HUD (Ribbon, Card, Compact, Floating, Karaoke strip) and in the world (Ahead or Sky), drawn smooth at any distance; a now-playing card with the album cover; the Scene style.
 - Ten lyric fonts with matching Arabic, Cyrillic, Japanese and Chinese fonts; Classic, Vibrant, Rainbow and Album colour styles; colours from the surroundings.
@@ -13,7 +13,7 @@ What it does:
 - Listening parties over LAN or a server: members get the host's song and lyrics in sync; co-hosts and host handover.
 - Mutes the game's own music while a song plays. Lyrics panel on `;`, settings in Options > Mods, a W guide page in 8 languages.
 
-One matched Windows run at 120 FPS added 0.204 ms to client tick plus render while idle and 0.146 ms while walking and turning. Integrated server mean tick time increased by 0.038 ms idle and 0.141 ms walking. Both client results and the walking server result exceeded the 0.1 ms budget. The run did not establish which hitches came from Sunny Lyrics.
+Measured 2026-12-06 on the released v0.1.2 (Sunrise Dev 814d486, Windows, 120 FPS): inside the mod, the default setting (in the world, Ahead, Classic) costs 0.054 ms a frame, within the 0.1 ms budget. The animated styles and lyrics on the HUD and in the world at once cost up to 0.16 ms (Scene). Two matched pairs with and without the mod added 0.22 ms to the client frame idle and 0.12 ms walking; the frame rate stayed at 120 FPS.
 
 Album cover upload and the combined W-guide check with GuideME remain unverified. Launcher 1.3.11 rejected the current GuideME package in combined builds. Kopuz and Linux gameplay also remain unverified; the Spotify party player was checked in game on 2026-12-06.
 
