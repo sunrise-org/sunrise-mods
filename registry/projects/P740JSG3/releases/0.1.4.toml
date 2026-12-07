@@ -1,0 +1,24 @@
+version = "0.1.4"
+kind = "native-mod"
+tag = "v0.1.4"
+published = "2026-12-07T06:15:20Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1476258012
+
+[file]
+url = "https://github.com/Joeypc6/SunnyLyrics-Sunrise/releases/download/v0.1.4/sunnylyrics-0.1.4.smod"
+size = 11776259
+sha256 = "160c16419524b2268365aad6f042a08cff3b402c779d161eda64595f146ba1e8"
+attestation = "https://github.com/Joeypc6/SunnyLyrics-Sunrise/releases/download/v0.1.4/sunnylyrics-0.1.4.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/SunnyLyrics-Sunrise/releases/download/v0.1.4/sunnylyrics-0.1.4.page.tar"
+size = 3091456
+sha256 = "fcc65b447b3045551740d2c38cd98a79d7c08f685e269c7873070eb36f9bb76f"
+attestation = "https://github.com/Joeypc6/SunnyLyrics-Sunrise/releases/download/v0.1.4/sunnylyrics-0.1.4.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false
