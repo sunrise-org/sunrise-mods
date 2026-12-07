@@ -1,0 +1,9 @@
+id = "7sy0VYV0"
+slug = "locator_heads"
+mod = "locator_heads"
+kind = "native-mod"
+owners = ["SkyeSlav"]
+repository = 1464269032
+path = "smod"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-07"

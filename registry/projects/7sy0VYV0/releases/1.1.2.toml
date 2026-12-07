@@ -1,0 +1,20 @@
+version = "1.1.2"
+kind = "native-mod"
+tag = "locator_heads/v1.1.2"
+published = "2026-12-07T16:20:57Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1464269032
+dependencies = []
+
+[file]
+url = "https://github.com/SkyeSlav/locator-heads/releases/download/locator_heads/v1.1.2/locator_heads-1.1.2.smod"
+size = 39164
+sha256 = "a0d41eaf4c46081d1909be2ef93c087f745437b8d1027ef007701c3a41ab469e"
+attestation = "https://github.com/SkyeSlav/locator-heads/releases/download/locator_heads/v1.1.2/locator_heads-1.1.2.smod.sigstore.json"
+
+[page]
+url = "https://github.com/SkyeSlav/locator-heads/releases/download/locator_heads/v1.1.2/locator_heads-1.1.2.page.tar"
+size = 237568
+sha256 = "765fe5e6b0183152e4692c5b4e340a59e9379aebc738be05231ea16c78f0ed8c"
+attestation = "https://github.com/SkyeSlav/locator-heads/releases/download/locator_heads/v1.1.2/locator_heads-1.1.2.page.tar.sigstore.json"

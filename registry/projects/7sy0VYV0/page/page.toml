@@ -1,0 +1,19 @@
+name = "Locator Heads"
+summary = "Player heads on the locator bar for Sunrise, with compass and names."
+description = """
+Player heads on the locator bar for Sunrise: every other player on the server shows as their head instead of a coloured dot, at any distance. Heads slide along the bar as you turn and shrink with distance the same way vanilla does, and work for far away players too.
+
+A compass shows N/E/S/W letters over the bar, or coordinates if you prefer, with a shadow toggle. Borders use the team colour, or a colour you pick with `/lh bordercolor <hex>`. Names can be off, always on, shown when looking at a player, or while the player list is open. Include or exclude players by name with the filter lists.
+
+Commands: `/lh` and `/locatorheads`. Settings are grouped into Display, Compass, Border and Names clusters. The heads are drawn with the Sunrise API (no mixins) from the waypoints the server tracks. Based on the idea behind Locator Heads by Haage001. Built for Sunrise; also runs on Starling, which is built on Sunrise.
+"""
+authors = ["SkyeSlav"]
+license = "MIT"
+homepage = "https://github.com/SkyeSlav/locator-heads"
+issues = "https://github.com/SkyeSlav/locator-heads/issues"
+icon = "icon.png"
+categories = ["utility"]
+
+[[screenshots]]
+path = "locator-heads.jpg"
+caption = "Player heads on the locator bar above the hotbar"
