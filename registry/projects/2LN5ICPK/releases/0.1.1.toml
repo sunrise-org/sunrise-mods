@@ -1,0 +1,20 @@
+version = "0.1.1"
+kind = "native-mod"
+tag = "v0.1.1"
+published = "2026-12-07T04:46:50Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1485752322
+dependencies = []
+
+[file]
+url = "https://github.com/lete114/ChopPop/releases/download/v0.1.1/lete114_chop_pop-0.1.1.smod"
+size = 182248
+sha256 = "14a1f43e4565b4c98a6b6787fa9c1f2c0d4a5556982621cb696c89df36670795"
+attestation = "https://github.com/lete114/ChopPop/releases/download/v0.1.1/lete114_chop_pop-0.1.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/lete114/ChopPop/releases/download/v0.1.1/lete114_chop_pop-0.1.1.page.tar"
+size = 1320960
+sha256 = "8ed1c06c5968d67c1929b3404500b2b68b912be51d596fa2b88f3fd2801cf2a8"
+attestation = "https://github.com/lete114/ChopPop/releases/download/v0.1.1/lete114_chop_pop-0.1.1.page.tar.sigstore.json"
