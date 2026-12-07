@@ -1,0 +1,20 @@
+version = "1.1.2"
+kind = "native-mod"
+tag = "letmeafk/v1.1.2"
+published = "2026-12-07T16:32:24Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1469151617
+dependencies = []
+
+[file]
+url = "https://github.com/SkyeSlav/letmeafk/releases/download/letmeafk/v1.1.2/letmeafk-1.1.2.smod"
+size = 48736
+sha256 = "9790672621edfc9a1d8eb3d4bb02b285a55f27b76b5dcb13a80627ef3718ed74"
+attestation = "https://github.com/SkyeSlav/letmeafk/releases/download/letmeafk/v1.1.2/letmeafk-1.1.2.smod.sigstore.json"
+
+[page]
+url = "https://github.com/SkyeSlav/letmeafk/releases/download/letmeafk/v1.1.2/letmeafk-1.1.2.page.tar"
+size = 295424
+sha256 = "2032cf2ae2dfea8f251a622113c69d30feb8271a6b6c6ac301c06476a28bb83b"
+attestation = "https://github.com/SkyeSlav/letmeafk/releases/download/letmeafk/v1.1.2/letmeafk-1.1.2.page.tar.sigstore.json"
