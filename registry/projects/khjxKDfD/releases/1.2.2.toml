@@ -1,0 +1,20 @@
+version = "1.2.2"
+kind = "native-mod"
+tag = "autologin/v1.2.2"
+published = "2026-12-07T15:56:18Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1461470741
+dependencies = []
+
+[file]
+url = "https://github.com/SkyeSlav/letmein/releases/download/autologin/v1.2.2/autologin-1.2.2.smod"
+size = 32098
+sha256 = "820c1af9b7325cab6e2b645b674986b657435decfcce7059abf17c7e022378fa"
+attestation = "https://github.com/SkyeSlav/letmein/releases/download/autologin/v1.2.2/autologin-1.2.2.smod.sigstore.json"
+
+[page]
+url = "https://github.com/SkyeSlav/letmein/releases/download/autologin/v1.2.2/autologin-1.2.2.page.tar"
+size = 77312
+sha256 = "521415acfb31eae73d9d82f28af487a79226f166afa9b7ccdfd8de22b20d8d23"
+attestation = "https://github.com/SkyeSlav/letmein/releases/download/autologin/v1.2.2/autologin-1.2.2.page.tar.sigstore.json"
