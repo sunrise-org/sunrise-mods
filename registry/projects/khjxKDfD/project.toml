@@ -1,0 +1,9 @@
+id = "khjxKDfD"
+slug = "autologin"
+mod = "autologin"
+kind = "native-mod"
+owners = ["SkyeSlav"]
+repository = 1461470741
+path = "smod"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-07"
