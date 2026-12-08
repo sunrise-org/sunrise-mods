@@ -1,0 +1,9 @@
+id = "vHgZMV1h"
+slug = "letmeafk"
+mod = "letmeafk"
+kind = "native-mod"
+owners = ["SkyeSlav"]
+repository = 1469151617
+path = "smod"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-07"
