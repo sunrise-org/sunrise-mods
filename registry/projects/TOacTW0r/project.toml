@@ -1,0 +1,9 @@
+id = "TOacTW0r"
+slug = "avaritia"
+mod = "avaritia"
+kind = "native-mod"
+owners = ["Nugwa628"]
+repository = 1484943818
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-08"
