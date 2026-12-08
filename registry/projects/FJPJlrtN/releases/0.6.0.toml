@@ -1,0 +1,20 @@
+version = "0.6.0"
+kind = "native-mod"
+tag = "v0.6.0"
+published = "2026-12-08T11:48:28Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1488340095
+dependencies = []
+
+[file]
+url = "https://github.com/Joeypc6/CarryOn-Sunrise/releases/download/v0.6.0/carryon-0.6.0.smod"
+size = 151989
+sha256 = "d417ad5f5184406a2139248b2558b477a2c91128924410f085410a04cc9a779f"
+attestation = "https://github.com/Joeypc6/CarryOn-Sunrise/releases/download/v0.6.0/carryon-0.6.0.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/CarryOn-Sunrise/releases/download/v0.6.0/carryon-0.6.0.page.tar"
+size = 951296
+sha256 = "480d39f19306cc51b2f5fd526b4d2023949ed1310fa2610d1772ee30a6b62661"
+attestation = "https://github.com/Joeypc6/CarryOn-Sunrise/releases/download/v0.6.0/carryon-0.6.0.page.tar.sigstore.json"
