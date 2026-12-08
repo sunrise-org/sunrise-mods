@@ -1,0 +1,29 @@
+version = "1.100.0-alpha.4"
+kind = "native-mod"
+tag = "v1.100.0-alpha.4"
+published = "2026-12-08T05:57:48Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1484943818
+
+[file]
+url = "https://github.com/Nugwa628/Avaritia-Sunrise/releases/download/v1.100.0-alpha.4/avaritia-1.100.0-alpha.4.smod"
+size = 910799
+sha256 = "bbeaa78ea6c2f33484d3db91465cc823d4ba32d6b1aff2f69ff7f1371889d795"
+attestation = "https://github.com/Nugwa628/Avaritia-Sunrise/releases/download/v1.100.0-alpha.4/avaritia-1.100.0-alpha.4.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Nugwa628/Avaritia-Sunrise/releases/download/v1.100.0-alpha.4/avaritia-1.100.0-alpha.4.page.tar"
+size = 3590656
+sha256 = "6815e2df6b2f49c2e5902d2083b019c2fec0d9db0195747f94b7a2aaaddd4b04"
+attestation = "https://github.com/Nugwa628/Avaritia-Sunrise/releases/download/v1.100.0-alpha.4/avaritia-1.100.0-alpha.4.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false
+
+[[dependencies]]
+mod = "jei"
+version = ">=0.5"
+required = true

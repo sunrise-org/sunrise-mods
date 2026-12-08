@@ -1,0 +1,75 @@
+name = "Avaritia"
+summary = "Avaritia on Sunrise: the 9x9 Extreme Crafting Table, neutronium, singularities, and gear made from infinity."
+description = """
+A standalone port of **Avaritia** to Sunrise (Minecraft 26.3), the end-game crafting mod from GT: New Horizons'
+1.100 fork. It needs no other mod, and no original Java jar.
+
+- **Extreme Crafting.** The Dire Crafting Table's 9x9 grid and its screen, plus the Compressed and Double Compressed
+  Crafting Tables, with the original's shaped and shapeless matching.
+- **Neutronium and singularities.** The Neutron Collector, the Neutronium Compressor and twelve singularities, the
+  Matter Cluster and its Decompressor, the Endest Pearl and the Fractured Ore.
+- **Infinity gear.** The Infinity Catalyst and ingot, the Infinity Sword, Bow, Pickaxe, Axe, Shovel and Hammer, the
+  Skullfire Sword and the four-piece Infinity armour, with the original's effects, the Gaping Void and its halo, and
+  the animated cosmic shader.
+- **Seven advancements and a config file** (`config/avaritia.toml`) with the original's options, including the
+  recipe switches (`craftingOnly`, `endStone`, the material switches).
+- **Recipes in JEI.** The Extreme Crafting and Neutronium Compressor recipes show in JEI, with the + button to
+  fill the grid, and the information pages for the machines. JEI is built into Sunrise at this build and loads
+  with Avaritia.
+- **A guide.** With the GuideME library installed, Avaritia's guide pages open in game.
+
+This is an early alpha. The repository's parity audit (`PARITY.md`) lists, row by row, what matches the original, what
+differs and what is not yet checked.
+
+**Credits and licences.** Avaritia is by SpitefulFox and TTFTCUTS, maintained for 1.7.10 by GT: New Horizons (MIT):
+the textures, sounds and language files are theirs, unchanged apart from format. The Rust code is a rewrite for
+Sunrise. The cosmic ("universium") shader derives from GTNHLib's (LGPL-3.0-only); those two shader files keep that
+licence and the rest of the mod is MIT.
+"""
+authors = [
+    "Sunrise port: nugwa",
+    "SpitefulFox",
+    "TTFTCUTS",
+    "GTNewHorizons",
+]
+license = "MIT AND LGPL-3.0-only"
+homepage = "https://github.com/Nugwa628/Avaritia-Sunrise"
+issues = "https://github.com/Nugwa628/Avaritia-Sunrise/issues"
+icon = "icon.png"
+categories = [
+    "equipment",
+    "game-mechanics",
+    "technology",
+]
+
+[[screenshots]]
+path = "infinity-gear.png"
+caption = "Full Infinity armour in flight, wings spread, with the Sword of the Cosmos in hand and the Infinity tools and Longbow of the Heavens at its feet"
+
+[[screenshots]]
+path = "extreme-crafting-table.png"
+caption = "The Dire Crafting Table's 9x9 grid, filled with the Infinity Catalyst recipe"
+
+[[screenshots]]
+path = "jei-extreme-recipe.png"
+caption = "The Sword of the Cosmos' Xtreme Crafting recipe in JEI, with the + button that fills the grid"
+
+[[screenshots]]
+path = "cosmic-items.png"
+caption = "The cosmic shader on dropped items: a full Matter Cluster, the Sword of the Cosmos and the Infinity Breastplate"
+
+[[screenshots]]
+path = "gaping-void.png"
+caption = "A Gaping Void opened by a thrown Endest Pearl, with its soft halo and orbiting particles"
+
+[[screenshots]]
+path = "neutronium-compressor.png"
+caption = "The Neutronium Compressor at 300 of the 400 Blocks of Iron that make an Iron Singularity"
+
+[[screenshots]]
+path = "jei-compressor-recipes.png"
+caption = "The Neutronium Compressor's recipes in JEI: a block in, a singularity out, and how many it takes"
+
+[[screenshots]]
+path = "guide.png"
+caption = "Avaritia's guide in GuideME (an optional library), with a 3D scene of the mod's blocks"
