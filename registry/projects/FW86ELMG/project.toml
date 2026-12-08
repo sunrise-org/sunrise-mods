@@ -1,0 +1,9 @@
+id = "FW86ELMG"
+slug = "auto_fishing"
+mod = "auto_fishing"
+kind = "native-mod"
+owners = ["SkyeSlav"]
+repository = 1465688029
+path = "smod"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-07"
