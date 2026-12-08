@@ -1,7 +1,7 @@
 name = "Applied Energistics 2 (Early Access)"
 summary = "Early Access: store items and fluids as energy on an ME network, and let it craft for you."
 description = """
-**Early Access.** Everything listed here works and is tested, but this is a large mod on a young modding API. Expect rough edges, and please report what you find on the [issue tracker](https://github.com/Joeypc6/AE2-Sunrise/issues).
+**Early Access.** Most of AE2 works as in Java (91% of 434 audited features, see [PARITY.md](https://github.com/Joeypc6/AE2-Sunrise/blob/main/PARITY.md)), but this is a large mod on a young modding API. Expect rough edges, and please report what you find on the [issue tracker](https://github.com/Joeypc6/AE2-Sunrise/issues).
 
 Store your items and fluids as energy in an ME network: drives and cells hold them, terminals show all of them in one place, and autocrafting makes what you ask for.
 
@@ -47,3 +47,7 @@ caption = "A crafting plan."
 [[screenshots]]
 path = "4-meteorite.jpg"
 caption = "A meteorite crater with its sky stone core."
+
+[[screenshots]]
+path = "5-formation-plane.png"
+caption = "Formation Plane filter with wheat seeds selected (unreleased Sunrise Dev cffe922 test build)."
