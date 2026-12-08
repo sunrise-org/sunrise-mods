@@ -1,0 +1,9 @@
+id = "1LFLrmyZ"
+slug = "travelerstitles"
+mod = "travelerstitles"
+kind = "native-mod"
+owners = ["Joeypc6"]
+repository = 1488279668
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-08"
