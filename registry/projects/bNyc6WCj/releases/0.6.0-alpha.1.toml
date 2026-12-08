@@ -1,0 +1,20 @@
+version = "0.6.0-alpha.1"
+kind = "native-mod"
+tag = "v0.6.0-alpha.1"
+published = "2026-12-08T07:24:29Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1486580283
+dependencies = []
+
+[file]
+url = "https://github.com/Nugwa628/Botania-Sunrise/releases/download/v0.6.0-alpha.1/botania-0.6.0-alpha.1.smod"
+size = 1330598
+sha256 = "ca5f619b18a75cf9ae057b0a79d60fdd155be25c7b9c9102d372228064bf1aa7"
+attestation = "https://github.com/Nugwa628/Botania-Sunrise/releases/download/v0.6.0-alpha.1/botania-0.6.0-alpha.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Nugwa628/Botania-Sunrise/releases/download/v0.6.0-alpha.1/botania-0.6.0-alpha.1.page.tar"
+size = 2996736
+sha256 = "16954c938e5bb5d1b5c575a94873d0e7bd066a7022398661aba5972b1c88afee"
+attestation = "https://github.com/Nugwa628/Botania-Sunrise/releases/download/v0.6.0-alpha.1/botania-0.6.0-alpha.1.page.tar.sigstore.json"
