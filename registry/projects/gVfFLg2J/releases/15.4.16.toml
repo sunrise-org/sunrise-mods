@@ -1,0 +1,39 @@
+version = "15.4.16"
+kind = "native-mod"
+tag = "v15.4.16"
+published = "2026-12-08T08:18:34Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1468450230
+
+[file]
+url = "https://github.com/Joeypc6/AE2-Sunrise/releases/download/v15.4.16/ae2-15.4.16.smod"
+size = 54756841
+sha256 = "95d8d8b4dca30d57f0224e8d8035d934cf07b3139affef320357d18176cefe38"
+attestation = "https://github.com/Joeypc6/AE2-Sunrise/releases/download/v15.4.16/ae2-15.4.16.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/AE2-Sunrise/releases/download/v15.4.16/ae2-15.4.16.page.tar"
+size = 1951232
+sha256 = "ed5ecebffff0372c124d380321f6087aa8cb9aa530952b10eedf24dbc3f4c4f9"
+attestation = "https://github.com/Joeypc6/AE2-Sunrise/releases/download/v15.4.16/ae2-15.4.16.page.tar.sigstore.json"
+
+[[dependencies]]
+mod = "guideme"
+version = "^0.1"
+required = false
+
+[[dependencies]]
+mod = "jade"
+version = "^26"
+required = false
+
+[[dependencies]]
+mod = "jei"
+version = "^26.3"
+required = false
+
+[[dependencies]]
+mod = "machine_work"
+version = "^0.1"
+required = false
