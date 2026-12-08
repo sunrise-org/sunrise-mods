@@ -1,0 +1,9 @@
+id = "bNyc6WCj"
+slug = "botania"
+mod = "botania"
+kind = "native-mod"
+owners = ["Nugwa628"]
+repository = 1486580283
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-07"
