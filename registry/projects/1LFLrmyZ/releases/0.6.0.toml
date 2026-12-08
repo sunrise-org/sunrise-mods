@@ -1,0 +1,20 @@
+version = "0.6.0"
+kind = "native-mod"
+tag = "v0.6.0"
+published = "2026-12-08T11:29:38Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1488279668
+dependencies = []
+
+[file]
+url = "https://github.com/Joeypc6/TravelersTitles-Sunrise/releases/download/v0.6.0/travelerstitles-0.6.0.smod"
+size = 1856764
+sha256 = "3633ea701070078d5170b413cf9d217f768345b04bec3af4808166e8ce78b2bf"
+attestation = "https://github.com/Joeypc6/TravelersTitles-Sunrise/releases/download/v0.6.0/travelerstitles-0.6.0.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Joeypc6/TravelersTitles-Sunrise/releases/download/v0.6.0/travelerstitles-0.6.0.page.tar"
+size = 1967104
+sha256 = "0cba862940771bd6887baae44fff8e57cbe779dd8c4fc507a74b133abc0e405e"
+attestation = "https://github.com/Joeypc6/TravelersTitles-Sunrise/releases/download/v0.6.0/travelerstitles-0.6.0.page.tar.sigstore.json"
