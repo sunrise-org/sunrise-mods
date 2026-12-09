@@ -1,26 +1,49 @@
 name = "Sunrise Tweaks"
-summary = "A click menu of small client tweaks: Auto Tool, Autoclicker, Auto Eat, Auto Log, Light Overlay, Free Look and more."
+summary = "A click menu of client tweaks and helper bots: Fullbright, Zoom, Freecam, Inventory Tweaks, Macros, Fast Use, Legit Mine, Tree Farm, Villager Trader and more."
 description = """
-Press **Right Shift** to open a click menu with one panel per category. Left-click a module to turn it on or off, right-click it for its settings, and set any module's key right there.
+Press **Right Shift** to open a click menu with one panel per category. Left-click a module to turn it on or off, right-click it for its settings, and set any module's key right there. Type `.help` in chat for the chat commands (they are never sent to the server).
 
-**Overlays**
-- **Light Overlay:** marks spots where mobs can spawn (red: always, yellow: only at night).
-- **Fullbright:** paused on this Sunrise build (the game no longer lets mods change it); back when it does.
-- **No Darkness:** no fog from the Darkness effect (its dimming is paused on this Sunrise build).
-- **No Pumpkin:** paused on this Sunrise build.
-- **Weather:** paused on this Sunrise build.
+**Visuals**
+- **Light Overlay:** Red: mobs can always spawn here. Yellow: only at night.
+- **Fullbright:** See in the dark: everything is lit as with Night Vision, without its icon. Only on your screen; the server sees nothing.
+- **No Darkness:** No fog wall from the Darkness effect (Warden). The pulsing dimming stays on this Sunrise build.
+- **No Pumpkin:** No blurry view while you wear a carved pumpkin (endermen still leave you alone). Only on your screen.
+- **Weather:** Clear weather on your screen: no rain or snow falling, no splashes, no rain sound. The sky still turns grey while it really rains (this Sunrise build doesn't let mods change that). Switches Sunrise's own Weather setting off while on, and back on after.
+- **Spheres:** Spheres only you see: around you, or around blocks you pick. Spawn radius, spawners and more.
+- **Free Look:** Hold the key to look around freely while you keep walking straight; let go and the view snaps back. Key mode Toggle: one press on, the next off.
+- **Zoom:** Hold the key to zoom in like a spyglass; let go and it's off again. Mouse wheel while zooming: closer or wider. The mouse turns slower while zoomed.
+- **Freecam:** Fly the camera around while your player stays put. WASD, Space up, Shift down, Sprint faster. The server sees you standing still.
 
-**Automation**
-- **Auto Tool:** switches to the fastest fitting tool while you mine, and can spare tools that are almost broken.
-- **Autoclicker:** left or right, at a set CPS or whenever the attack cooldown is full.
-- **Auto Eat:** eats the best food from your hotbar when you get hungry, skipping food that poisons you and waiting while you aim at a door, chest or animal.
+**Combat**
+- **Autoclicker:** Clicks for you: left or right, by CPS or at full cooldown.
+- **Inventory Tweaks:** Buttons beside inventory and chest windows: Sort, Sort inv, Deposit (what the chest already has), Take all. Auto Refill puts the same item back into a hotbar slot that ran empty.
+- **Totem Helper:** Puts a totem from your inventory into your offhand whenever it has none.
+- **Auto Log:** Logs you out of the server when your health drops to the set number of hearts.
 
-**Conveniences**
-- **Free Look:** hold a key to look around while you keep walking straight.
-- **Easy Bridge:** look down and hold right-click with a block to bridge, like in Bedrock.
-- **Auto Log:** leaves the server when your health drops to a set number of hearts, then turns itself off.
+**Player**
+- **Auto Tool:** Switches to the fastest fitting tool while mining.
+- **Auto Eat:** Eats the best food when you get hungry (from the inventory it moves to a free hotbar slot). Never golden apples; rotten flesh only when starving.
+- **Auto Mend:** Repairs Mending tools and armor with bottles o' enchanting when they run low.
+- **Elytra Swap:** On: double-tap Space (or press it once while falling) and you glide at once, ready for rockets. Wearing a chestplate? The elytra goes on in the same moment. Chestplate back on when you land. Key: swap chestplate and elytra.
+- **Easy Bridge:** Look down and right-click: the block goes in front of you (like Bedrock).
+- **Macros:** Keys that send your own chat messages or commands. Set a text in chat with .macro 1 Hello! (also /commands, or a .command of this mod), then click its row here and press the key. A held key sends once.
+- **Fast Use:** Hold right-click and the item in your hand repeats every tick instead of every 4: bottles o' enchanting and blocks, and other items (snowballs, eggs, rockets ...) if you turn them on. Item cooldowns like ender pearls stay.
 
-Client-side only. Some servers don't allow automation such as autoclickers: check a server's rules before you use them there.
+**Mining**
+- **Legit Mine:** Digs a 1x2 tunnel the way you face and mines the chosen ores it passes.
+- **Return Home:** Walks (and digs) back to your home waypoint. Chat: .home x y z / .home set / .home
+- **Clear Area:** Mines out a selected box, top layer first. Corners: the block you look at (Corner 1/2, or chat .sel 1 / .sel 2)
+- **Path Maker:** Turns the mycelium around you into dirt paths with your shovel. Stops before the shovel gets low.
+
+**Farming**
+- **Raid Farmer:** Stands still in a raid farm and hits the raiders that fall in reach. Drinks an ominous bottle when no raid is on.
+- **Pillar Farmer:** Mines the End's obsidian pillars, one after another. Never looks at endermen, stops at ground level.
+- **Highway Builder:** Builds a highway the way you face (8 directions). Any block: hold it and press 'Use held block'. Restocks from shulker boxes and ender chests.
+- **Tree Farm:** Fells the chosen trees around where you start it, replants saplings and picks up the drops. Big 2x2 trees: a spiral staircase up the trunk, then the rest. Only grown trees (natural leaves), never wooden builds.
+- **Villager Trader:** Trade window buttons: Trade all (the chosen trade as often as you can pay) and Remember. One-click: open a villager that has the remembered trade and it trades it all at once.
+- **Trader Bot:** AFK: walks from villager to villager around where you start it and trades the remembered trade. Payment from input chests (or shulker boxes in your inventory), results into output chests (or shulker boxes). Sold-out villagers get 10 minutes to restock.
+
+Client-side only. Every module and bot uses the game's normal keys, mouse and aiming, but many servers forbid automation (autoclickers, mining and farming bots, fast use) or run an anti-cheat: check a server's rules before you use them there, and don't leave a bot running unattended.
 """
 authors = ["Galaxis_Boarder"]
 license = "MIT"
