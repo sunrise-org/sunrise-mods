@@ -1,0 +1,58 @@
+name = "Gunworks"
+summary = "Real guns, attachments and DayZ-style military gear, with 3D models, real magazines and ballistic bullets. Still in development."
+description = """
+> **Still in development.** Gunworks is playable, but expect bugs, balance changes and things that are not finished yet. Feedback is very welcome on the [Discord](https://discord.gg/JehncA3fuQ) server.
+
+35 guns, done properly:
+- **Pistols:** Glock 19 and 17, SIG P320, Colt 1911, FNX-45, Desert Eagle, Colt Python
+- **Rifles:** M4A1, M16A2, AKM, AK-74, AK-101, SCAR-L/H, FN FAL, AUG A1/A3, G36, M14, SKS, Dragunov SVD
+- **Bolt actions:** Mosin-Nagant, Zastava M70, CZ 550, CZ 527, AWM .338 and the Barrett M82 .50
+- **Shotguns:** Saiga-12K, Baikal MP-133 pump, MP-43 double; **break-action rifles:** Blaser BBF 95, Baikal MP-18
+- **SMGs:** MP5K, UMP45, Beretta PM12
+
+**How they work**
+- 3D models in both hands with working slides, bolts, pumps and breaking barrels
+- aiming down the sights, semi, burst (M16A2) and full auto, scopes with mouse-wheel zoom
+- real magazines, and fixed magazines loaded round by round; buckshot for the shotguns
+- ballistic bullets that drop and drift per calibre; DayZ zeroing in 50 m steps (Page Up/Down)
+- attachments (optics, suppressors, lasers) in a weapon panel beside the inventory
+
+**Military gear** as in DayZ: ballistic helmet, plate carriers, chest rig, belt, backpacks with pouches and holsters that add inventory room, and night vision (goggles and the Starlight scope) running on 9V batteries.
+
+**Getting them:** guns, magazines and attachments are found in chests (pistols in villages, the strongest in End Cities). Ammunition and batteries are crafted.
+
+**Controls:** left click fires, right click aims, middle click checks the magazine. R reloads (hold R with a magazine in hand to load it), X fire mode, Z laser, I inspect, H gear, Y night vision.
+
+Install it on the server **and** on every client.
+"""
+authors = ["Galaxis_Boarder"]
+license = "MIT"
+icon = "icon.png"
+categories = [
+    "equipment",
+    "adventure",
+]
+
+[[screenshots]]
+path = "gunworks.png"
+caption = "A scoped rifle in first person"
+
+[[screenshots]]
+path = "rifles.png"
+caption = "Aiming down the iron sights"
+
+[[screenshots]]
+path = "pistols.png"
+caption = "Pistols"
+
+[[screenshots]]
+path = "attachments.png"
+caption = "The weapon panel beside the inventory, where attachments go on"
+
+[[screenshots]]
+path = "gear.png"
+caption = "Military gear and its extra inventory room"
+
+[[screenshots]]
+path = "night_vision.png"
+caption = "Night vision on 9V batteries: without and with"

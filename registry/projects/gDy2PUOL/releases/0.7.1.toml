@@ -1,0 +1,20 @@
+version = "0.7.1"
+kind = "native-mod"
+tag = "v0.7.1"
+published = "2026-12-09T18:39:27Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1490304542
+dependencies = []
+
+[file]
+url = "https://github.com/Flo-bot-png/gunworks/releases/download/v0.7.1/gunworks-0.7.1.smod"
+size = 27645886
+sha256 = "d87a61d8a982e4e6c21e2b620e644e2ae3aa63e633c572588549c5dd7586eb42"
+attestation = "https://github.com/Flo-bot-png/gunworks/releases/download/v0.7.1/gunworks-0.7.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Flo-bot-png/gunworks/releases/download/v0.7.1/gunworks-0.7.1.page.tar"
+size = 4706304
+sha256 = "9862e562a2df2acfc806546d5964d6c3b61c11826d4a405cd23c99e18bceb16c"
+attestation = "https://github.com/Flo-bot-png/gunworks/releases/download/v0.7.1/gunworks-0.7.1.page.tar.sigstore.json"
