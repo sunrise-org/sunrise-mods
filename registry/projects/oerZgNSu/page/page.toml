@@ -1,0 +1,35 @@
+name = "Dynamic Elytra"
+summary = "Fly an elytra like an aircraft: bank and pitch with the mouse, rudder on A/D, the camera rolls with you. Client only. Still in development."
+description = """
+> **Still in development.** Expect changes as it gets tuned. Feedback is very welcome on the [Discord](https://discord.gg/JehncA3fuQ) server.
+
+- **Mouse left/right banks** (rolls) instead of turning, and a bank turns your flight path as a real glider does: the steeper and slower, the tighter.
+- **Mouse up/down pitches** about your tilted wings, so pulling in a turn tightens it. Loops work.
+- **A / D** work a rudder.
+- **The camera rolls** with your wings and levels out again after landing.
+- **Forgiving:** the mouse is smoothed, the wings level themselves when you let go, and the bank stops at 75° so you don't end up on your back by accident.
+- **Flight HUD:** an artificial horizon, a flight-path marker, speed, height, climb rate, glide ratio, heading, and warnings to pull up or that you are too slow.
+- **F5** gives a smooth chase camera.
+- **N** switches between dynamic and normal elytra controls. Settings are in `sunrise-mod-data/dynamic_elytra/settings.txt`.
+
+**Client only and server safe:** it only changes where you look, exactly as your mouse does. The elytra's physics, the packets and the server are untouched, so it works on any server.
+"""
+authors = ["Galaxis_Boarder"]
+license = "MIT"
+icon = "icon.png"
+categories = [
+    "transportation",
+    "utility",
+]
+
+[[screenshots]]
+path = "elytra.png"
+caption = "Banking into a turn, seen from the F5 chase camera"
+
+[[screenshots]]
+path = "controls.png"
+caption = "Rolling with the mouse"
+
+[[screenshots]]
+path = "camera.png"
+caption = "The camera rolls with your wings"

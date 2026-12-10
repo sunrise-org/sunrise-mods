@@ -1,0 +1,20 @@
+version = "0.1.0"
+kind = "native-mod"
+tag = "v0.1.0"
+published = "2026-12-09T18:37:20Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1490304757
+dependencies = []
+
+[file]
+url = "https://github.com/Flo-bot-png/dynamic-elytra/releases/download/v0.1.0/dynamic_elytra-0.1.0.smod"
+size = 86461
+sha256 = "40db5072220951163f6323ed114783a0e86825dc08089f63236350a5a4f8bc81"
+attestation = "https://github.com/Flo-bot-png/dynamic-elytra/releases/download/v0.1.0/dynamic_elytra-0.1.0.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Flo-bot-png/dynamic-elytra/releases/download/v0.1.0/dynamic_elytra-0.1.0.page.tar"
+size = 1515008
+sha256 = "6262f990a60283da124003c4b0d26e6c9a6e32175c92d72c29cec4106e073e12"
+attestation = "https://github.com/Flo-bot-png/dynamic-elytra/releases/download/v0.1.0/dynamic_elytra-0.1.0.page.tar.sigstore.json"
