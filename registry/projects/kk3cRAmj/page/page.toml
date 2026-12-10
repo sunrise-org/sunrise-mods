@@ -1,0 +1,36 @@
+name = "Helicopters"
+summary = "A flyable Bell UH-1H Huey with a realistic but friendly flight model, cockpit, eight seats, door guns and a parachute. Still in development."
+description = """
+> **Still in development.** The Huey flies, but expect bugs and changes. Feedback is very welcome on the [Discord](https://discord.gg/JehncA3fuQ) server.
+
+- **Realistic flight model:** rotor rpm, torque, ground effect, translational lift, autorotation, blade stall, vortex ring state, thinner air up high, and a T53 turbine with its governor and start-up.
+- **Easy to fly:** the stability augmentation (SAS, on by default) holds hover, attitude, heading and height. W/S set your speed, Space/Ctrl your climb rate, A/D slide sideways or bank into a turn. Turn it off with U to fly by hand.
+- **Keyboard controls:** W/S/A/D stick, Space/Ctrl collective, Q/E pedals, I engine, U SAS, C change seat, G doors, Shift get out (in the air: jump with a parachute), F5 chase camera.
+- **Cockpit and cabin:** a camera that banks with the helicopter, working instruments and levers, eight seats with dual controls, a solid airframe you can stand on.
+- **Armed:** M60D door guns (with Gunworks 7.62x51) and 2.75 in rocket pods with an aiming mark and ripple fire; a 27-slot cargo box.
+- **Fuel and damage:** a 790 l tank (about 40 minutes), fuel drums, component damage (engine, tail rotor, tank leaks), repairs with a toolbox, crashes and burning wrecks you can salvage.
+- **Parachute:** crafted from wool, string and leather; bail out of the helicopter or open it in any free fall.
+
+**Getting one:** it is never crafted. The airframe and its parts are found in chests and put together on the airframe. Fuel drums, toolboxes, rockets and parachutes are crafted. In creative mode, one item places a complete, armed helicopter.
+
+Install it on the server **and** on every client. Gunworks is optional (its bullets can hit helicopters).
+"""
+authors = ["Galaxis_Boarder"]
+license = "MIT"
+icon = "icon.png"
+categories = [
+    "transportation",
+    "technology",
+]
+
+[[screenshots]]
+path = "helicopters.png"
+caption = "The UH-1H Huey over water"
+
+[[screenshots]]
+path = "controls.png"
+caption = "The cockpit with working instruments"
+
+[[screenshots]]
+path = "cabin.png"
+caption = "The open cabin with its seats and an M60D door gun"

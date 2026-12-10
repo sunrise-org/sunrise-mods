@@ -1,0 +1,20 @@
+version = "0.1.0"
+kind = "native-mod"
+tag = "v0.1.0"
+published = "2026-12-09T18:38:43Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1490304655
+dependencies = []
+
+[file]
+url = "https://github.com/Flo-bot-png/helicopters/releases/download/v0.1.0/helicopters-0.1.0.smod"
+size = 3051211
+sha256 = "4d48578198f0db7bb0ee04d13ccd129ab63789c051dd8c9ff991d30f4e884688"
+attestation = "https://github.com/Flo-bot-png/helicopters/releases/download/v0.1.0/helicopters-0.1.0.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Flo-bot-png/helicopters/releases/download/v0.1.0/helicopters-0.1.0.page.tar"
+size = 1774592
+sha256 = "34d325640f4b76260989a9102406a1a9b29cf0d61a9cc2d21a135c48266ded2a"
+attestation = "https://github.com/Flo-bot-png/helicopters/releases/download/v0.1.0/helicopters-0.1.0.page.tar.sigstore.json"
