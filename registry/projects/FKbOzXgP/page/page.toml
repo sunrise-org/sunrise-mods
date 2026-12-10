@@ -1,0 +1,42 @@
+name = "Mystical Agriculture"
+summary = "Mystical Agriculture on Sunrise: the Inferium crop with its seeds, essence and ingots. An early alpha."
+description = """
+A Sunrise (Minecraft 26.3) port of **Mystical Agriculture**, carried over from AdLf0208's Horizon port. It needs no
+other mod, and no original Java jar.
+
+- **The Inferium crop.** The Inferium Crop block with its growth stages, Inferium Seeds, Inferium Essence, the
+  Prosperity Ingot and the Inferium Ingot, with the original's textures, models and language entries.
+- **Two recipes.** Inferium Seeds (eight Inferium Essence around wheat seeds) and the Inferium Ingot (a Prosperity
+  Ingot with two Inferium Essence).
+- **Growth and bone meal.** The crop grows at the vanilla wheat pace on farmland. Bone meal is spent on a young
+  crop without growing it, and a ripe crop does not take it, as in the original.
+- **The harvest rules.** A broken crop leaves essence only when ripe and one seed, with a chance of a second seed
+  read from the farmland under it, whether it is broken by hand, by a mob, by a piston or water, or by an
+  explosion. The rules are unit tested in the mod's Rust runtime. The other tiers (and the essence farmland that
+  raises the yield), the crops beyond Inferium, the Infusion Altar, the Awakening Altar and the other machines are
+  not in this release.
+
+This is an early alpha, not the full mod. Mystical Agradditions, the separate add-on that adds the tier-6
+crops, needs this mod.
+
+**Credits and licences.** Mystical Agriculture is by BlakeBr0 (MIT). This is a Sunrise port of AdLf0208's Horizon
+port (MIT); the Rust is a clean-room rewrite and the textures, models and language files are the original's. The
+port is MIT. Not endorsed by the original author.
+"""
+authors = [
+    "Sunrise port: nugwa",
+    "Horizon port: AdLf0208",
+    "BlakeBr0",
+]
+license = "MIT"
+homepage = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise"
+issues = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise/issues"
+icon = "icon.png"
+categories = [
+    "game-mechanics",
+    "magic",
+]
+
+[[screenshots]]
+path = "inferium-crop.png"
+caption = "A patch of Inferium crops on watered farmland, ripe and still growing, on Sunrise Dev 814d486 (offscreen capture)"

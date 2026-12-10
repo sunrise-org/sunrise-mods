@@ -1,0 +1,20 @@
+version = "0.3.0-alpha.1"
+kind = "native-mod"
+tag = "v0.3.0-alpha.1"
+published = "2026-12-10T05:55:24Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1489460720
+dependencies = []
+
+[file]
+url = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise/releases/download/v0.3.0-alpha.1/mysticalagriculture-0.3.0-alpha.1.smod"
+size = 250093
+sha256 = "0359ae570221177ad15534e80951ca192dd21d05c346c0e30a198e2c668cc650"
+attestation = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise/releases/download/v0.3.0-alpha.1/mysticalagriculture-0.3.0-alpha.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise/releases/download/v0.3.0-alpha.1/mysticalagriculture-0.3.0-alpha.1.page.tar"
+size = 1065984
+sha256 = "dc0b43af68c1c0ebb44a01d7eccc398bf2aacdf593611ddc8444e2542360f3cc"
+attestation = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise/releases/download/v0.3.0-alpha.1/mysticalagriculture-0.3.0-alpha.1.page.tar.sigstore.json"
