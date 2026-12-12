@@ -1347,15 +1347,16 @@ fn collection_is_published_with_its_publisher_icon_and_listed_members() {
 }
 
 /// Counts from downloads.py go onto the projects and collections they name; an id it leaves out,
-/// and a counter that isn't this collection's `collection-installs` asset, get none.
+/// and a counter that isn't that very project's or collection's `install-counters` asset, get none.
 #[test]
 fn download_counts_are_written_where_they_are_known() {
     let temp = collection_checkout();
     fs::write(
         temp.path().join("downloads.json"),
-        r#"{"projects": {"Ab3dE9xQ": 1234},
+        r#"{"projects": {"Ab3dE9xQ": {"installs": 1234,
+                "counter": "https://github.com/sunrise-org/sunrise-mods/releases/download/install-counters/project-Ab3dE9xQ"}},
             "collections": {"Cc77aaQ1": {"installs": 7,
-                "counter": "https://github.com/sunrise-org/sunrise-mods/releases/download/collection-installs/Cc77aaQ1"}}}"#,
+                "counter": "https://github.com/sunrise-org/sunrise-mods/releases/download/install-counters/collection-Cc77aaQ1"}}}"#,
     )
     .unwrap();
     let args = [
@@ -1391,13 +1392,15 @@ fn download_counts_are_written_where_they_are_known() {
     assert_eq!(value["collections"][0]["downloads"], 7);
     assert_eq!(
         value["collections"][0]["counter"],
-        "https://github.com/sunrise-org/sunrise-mods/releases/download/collection-installs/Cc77aaQ1"
+        "https://github.com/sunrise-org/sunrise-mods/releases/download/install-counters/collection-Cc77aaQ1"
     );
 
-    // Another collection's counter, or another address, is not this collection's.
+    // Another collection's counter, a project's counter of the same id, or another address,
+    // is not this collection's.
     for counter in [
-        "https://github.com/sunrise-org/sunrise-mods/releases/download/collection-installs/Other000",
-        "https://example.org/sunrise-org/sunrise-mods/releases/download/collection-installs/Cc77aaQ1",
+        "https://github.com/sunrise-org/sunrise-mods/releases/download/install-counters/collection-Other000",
+        "https://github.com/sunrise-org/sunrise-mods/releases/download/install-counters/project-Cc77aaQ1",
+        "https://example.org/sunrise-org/sunrise-mods/releases/download/install-counters/collection-Cc77aaQ1",
     ] {
         fs::remove_dir_all(temp.path().join("output")).unwrap();
         fs::write(
