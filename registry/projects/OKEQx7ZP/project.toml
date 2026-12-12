@@ -1,0 +1,9 @@
+id = "OKEQx7ZP"
+slug = "mysticalagradditions"
+mod = "mysticalagradditions"
+kind = "native-mod"
+owners = ["Nugwa628"]
+repository = 1489460818
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-10"
