@@ -1,0 +1,52 @@
+name = "Rim"
+summary = "Pilot giant Jaegers and fight Kaiju that rise from the sea. A port of the Rim mod."
+description = """
+## Jaegers against Kaiju
+
+Giant monsters rise from the sea and attack your coastline, and each attack is worse than the last. Build a Jaeger, climb into the conn-pod and fight back.
+
+- **Six pilotable Jaegers:** Gipsy Danger, Cherno Alpha, Striker Eureka, Crimson Typhoon, Coyote Tango and Horizon Brave.
+- **Eight Kaiju**, from Category I to V, each with its own attacks and defenses.
+- **Carcasses and interiors:** enter a dead Kaiju and harvest it.
+- **Progression:** Jaeger Bay, wrecks, upgrades, scanner, field manual and the Kaiju Dealer villager.
+
+## Not ported yet
+
+The physical Breach structure, village defense, the damage report and the Kaiju egg.
+
+## Credits
+
+Original [Rim](https://www.curseforge.com/minecraft/mc-mods/rim) mod by **ThePoupyBuTers**: the idea, models, textures, sounds and design are theirs. Published with their permission. Port by [BRONX-BR01](https://github.com/BRONX-BR01). Fan-made, not affiliated with the owners of Pacific Rim.
+"""
+authors = [
+    "ThePoupyBuTers (original Rim mod)",
+    "BRONX-BR01 (port)",
+]
+license = "LicenseRef-Rim-Permission"
+homepage = "https://github.com/BRONX-BR01/rim-starling-port"
+icon = "icon.png"
+categories = [
+    "mobs",
+    "technology",
+    "adventure",
+]
+
+[[screenshots]]
+path = "01-incinerator.jpg"
+caption = "Cherno Alpha burning a Kaiju with its Incinerators."
+
+[[screenshots]]
+path = "02-karloff-handshake.jpg"
+caption = "Karloff coming in from the sea."
+
+[[screenshots]]
+path = "03-cherno-piloto.jpg"
+caption = "A pilot next to Cherno Alpha."
+
+[[screenshots]]
+path = "04-por-do-sol.jpg"
+caption = "Cherno Alpha at sunset."
+
+[[screenshots]]
+path = "05-noite.jpg"
+caption = "A Jaeger at night."
