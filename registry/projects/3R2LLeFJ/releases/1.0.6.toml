@@ -1,0 +1,20 @@
+version = "1.0.6"
+kind = "native-mod"
+tag = "v1.0.6"
+published = "2026-12-12T18:44:46Z"
+sunrise = "dev-2026-11-26-ba1f24e"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1449679895
+dependencies = []
+
+[file]
+url = "https://github.com/evanderfox/strangely-charming/releases/download/v1.0.6/strangely_charming-1.0.6.smod"
+size = 52658002
+sha256 = "4431dc48bed27f132502082905e1be4e10f521b509de2f297ea49e0fec559390"
+attestation = "https://github.com/evanderfox/strangely-charming/releases/download/v1.0.6/strangely_charming-1.0.6.smod.sigstore.json"
+
+[page]
+url = "https://github.com/evanderfox/strangely-charming/releases/download/v1.0.6/strangely_charming-1.0.6.page.tar"
+size = 1310208
+sha256 = "25d81bfc66249a4450c8105568c28e733f149fe317f303d77b6a8af3f9d1938d"
+attestation = "https://github.com/evanderfox/strangely-charming/releases/download/v1.0.6/strangely_charming-1.0.6.page.tar.sigstore.json"

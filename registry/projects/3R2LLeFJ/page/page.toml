@@ -8,7 +8,7 @@ Back in the Overworld, use the Kiln and Table Saw for building materials and per
 authors = ["EvanderFox"]
 license = "MIT AND CC-BY-NC-ND-4.0 AND CC0-1.0 AND LicenseRef-Sunrise"
 homepage = "https://evander.wtf/sc/"
-issues = "https://github.com/rewenx/strangely-charming/issues"
+issues = "https://github.com/evanderfox/strangely-charming/issues"
 icon = "icon.png"
 categories = ["adventure"]
 
