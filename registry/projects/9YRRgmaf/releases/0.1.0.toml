@@ -1,0 +1,20 @@
+version = "0.1.0"
+kind = "native-mod"
+tag = "v0.1.0"
+published = "2026-12-15T15:58:16Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1498012995
+dependencies = []
+
+[file]
+url = "https://github.com/Strpdslvr/daybreak/releases/download/v0.1.0/daybreak-0.1.0.smod"
+size = 76685
+sha256 = "c7944bb8f56141bc92fab19ef2ab5d2428af0032885d8c1595a8bfe4b8b99f61"
+attestation = "https://github.com/Strpdslvr/daybreak/releases/download/v0.1.0/daybreak-0.1.0.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Strpdslvr/daybreak/releases/download/v0.1.0/daybreak-0.1.0.page.tar"
+size = 601088
+sha256 = "862ea2c921ddc91b8c60f3d489f2c880c300f939220395f64368662da3937cd8"
+attestation = "https://github.com/Strpdslvr/daybreak/releases/download/v0.1.0/daybreak-0.1.0.page.tar.sigstore.json"

@@ -1,0 +1,35 @@
+name = "Daybreak"
+summary = "Coordinates, clock, gear and potion timers on screen, in one menu that is nice to use."
+description = """
+Daybreak puts what you need in survival on your screen and keeps the rest out of the way.
+
+Press **Right Shift** to open the menu. Type to search, drag anything on your screen to move it, scroll over it to resize it, and press Ctrl+Z to undo. Point at something that is switched off to see it before you turn it on.
+
+- **Coordinates:** position, biome, direction, and the matching Nether position.
+- **Clock:** your world's time and day.
+- **Speed:** frames per second, and ping on servers.
+- **Armor and tools:** uses left in what you wear and hold, with a warning when something is nearly worn out.
+- **Effects:** potion effects and the time they have left.
+
+The first time you enter a world, pick Minimal, Survival or Everything as a starting point. Everything can be changed later, including the menu key, sounds, blur and motion.
+
+Daybreak runs only on your computer. It sends nothing to servers and automates nothing.
+"""
+authors = ["StripedSilver"]
+license = "MIT"
+homepage = "https://gitlab.com/StripedSilver/daybreak"
+issues = "https://gitlab.com/StripedSilver/daybreak/-/issues"
+icon = "icon.png"
+categories = ["utility"]
+
+[[screenshots]]
+path = "menu.jpg"
+caption = "The menu, with the armor display selected. Its header shows the world's time of day."
+
+[[screenshots]]
+path = "screen.jpg"
+caption = "Position, time, potion effects and gear while playing."
+
+[[screenshots]]
+path = "start.jpg"
+caption = "The first time, pick a starting point and see it on your screen."
