@@ -1,0 +1,20 @@
+version = "1.4.1"
+kind = "native-mod"
+tag = "v1.4.1"
+published = "2026-12-15T12:09:44Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1497671876
+dependencies = []
+
+[file]
+url = "https://github.com/apikun/mcm-no-way/releases/download/v1.4.1/no_way-1.4.1.smod"
+size = 106848
+sha256 = "b564caefbc26ee99fbda9d6870f208de95fdaf4876d0870165cdb87e1a3a8da8"
+attestation = "https://github.com/apikun/mcm-no-way/releases/download/v1.4.1/no_way-1.4.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/apikun/mcm-no-way/releases/download/v1.4.1/no_way-1.4.1.page.tar"
+size = 1446400
+sha256 = "6165866a934a36848f70d419421e37911ae8836b9c26d6fbc486a38670b1280a"
+attestation = "https://github.com/apikun/mcm-no-way/releases/download/v1.4.1/no_way-1.4.1.page.tar.sigstore.json"

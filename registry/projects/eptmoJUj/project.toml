@@ -1,0 +1,9 @@
+id = "eptmoJUj"
+slug = "no_way"
+mod = "no_way"
+kind = "native-mod"
+owners = ["apikun"]
+repository = 1497671876
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-15"

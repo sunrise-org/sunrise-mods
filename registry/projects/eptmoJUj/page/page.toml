@@ -1,0 +1,22 @@
+name = "No Waypoints/Locator Bar"
+summary = "Disables the Waypoints/Locator Bar: the server stops tracking waypoints and the client can always hide the bar."
+description = """
+A 1:1 Sunrise port of [litetex's **No Waypoints/Locator Bar**](https://github.com/litetex-oss/mcm-no-way) (Apache-2.0).
+
+**Server side** — all waypoint tracking is cancelled at the per-tick glue point (`ServerGame::lan_update_waypoints`, where Sunrise folds the original's `ServerWaypointManager` methods): no player or entity is tracked as a waypoint transmitter or receiver, no waypoint packets are sent, and the `locator_bar` gamerule has no effect.
+
+**Client side** — an "always hide the locator bar" toggle (default **F10**, on by default) cancels the `minecraft:contextual_info_bar` layer while the server tracks waypoints, so the locator bar never shows. The toggle state is kept in `no_way.json5` in the config folder, exactly like the original's `no-way.json5`.
+
+Ported from the original Fabric mod by litetex; the icon comes from the original project. Licensed under the Apache License 2.0, same as the original.
+"""
+authors = [
+    "litetex",
+    "apikun",
+]
+license = "Apache-2.0"
+icon = "icon.png"
+categories = []
+
+[[screenshots]]
+path = "locator-bar-hidden.png"
+caption = "Illustration: with No Way! installed the locator bar stays hidden and only the experience bar remains."
