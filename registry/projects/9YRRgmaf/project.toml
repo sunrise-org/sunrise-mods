@@ -1,0 +1,9 @@
+id = "9YRRgmaf"
+slug = "daybreak"
+mod = "daybreak"
+kind = "native-mod"
+owners = ["Strpdslvr"]
+repository = 1498012995
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-15"
