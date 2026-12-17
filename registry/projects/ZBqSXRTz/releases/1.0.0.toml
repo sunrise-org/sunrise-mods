@@ -1,0 +1,20 @@
+version = "1.0.0"
+kind = "native-mod"
+tag = "v1.0.0"
+published = "2026-12-17T04:25:09Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1499316476
+dependencies = []
+
+[file]
+url = "https://github.com/SkyeSlav/durability-ping/releases/download/v1.0.0/durability_ping-1.0.0.smod"
+size = 602737
+sha256 = "015b3e227acef8f910956f300129462736061a05e2df0e0b719e33e14f6d9cd6"
+attestation = "https://github.com/SkyeSlav/durability-ping/releases/download/v1.0.0/durability_ping-1.0.0.smod.sigstore.json"
+
+[page]
+url = "https://github.com/SkyeSlav/durability-ping/releases/download/v1.0.0/durability_ping-1.0.0.page.tar"
+size = 164864
+sha256 = "554017588e5af7747242ad66b0fd065050f33261fe1e8aefec901bc050739f00"
+attestation = "https://github.com/SkyeSlav/durability-ping/releases/download/v1.0.0/durability_ping-1.0.0.page.tar.sigstore.json"
