@@ -1,0 +1,9 @@
+id = "BHMwnOz0"
+slug = "geckolib"
+mod = "geckolib"
+kind = "native-mod"
+owners = ["Xmilon"]
+repository = 1474529560
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-05"
