@@ -1,5 +1,5 @@
 name = "Daybreak"
-summary = "Coordinates, clock, gear and potion timers on screen, in one menu that is nice to use."
+summary = "Coordinates, clock, gear, waypoints, zoom, fullbright and more, in one menu that is nice to use."
 description = """
 Daybreak puts what you need in survival on your screen and keeps the rest out of the way.
 
@@ -10,8 +10,30 @@ Press **Right Shift** to open the menu. Type to search, drag anything on your sc
 - **Speed:** frames per second, and ping on servers.
 - **Armor and tools:** uses left in what you wear and hold, with a warning when something is nearly worn out.
 - **Effects:** potion effects and the time they have left.
+- **Compass:** which way you look, with your waypoints and last death on a strip at the top of your screen.
+- **Supplies:** what you hold and what you rely on: arrows, rockets, torches, totems, free slots.
+- **Pickups:** what you just picked up, added together.
+- **Hidden hunger:** saturation as a thin bar above your food, and what the food in your hand would add.
+- **Waypoints:** press **B** to mark where you stand, or add a spot by its coordinates (paste them in). Look at a mark to see its name and distance. Every world and server has its own.
+- **Last death:** marks where you died until you get back there.
+- **Zoom:** hold **C** to look closer, and scroll to change how much.
+- **Fullbright:** press **N** to see in the dark in your own worlds and on servers (client-side only), as if every corner had a torch.
+- **Safe light:** press **H** to mark where monsters can appear on the ground around you.
+- **Low fire:** flames cover less of your view when you burn.
+- **Keystrokes:** your movement keys and mouse clicks on screen, with optional clicks per second.
+- **Attack indicator:** a bar under your crosshair that fills as your swing comes back to full strength, and can hide when full.
+- **Pace:** how fast you are going in blocks per second or km/h.
+- **Light level:** block and sky light where you stand, and whether monsters can spawn there.
+- **Item use:** a bar under your crosshair while you eat, drink, draw a bow or use an item, with seconds left.
+- **Chat clock:** your world's time next to each chat message, with a 24-hour option.
+- **Chunk borders:** lines on the ground at every chunk edge around you (1-6 chunks).
+- **Clear fog:** see further through water, lava, powder snow and darkness (Light or Off).
+- **Steady FOV:** keep your field of view still when you sprint, fly or get a speed boost.
+- **Clean view:** hide your hand and the block outline you look at (separate toggles).
 
-The first time you enter a world, pick Minimal, Survival or Everything as a starting point. Everything can be changed later, including the menu key, sounds, blur and motion.
+Under **Settings > Style** the menu can switch to a **Floating** ClickGUI: six panels you can drag anywhere, with a search that also finds setting names and typos, soft notes as you click, and a layout it remembers.
+
+The first time you enter a world, pick Minimal, Survival or Everything as a starting point. Everything can be changed later, including the keys, sounds, style, blur and motion.
 
 Daybreak runs only on your computer. It sends nothing to servers and automates nothing.
 """
@@ -24,11 +46,11 @@ categories = ["utility"]
 
 [[screenshots]]
 path = "menu.jpg"
-caption = "The menu, with the armor display selected. Its header shows the world's time of day."
+caption = "The menu, with this world's waypoints. Its header shows the world's time of day."
 
 [[screenshots]]
 path = "screen.jpg"
-caption = "Position, time, potion effects and gear while playing."
+caption = "Compass, waypoints, the last death, supplies, pickups, position, time, effects and gear while playing."
 
 [[screenshots]]
 path = "start.jpg"
