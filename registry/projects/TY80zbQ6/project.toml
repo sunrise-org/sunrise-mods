@@ -1,0 +1,9 @@
+id = "TY80zbQ6"
+slug = "sunrise_preventer"
+mod = "sunrise_preventer"
+kind = "native-mod"
+owners = ["brysmax"]
+repository = 1484982600
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-19"
