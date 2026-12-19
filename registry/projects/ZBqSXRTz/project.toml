@@ -1,0 +1,9 @@
+id = "ZBqSXRTz"
+slug = "durability_ping"
+mod = "durability_ping"
+kind = "native-mod"
+owners = ["SkyeSlav"]
+repository = 1499316476
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-17"

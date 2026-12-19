@@ -1,0 +1,19 @@
+name = "Durability Ping"
+summary = "Durability warnings for Sunrise: a red action-bar notice and a double ping before your gear breaks."
+description = """
+Durability Ping for Sunrise warns with a red action-bar notice and a double ping sound when a held tool, weapon, or armor piece is about to break.
+
+It watches the main hand, off hand, and all four armor pieces (Elytra included through the chest slot), and names every low item in use on one line, hand first, then armor. The notice stays up while the item is held or worn and clears the moment nothing low is in use. It warns at 10% durability left by default, takes Unbreaking into account, and warns again after a repair or a replacement.
+
+The double ping does not blend with vanilla XP pickup sounds. While the notice stays up, reminder double pings follow every 30, 20, or 10 seconds depending on how many uses the most urgent item has left. Built for Sunrise; also runs on Starling, which is built on Sunrise.
+"""
+authors = ["SkyeSlav"]
+license = "MIT"
+homepage = "https://github.com/SkyeSlav/durability-ping"
+issues = "https://github.com/SkyeSlav/durability-ping/issues"
+icon = "icon.png"
+categories = ["utility"]
+
+[[screenshots]]
+path = "durability-ping.jpg"
+caption = "The low-durability warning above the hotbar"
