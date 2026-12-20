@@ -1,0 +1,12 @@
+name = "Preventer"
+summary = "Stops accidental block breaks, tool use and mob hits before they happen."
+description = "Preventer protects your world from misclicks. It refuses clicks on fragile or valuable blocks such as glass, budding amethyst, spawners, crops that are not mature, cake, signs and the dragon egg, blocks tool transformations like stripping logs or hoeing dirt, stops accidental interaction with item frames, and prevents attacks on villagers, wandering traders, golems and end crystals. Hold the override key to bypass the block rules, and use /preventer debug to see the state of the mod."
+authors = ["brysmax"]
+license = "MIT"
+homepage = "https://github.com/brysmax/sunrise-preventer"
+icon = "icon.png"
+categories = ["utility"]
+
+[[screenshots]]
+path = "overview.png"
+caption = "What Preventer protects: blocks, tools, mobs and item frames"

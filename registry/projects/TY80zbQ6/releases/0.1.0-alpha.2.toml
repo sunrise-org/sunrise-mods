@@ -1,0 +1,20 @@
+version = "0.1.0-alpha.2"
+kind = "native-mod"
+tag = "v0.1.0-alpha.2"
+published = "2026-12-19T17:40:46Z"
+sunrise = "nightly-2026-11-20-9425651"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1484982600
+dependencies = []
+
+[file]
+url = "https://github.com/brysmax/sunrise-preventer/releases/download/v0.1.0-alpha.2/sunrise_preventer-0.1.0-alpha.2.smod"
+size = 15402
+sha256 = "6032bde501568d5a9228421cab9aa213fd4830197d122cd7f7a79c2e87433ee6"
+attestation = "https://github.com/brysmax/sunrise-preventer/releases/download/v0.1.0-alpha.2/sunrise_preventer-0.1.0-alpha.2.smod.sigstore.json"
+
+[page]
+url = "https://github.com/brysmax/sunrise-preventer/releases/download/v0.1.0-alpha.2/sunrise_preventer-0.1.0-alpha.2.page.tar"
+size = 9728
+sha256 = "8578bc32f349bf61c3f166a8d03d400639e65e4c0ab79401646a847bef051476"
+attestation = "https://github.com/brysmax/sunrise-preventer/releases/download/v0.1.0-alpha.2/sunrise_preventer-0.1.0-alpha.2.page.tar.sigstore.json"
