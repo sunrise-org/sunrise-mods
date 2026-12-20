@@ -6,36 +6,113 @@ use std::{
 };
 
 use serde::{Deserialize, Serialize};
-use sunrise_mod_package::index::stable_tag;
-use sunrise_release_sign::{Channel, build_title_version, is_build, nightly_date};
+use sunrise_release_sign::{Channel, build_title_version, parse_build, parse_nightly_tag};
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
 use crate::{
     command_output, game_build,
-    schema::{BuildName, Commit, RepositoryName, Sha256},
+    schema::{
+        BuildName, CalendarDate, Commit, GameVersion, RepositoryName, Sha256, is_stable_build,
+    },
 };
 
 pub const SUNRISE: &str = "sunrise-org/sunrise";
 const SURFACE: &str = "surface.json";
 const SDK: &str = "sdk.json";
-// Registry v2's offered-build policy: ten published builds with a surface per rolling channel.
 const ROLLING_BUILDS: usize = 10;
 
-#[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct RawBuild {
+    id: BuildName,
+    commit: Commit,
+    #[serde(default)]
+    game: Option<GameVersion>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "RawBuild")]
 pub struct Build {
     pub id: BuildName,
     pub commit: Commit,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub game: Option<GameVersion>,
+}
+
+impl TryFrom<RawBuild> for Build {
+    type Error = String;
+
+    fn try_from(raw: RawBuild) -> Result<Self, Self::Error> {
+        check_build_game(&raw.id, raw.game.as_ref())?;
+        Ok(Self {
+            id: raw.id,
+            commit: raw.commit,
+            game: raw.game,
+        })
+    }
+}
+
+impl Build {
+    pub fn game_line(&self) -> GameVersion {
+        self.game.clone().unwrap_or_else(|| self.id.game_line())
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawOffered {
+    id: BuildName,
+    commit: Commit,
+    surface: Sha256,
+    #[serde(default)]
+    game: Option<GameVersion>,
 }
 
 /// A build the registry offers: its verdicts are complete for the surface named here.
-#[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "RawOffered")]
 pub struct Offered {
     pub id: BuildName,
     pub commit: Commit,
     /// SHA-256 of the build's signed `surface.json`.
     pub surface: Sha256,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub game: Option<GameVersion>,
+}
+
+impl TryFrom<RawOffered> for Offered {
+    type Error = String;
+
+    fn try_from(raw: RawOffered) -> Result<Self, Self::Error> {
+        check_build_game(&raw.id, raw.game.as_ref())?;
+        Ok(Self {
+            id: raw.id,
+            commit: raw.commit,
+            surface: raw.surface,
+            game: raw.game,
+        })
+    }
+}
+
+impl Offered {
+    pub fn game_line(&self) -> GameVersion {
+        self.game.clone().unwrap_or_else(|| self.id.game_line())
+    }
+}
+
+fn check_build_game(id: &BuildName, game: Option<&GameVersion>) -> Result<(), String> {
+    if let Some(game) = game {
+        let expected = id.game_line();
+        if game.as_str() != expected.as_str() {
+            return Err(format!(
+                "build {} declares game {}, expected {}",
+                id.as_str(),
+                game.as_str(),
+                expected.as_str()
+            ));
+        }
+    }
+    Ok(())
 }
 
 /// A published Sunrise release that carries an SDK descriptor, and what the offered-build policy
@@ -75,16 +152,22 @@ struct GithubAsset {
     size: u64,
 }
 
+struct SignedSdkInfo {
+    commit: String,
+    game: String,
+}
+
 trait Releases {
     fn releases(&self) -> Result<Vec<GithubRelease>, String>;
-    fn stable_commits(&self) -> Result<BTreeMap<String, Commit>, String>;
-    /// The commit named by the game release's own signed `sdk.json`, verified under `build`.
-    fn signed_commit(
+    fn tag_commits(&self) -> Result<BTreeMap<String, Commit>, String>;
+    /// The commit and game line named by the game release's signed `sdk.json`, verified under `build`.
+    fn signed_info(
         &self,
         release: &GithubRelease,
         build: &str,
+        expected_commit: &Commit,
         channel: Option<Channel>,
-    ) -> Result<String, String>;
+    ) -> Result<SignedSdkInfo, String>;
 }
 
 struct Github;
@@ -103,12 +186,13 @@ impl Releases for Github {
         Ok(pages.into_iter().flatten().collect())
     }
 
-    fn signed_commit(
+    fn signed_info(
         &self,
         release: &GithubRelease,
         build: &str,
+        expected_commit: &Commit,
         channel: Option<Channel>,
-    ) -> Result<String, String> {
+    ) -> Result<SignedSdkInfo, String> {
         let size = |name: &str| {
             let mut rows = release.assets.iter().filter(|row| row.name == name);
             match (rows.next(), rows.next()) {
@@ -117,34 +201,66 @@ impl Releases for Github {
             }
         };
         let repository = RepositoryName::parse(SUNRISE.to_owned())?;
-        let sdk = game_build::signed_sdk(&release.tag_name, &size, &repository, build, channel)?;
-        Ok(sdk.build.commit)
+        let sdk = game_build::signed_sdk(
+            &release.tag_name,
+            &size,
+            &repository,
+            build,
+            expected_commit.as_str(),
+            Some(release.target_commitish.as_str()),
+            channel,
+        )?;
+        Ok(SignedSdkInfo {
+            commit: sdk.build.commit,
+            game: sdk.build.game,
+        })
     }
 
-    fn stable_commits(&self) -> Result<BTreeMap<String, Commit>, String> {
+    fn tag_commits(&self) -> Result<BTreeMap<String, Commit>, String> {
         let bytes = command_output(Command::new("git").args([
             "ls-remote",
             "--tags",
             "https://github.com/sunrise-org/sunrise.git",
-            "refs/tags/26.3-*",
         ]))?;
         let refs = std::str::from_utf8(&bytes).map_err(|e| e.to_string())?;
-        let mut tags = BTreeMap::new();
-        let mut peeled = BTreeMap::new();
-        for line in refs.lines() {
-            let (commit, reference) = line.split_once('\t').ok_or("unexpected Git ref listing")?;
-            let tag = reference
-                .strip_prefix("refs/tags/")
-                .ok_or("expected a Git tag")?;
-            if let Some(tag) = tag.strip_suffix("^{}") {
-                peeled.insert(tag.to_owned(), Commit::parse(commit.to_owned())?);
-            } else {
-                tags.insert(tag.to_owned(), Commit::parse(commit.to_owned())?);
-            }
-        }
-        tags.extend(peeled);
-        Ok(tags)
+        parse_tag_refs(refs)
     }
+}
+
+fn is_game_release_tag(tag: &str) -> bool {
+    is_stable_build(tag)
+        || parse_nightly_tag(tag).is_some_and(|n| {
+            n.date
+                .is_none_or(|d| CalendarDate::parse(d.to_owned()).is_ok())
+        })
+        || parse_build(Channel::Dev, tag)
+            .is_some_and(|d| CalendarDate::parse(d.date.to_owned()).is_ok())
+}
+
+fn parse_tag_refs(refs: &str) -> Result<BTreeMap<String, Commit>, String> {
+    let mut tags = BTreeMap::new();
+    let mut peeled = BTreeMap::new();
+    for line in refs.lines() {
+        let (commit, reference) = line.split_once('\t').ok_or("unexpected Git ref listing")?;
+        let tag = reference
+            .strip_prefix("refs/tags/")
+            .ok_or("expected a Git tag")?;
+        let (tag, is_peeled) = match tag.strip_suffix("^{}") {
+            Some(tag) => (tag, true),
+            None => (tag, false),
+        };
+        if !is_game_release_tag(tag) {
+            continue;
+        }
+        let commit = Commit::parse(commit.to_owned())?;
+        if is_peeled {
+            peeled.insert(tag.to_owned(), commit);
+        } else {
+            tags.insert(tag.to_owned(), commit);
+        }
+    }
+    tags.extend(peeled);
+    Ok(tags)
 }
 
 fn select(source: &impl Releases) -> Result<Vec<Considered>, String> {
@@ -156,8 +272,7 @@ fn select(source: &impl Releases) -> Result<Vec<Considered>, String> {
         .filter_map(|r| r.tag_name.strip_prefix("sdk-"))
         .collect();
     let mut stable = Vec::new();
-    let mut nightly = Vec::new();
-    let mut dev = Vec::new();
+    let mut rolling: BTreeMap<_, Vec<_>> = BTreeMap::new();
     let mut tags = None;
     let mut declined = BTreeMap::new();
     for release in &releases {
@@ -165,30 +280,45 @@ fn select(source: &impl Releases) -> Result<Vec<Considered>, String> {
         if release.draft {
             continue;
         }
-        if !release.prerelease && tag.starts_with("26.3-") && stable_tag(tag).is_some() {
+        if !release.prerelease && is_stable_build(tag) {
             if tags.is_none() {
-                tags = Some(source.stable_commits()?);
+                tags = Some(source.tag_commits()?);
             }
             let commit = tags
                 .as_ref()
                 .and_then(|tags| tags.get(tag))
                 .ok_or_else(|| format!("stable release {tag} has no Git tag"))?;
+            game_build::check_release_target(
+                tag,
+                tag,
+                None,
+                commit.as_str(),
+                Some(release.target_commitish.as_str()),
+                false,
+            )?;
+            let id = BuildName::parse(tag.clone())?;
+            let game = id.game_line();
             stable.push((
                 Build {
-                    id: BuildName::parse(tag.clone())?,
+                    id,
                     commit: commit.clone(),
+                    game: Some(game),
                 },
                 release,
                 None,
             ));
             continue;
         }
-        let (channel, list) = if tag == "nightly"
-            || nightly_date(tag).is_some_and(|date| tag.len() == "nightly-".len() + date.len())
+        let (channel, nightly_tag) = if let Some(nightly_tag) = parse_nightly_tag(tag)
+            && nightly_tag
+                .date
+                .is_none_or(|d| CalendarDate::parse(d.to_owned()).is_ok())
         {
-            (Channel::Nightly, &mut nightly)
-        } else if is_build(Channel::Dev, tag) {
-            (Channel::Dev, &mut dev)
+            (Channel::Nightly, Some(nightly_tag))
+        } else if parse_build(Channel::Dev, tag)
+            .is_some_and(|dev_build| CalendarDate::parse(dev_build.date.to_owned()).is_ok())
+        {
+            (Channel::Dev, None)
         } else {
             declined.insert(tag.as_str(), "not a game build");
             continue;
@@ -197,29 +327,49 @@ fn select(source: &impl Releases) -> Result<Vec<Considered>, String> {
             declined.insert(tag.as_str(), "a Dev or Nightly build must be a prerelease");
             continue;
         }
-        if !has_surface.contains(release.target_commitish.as_str()) {
+        if tags.is_none() {
+            tags = Some(source.tag_commits()?);
+        }
+        let tag_commit = tags.as_ref().and_then(|tags| tags.get(tag));
+        let has_release_surface = has_surface.contains(release.target_commitish.as_str())
+            || tag_commit.is_some_and(|commit| has_surface.contains(commit.as_str()));
+        if !has_release_surface {
             declined.insert(
                 tag.as_str(),
                 "no SDK release with a surface.json is published for its commit",
             );
             continue;
         }
-        let commit = Commit::parse(release.target_commitish.clone())?;
+        let tag_commit = tag_commit.ok_or_else(|| format!("release {tag} has no Git tag"))?;
         let id = release
             .name
             .as_deref()
             .and_then(|title| build_title_version(channel, title))
             .ok_or_else(|| format!("release {tag} does not name an exact build in its title"))?;
-        let short = id
-            .rsplit_once('-')
-            .map(|(_, short)| short)
-            .ok_or("missing build suffix")?;
-        if !commit.as_str().starts_with(short)
-            || (channel == Channel::Dev && id != *tag)
-            || (channel == Channel::Nightly
-                && tag != "nightly"
-                && !id.starts_with(&format!("{tag}-")))
-        {
+        game_build::check_release_target(
+            tag,
+            &id,
+            Some(channel),
+            tag_commit.as_str(),
+            Some(release.target_commitish.as_str()),
+            false,
+        )?;
+        let commit = Commit::parse(release.target_commitish.clone())?;
+        let Some(parsed) = parse_build(channel, &id)
+            .filter(|parsed| CalendarDate::parse(parsed.date.to_owned()).is_ok())
+        else {
+            return Err(format!(
+                "release {tag} and its commit do not match the title's build"
+            ));
+        };
+        let matches_tag = match (channel, nightly_tag) {
+            (Channel::Dev, _) => id == *tag,
+            (Channel::Nightly, Some(nightly_tag)) => {
+                parsed.game == nightly_tag.game && nightly_tag.date.is_none_or(|d| parsed.date == d)
+            }
+            (Channel::Nightly, None) => false,
+        };
+        if !commit.as_str().starts_with(parsed.commit) || !matches_tag {
             return Err(format!(
                 "release {tag} and its commit do not match the title's build"
             ));
@@ -229,19 +379,23 @@ fn select(source: &impl Releases) -> Result<Vec<Considered>, String> {
             .as_deref()
             .ok_or("missing release publication time")?;
         let date = OffsetDateTime::parse(date, &Rfc3339).map_err(|e| e.to_string())?;
-        list.push((
+        let id = BuildName::parse(id)?;
+        let game = id.game_line();
+        let bucket = (game.as_str().to_owned(), channel.tag());
+        rolling.entry(bucket).or_default().push((
             date,
             (
                 Build {
-                    id: BuildName::parse(id)?,
+                    id,
                     commit,
+                    game: Some(game),
                 },
                 release,
                 Some(channel),
             ),
         ));
     }
-    for list in [&mut nightly, &mut dev] {
+    for list in rolling.values_mut() {
         list.sort_unstable_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.0.id.cmp(&b.1.0.id)));
         let mut seen = BTreeSet::new();
         for (_, row) in list.drain(..) {
@@ -255,17 +409,23 @@ fn select(source: &impl Releases) -> Result<Vec<Considered>, String> {
             }
         }
     }
-    // A tag, target commit or title is only where to look. What ties a build ID to its commit is
-    // the game release's own signature over the `sdk.json` that names the commit.
     let mut offered = BTreeMap::new();
     for (build, release, channel) in stable {
         let id = build.id.as_str();
         let signed = source
-            .signed_commit(release, id, channel)
+            .signed_info(release, id, &build.commit, channel)
             .map_err(|e| format!("build {id}: {e}"))?;
-        if signed != build.commit.as_str() {
+        if signed.commit != build.commit.as_str() {
             return Err(format!(
                 "build {id}: the release's signed SDK descriptor names another commit"
+            ));
+        }
+        let expected_game = build.game_line();
+        if signed.game != expected_game.as_str() {
+            return Err(format!(
+                "build {id}: the release's signed SDK descriptor names game {}, expected {}",
+                signed.game,
+                expected_game.as_str()
             ));
         }
         offered.insert(release.tag_name.as_str(), build);

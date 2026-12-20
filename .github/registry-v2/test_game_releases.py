@@ -26,6 +26,26 @@ class GameReleases(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(json.loads(file.read_text()), [stable, dev])
 
+    def test_multiline_releases_across_pages_flatten_without_drafts(self):
+        stable_263 = {"tag_name": "26.3-0.1.0", "draft": False, "prerelease": False, "assets": [{"name": "sdk.json"}]}
+        draft_264 = {"tag_name": "26.4-0.2.0", "draft": True, "prerelease": False, "assets": [{"name": "sdk.json"}]}
+        stable_264 = {"tag_name": "26.4-0.1.0", "draft": False, "prerelease": False, "assets": [{"name": "sdk.json"}]}
+        patch_2641 = {"tag_name": "26.4.1-0.1.0", "draft": False, "prerelease": False, "assets": [{"name": "sdk.json"}]}
+        nightly_264 = {"tag_name": "nightly-26.4", "draft": False, "prerelease": True, "assets": [{"name": "sdk.json"}]}
+        dev_264 = {"tag_name": "dev-26.4-2026-12-20-1a2b3c4", "draft": False, "prerelease": True, "assets": [{"name": "sdk.json"}]}
+        sdk_264 = {"tag_name": "sdk-1a2b3c4d5e6f", "draft": False, "prerelease": True, "assets": [{"name": "sdk.json"}]}
+        draft_nightly = {"tag_name": "nightly-26.5", "draft": True, "prerelease": True, "assets": []}
+        run, file = self.write([
+            [stable_263, draft_264, stable_264],
+            [patch_2641, nightly_264],
+            [dev_264, sdk_264, draft_nightly],
+        ])
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(
+            json.loads(file.read_text()),
+            [stable_263, stable_264, patch_2641, nightly_264, dev_264, sdk_264],
+        )
+
     def test_nothing_is_written_for_an_empty_list_or_a_release_not_plainly_published(self):
         for pages in ([[]], [[{"tag_name": "dev-8", "draft": True}]], [[{"tag_name": "dev-8", "draft": None}]]):
             run, file = self.write(pages)

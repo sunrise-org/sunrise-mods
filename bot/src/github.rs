@@ -42,6 +42,8 @@ pub struct Account {
 #[derive(Deserialize)]
 pub struct Release {
     pub tag_name: String,
+    #[serde(default)]
+    pub target_commitish: Option<String>,
     pub name: Option<String>,
     pub published_at: Option<String>,
     pub draft: bool,

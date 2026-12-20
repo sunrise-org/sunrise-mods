@@ -6,8 +6,19 @@ use std::path::Path;
 use semver::Version;
 use serde::{Deserialize, Serialize};
 
-use crate::{builds::Build, dependency, fit, registry::Registry, schema::*};
+use crate::{
+    builds::{Build, Offered},
+    dependency, fit,
+    registry::{ProjectEntry, Registry},
+    schema::*,
+};
 use sunrise_mod_package::index::v2::collection::Member;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Schema {
+    V2,
+    V3,
+}
 
 /// How often each project and collection was downloaded, as `.github/registry-v2/downloads.py`
 /// writes it. An id it leaves out gets no `downloads` in the index.
@@ -176,31 +187,53 @@ pub fn write(
     serial: u64,
     generated: &str,
     downloads: &Downloads,
+    schema: Schema,
     dest: &Path,
 ) -> io::Result<()> {
     fs::create_dir_all(dest)?;
     let pages = dest.join("pages");
     // A publish never mixes the current page set with images in an earlier output.
     fs::create_dir(&pages)?;
-    let listed = || {
-        registry
-            .projects
-            .values()
-            .filter(|entry| !entry.releases.is_empty())
-            .filter_map(|entry| entry.page.as_ref().map(|page| (entry, page)))
+    let builds: Vec<&Offered> = match schema {
+        Schema::V2 => registry
+            .builds
+            .iter()
+            .filter(|build| build.id.is_v2())
+            .collect(),
+        Schema::V3 => registry.builds.iter().collect(),
     };
-    let own_verdicts: Vec<dependency::Listed<'_>> = listed()
-        .flat_map(|(entry, _)| {
-            let fit = registry.fits.get(&entry.project.id);
-            entry.releases.values().map(move |release| {
+    let offered = builds.as_slice();
+    let keep_release = |release: &Release| match schema {
+        Schema::V2 => release.sunrise.is_v2(),
+        Schema::V3 => true,
+    };
+    let listed: Vec<(&ProjectEntry, &Page, Vec<&Release>)> = registry
+        .projects
+        .values()
+        .filter_map(|entry| {
+            let page = entry.page.as_ref()?;
+            let releases: Vec<&Release> = entry
+                .releases
+                .values()
+                .filter(|release| keep_release(release))
+                .collect();
+            (!releases.is_empty()).then_some((entry, page, releases))
+        })
+        .collect();
+    let own_verdicts: Vec<dependency::Listed<'_>> = listed
+        .iter()
+        .flat_map(|(entry, _, releases)| {
+            let project = &entry.project;
+            let fit = registry.fits.get(&project.id);
+            releases.iter().map(move |&release| {
                 let row = fit.and_then(|rows| rows.get(&release.version));
                 dependency::Listed {
-                    project: &entry.project.id,
-                    mod_id: &entry.project.mod_id,
+                    project: &project.id,
+                    mod_id: &project.mod_id,
                     release,
-                    fits: registry
-                        .builds
+                    fits: offered
                         .iter()
+                        .copied()
                         .map(|build| fit::verdict(row, release, build))
                         .collect(),
                 }
@@ -210,8 +243,9 @@ pub fn write(
     // In the order of `own_verdicts`, which is the order the releases are written below.
     let mut dependency_unavailable =
         dependency::unavailable(&own_verdicts, &registry.revoked).into_iter();
-    let projects = listed()
-        .map(|(entry, page)| {
+    let projects = listed
+        .iter()
+        .map(|(entry, page, releases)| {
             let project = &entry.project;
             let id = project.id.as_str();
             let source = checkout.join("registry/projects").join(id).join("page");
@@ -250,15 +284,14 @@ pub fn write(
                     path: &project.path,
                 },
                 workflow: &project.workflow,
-                releases: entry
-                    .releases
-                    .values()
-                    .map(|release| {
+                releases: releases
+                    .iter()
+                    .map(|&release| {
                         let row = fit.and_then(|rows| rows.get(&release.version));
                         let verdicts = |fits| {
-                            registry
-                                .builds
+                            offered
                                 .iter()
+                                .copied()
                                 .filter(|build| fit::verdict(row, release, build) == Some(fits))
                                 .map(|build| &build.id)
                                 .collect()
@@ -279,7 +312,7 @@ pub fn write(
                                 .into_iter()
                                 .flatten()
                                 .map(|(build, mod_id)| DependencyUnavailable {
-                                    build: &registry.builds[build].id,
+                                    build: &offered[build].id,
                                     mod_id,
                                 })
                                 .collect(),
@@ -295,18 +328,16 @@ pub fn write(
             })
         })
         .collect::<io::Result<Vec<_>>>()?;
-    let listed: BTreeSet<&str> = projects.iter().map(|project| project.id.as_str()).collect();
+    let listed_ids: BTreeSet<&str> = projects.iter().map(|project| project.id.as_str()).collect();
     let collections = registry
         .collections
         .iter()
         .filter_map(|(id, entry)| {
-            // A member appears once its project is listed. The card still needs what every
-            // collection needs: two members and one selected by default.
             let members: Vec<_> = entry
                 .collection
                 .member
                 .iter()
-                .filter(|member| listed.contains(member.project.as_str()))
+                .filter(|member| listed_ids.contains(member.project.as_str()))
                 .collect();
             (members.len() >= 2 && members.iter().any(|member| member.default))
                 .then_some((id, entry, members))
@@ -331,15 +362,22 @@ pub fn write(
         })
         .collect::<io::Result<_>>()?;
     let index = Index {
-        schema: 2,
+        schema: match schema {
+            Schema::V2 => 2,
+            Schema::V3 => 3,
+        },
         serial,
         generated,
-        builds: registry
-            .builds
+        builds: offered
             .iter()
+            .copied()
             .map(|build| Build {
                 id: build.id.clone(),
                 commit: build.commit.clone(),
+                game: match schema {
+                    Schema::V2 => None,
+                    Schema::V3 => Some(build.game_line()),
+                },
             })
             .collect(),
         categories: &registry.categories,
