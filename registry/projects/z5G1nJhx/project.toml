@@ -1,0 +1,9 @@
+id = "z5G1nJhx"
+slug = "auto_elytra"
+mod = "auto_elytra"
+kind = "native-mod"
+owners = ["Dasko2"]
+repository = 1497354394
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-20"
