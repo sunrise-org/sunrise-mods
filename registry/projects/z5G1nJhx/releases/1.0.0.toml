@@ -1,0 +1,20 @@
+version = "1.0.0"
+kind = "native-mod"
+tag = "v1.0.0"
+published = "2026-12-20T10:41:17Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1497354394
+dependencies = []
+
+[file]
+url = "https://github.com/Dasko2/AutoElytraSun/releases/download/v1.0.0/auto_elytra-1.0.0.smod"
+size = 51917
+sha256 = "1aa7ea82f98ceeca4e8b3407e4e3ecb5699a028cd30f7ef107bfaeb4fb7154cd"
+attestation = "https://github.com/Dasko2/AutoElytraSun/releases/download/v1.0.0/auto_elytra-1.0.0.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Dasko2/AutoElytraSun/releases/download/v1.0.0/auto_elytra-1.0.0.page.tar"
+size = 645632
+sha256 = "5c0507686638c6ef828375fa44c6064da653bf4f77bffb1548cb6c32c509f54f"
+attestation = "https://github.com/Dasko2/AutoElytraSun/releases/download/v1.0.0/auto_elytra-1.0.0.page.tar.sigstore.json"

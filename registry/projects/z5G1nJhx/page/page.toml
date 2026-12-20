@@ -1,0 +1,23 @@
+name = "Auto Elytra"
+summary = "Double jump in mid-air to put on your elytra and glide, then get your best chestplate back when you land."
+description = """
+Auto Elytra swaps your armor for you.
+
+- **Take off:** jump a second time in mid-air and your best elytra is equipped, then you start gliding.
+- **Land:** touch the ground, water or lava and your best chestplate is put back on. Binding curse chestplates are never swapped.
+- **Toggle:** bind a key in Options > Controls to switch the mod on or off.
+
+A client-side port to Sunrise of [Auto Elytra](https://github.com/Anti-Vision/auto_elytra) by Anti-Vision, under the MIT license.
+"""
+authors = [
+    "Anti-Vision",
+    "Dasko2",
+]
+license = "MIT"
+homepage = "https://github.com/Dasko2/AutoElytraSun"
+icon = "icon.png"
+categories = ["equipment"]
+
+[[screenshots]]
+path = "screenshot.png"
+caption = "Auto Elytra in game"
