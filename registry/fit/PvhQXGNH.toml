@@ -1,7 +1,7 @@
 [[release]]
 version = "0.1.0"
 package = "92e6c00ca2e86c8f84ceb6c2006f1215349d2fe4d21ce2eb59741b375718955a"
-rules = 3
+rules = 4
 
 [release.fits]
 nightly-2026-11-20-9425651 = "70985cc189d38573257d1fe09fba0126b8895a11cbb6a55b1f444fa2c92e1103"
@@ -15,7 +15,7 @@ nightly-2026-11-19-520fc48 = "c1d58d8ab128d9cb7a49cb24637d15ecc69b534d1561249cc5
 [[release]]
 version = "0.1.1"
 package = "1da5db447db1af706026f98e17ffc5f6ce64017da9383869ff182067ccf25767"
-rules = 3
+rules = 4
 
 [release.fits]
 nightly-2026-11-20-9425651 = "70985cc189d38573257d1fe09fba0126b8895a11cbb6a55b1f444fa2c92e1103"

@@ -2,31 +2,37 @@
   {
     "id": "dev-2026-11-26-ba1f24e",
     "commit": "ba1f24e4ad41246b558230aa665539dc768b1287",
-    "surface": "c38d21429245a14e066a9e8b58f7a9557cb3d145394fd2311d827aac823174ee"
+    "surface": "c38d21429245a14e066a9e8b58f7a9557cb3d145394fd2311d827aac823174ee",
+    "game": "26.3"
   },
   {
     "id": "dev-2026-12-02-814d486",
     "commit": "814d486a73389a36d02a4e5b1e04e43edd13a439",
-    "surface": "08589a4272d520da0ab78333d6b05504b0ac7e711e4d08aadc4996544ad13bff"
+    "surface": "08589a4272d520da0ab78333d6b05504b0ac7e711e4d08aadc4996544ad13bff",
+    "game": "26.3"
   },
   {
     "id": "nightly-2026-11-16-234db8d",
     "commit": "234db8df6210165318b2b604dea50275357bfaeb",
-    "surface": "c6798d3f753b6d3e70ab6d4c4ffb70f070b484f0a435efcdb2a7a8a68fa7ddda"
+    "surface": "c6798d3f753b6d3e70ab6d4c4ffb70f070b484f0a435efcdb2a7a8a68fa7ddda",
+    "game": "26.3"
   },
   {
     "id": "nightly-2026-11-17-2d81263",
     "commit": "2d8126336e579777eabf9b2fd8b3d476236a04f2",
-    "surface": "e6ce497ab64ebdb0987f27142b364e547079af9b3b9e59dbc32b41c5b0b01be3"
+    "surface": "e6ce497ab64ebdb0987f27142b364e547079af9b3b9e59dbc32b41c5b0b01be3",
+    "game": "26.3"
   },
   {
     "id": "nightly-2026-11-19-520fc48",
     "commit": "520fc4882de3abb8ecd8b98293f4d7263bc88181",
-    "surface": "c1d58d8ab128d9cb7a49cb24637d15ecc69b534d1561249cc559e594c437f309"
+    "surface": "c1d58d8ab128d9cb7a49cb24637d15ecc69b534d1561249cc559e594c437f309",
+    "game": "26.3"
   },
   {
     "id": "nightly-2026-11-20-9425651",
     "commit": "94256510f74e6843754e0a93fd9e4da7e45b1056",
-    "surface": "70985cc189d38573257d1fe09fba0126b8895a11cbb6a55b1f444fa2c92e1103"
+    "surface": "70985cc189d38573257d1fe09fba0126b8895a11cbb6a55b1f444fa2c92e1103",
+    "game": "26.3"
   }
 ]

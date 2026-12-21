@@ -1,7 +1,7 @@
 [[release]]
 version = "0.6.0"
 package = "3633ea701070078d5170b413cf9d217f768345b04bec3af4808166e8ce78b2bf"
-rules = 3
+rules = 4
 
 [release.fits]
 dev-2026-12-02-814d486 = "08589a4272d520da0ab78333d6b05504b0ac7e711e4d08aadc4996544ad13bff"

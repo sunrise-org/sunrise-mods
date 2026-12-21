@@ -1,7 +1,7 @@
 [[release]]
 version = "3.12.3"
 package = "bc8ce026883d68de6cc9edb6da2073164b28d3bc250abcdc165f884f3e2a6318"
-rules = 3
+rules = 4
 
 [release.fits]
 
