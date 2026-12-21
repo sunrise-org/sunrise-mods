@@ -1068,7 +1068,7 @@ dependencies = [
 [[package]]
 name = "sunrise-assets"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "flate2",
  "log",
@@ -1081,7 +1081,7 @@ dependencies = [
 [[package]]
 name = "sunrise-core"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "crc-fast",
  "crc32fast",
@@ -1098,7 +1098,7 @@ dependencies = [
 [[package]]
 name = "sunrise-dependency-rule"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "semver",
 ]
@@ -1106,7 +1106,7 @@ dependencies = [
 [[package]]
 name = "sunrise-game-discovery"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1118,7 +1118,7 @@ dependencies = [
 [[package]]
 name = "sunrise-jar-fetch"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "serde",
  "serde_json",
@@ -1128,7 +1128,7 @@ dependencies = [
 [[package]]
 name = "sunrise-mod-api-gen"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "heck",
  "prettyplease",
@@ -1147,7 +1147,7 @@ dependencies = [
 [[package]]
 name = "sunrise-mod-api-macros"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1157,7 +1157,7 @@ dependencies = [
 [[package]]
 name = "sunrise-mod-package"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "base64",
  "cap-fs-ext",
@@ -1189,7 +1189,7 @@ dependencies = [
 [[package]]
 name = "sunrise-mod-runtime"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "sunrise-core",
 ]
@@ -1197,7 +1197,7 @@ dependencies = [
 [[package]]
 name = "sunrise-mod-source"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "ignore",
  "proc-macro2",
@@ -1210,7 +1210,7 @@ dependencies = [
 [[package]]
 name = "sunrise-mod-surface"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "libc",
  "proc-macro2",
@@ -1223,7 +1223,7 @@ dependencies = [
 [[package]]
 name = "sunrise-mod-vocab"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "bytemuck",
  "glam",
@@ -1239,7 +1239,7 @@ dependencies = [
 [[package]]
 name = "sunrise-release-sign"
 version = "0.1.0"
-source = "git+https://github.com/sunrise-org/sunrise.git?rev=814d486a73389a36d02a4e5b1e04e43edd13a439#814d486a73389a36d02a4e5b1e04e43edd13a439"
+source = "git+https://github.com/sunrise-org/sunrise.git?rev=5354c2497c1b022a22eaed054c3559ad031bdb16#5354c2497c1b022a22eaed054c3559ad031bdb16"
 dependencies = [
  "base64",
  "ring",

@@ -4,6 +4,7 @@ mod fit;
 mod game_build;
 mod github;
 mod index;
+#[allow(dead_code)]
 mod index_signature;
 mod jar;
 mod moved;
@@ -23,7 +24,7 @@ use std::{
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
 const USAGE: &str = "usage: registry-bot check <checkout>
-       registry-bot index <checkout> --serial <n> --out <dir> [--generated-fit] [--downloads <file>]
+       registry-bot index <checkout> --serial <n> --out <dir> [--schema <2|3>] [--generated-fit] [--downloads <file>]
        registry-bot watch <checkout> <registry-owner/repo> <out>
        registry-bot collection-author <base checkout> <head checkout> <PR author login>
        registry-bot stay-listed <base checkout> <head checkout>
@@ -35,7 +36,7 @@ const USAGE: &str = "usage: registry-bot check <checkout>
        registry-bot fit <checkout> [--builds <file written by builds>]
        registry-bot jars <checkout>
        registry-bot release-fit <builds.json> <release.toml> --out <file>
-       registry-bot verify-index <index> <sig> --key <pub>";
+       registry-bot verify-index <index> <sig> --key <pub> [--schema <2|3>]";
 
 fn main() -> ExitCode {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
@@ -97,19 +98,39 @@ fn main() -> ExitCode {
                 eprintln!("--serial expects a nonnegative integer");
                 return ExitCode::from(2);
             };
-            let (generated_fit, downloads) = match tail {
-                [] => (false, None),
-                [flag] if flag == "--generated-fit" => (true, None),
-                [flag, file] if flag == "--downloads" => (false, Some(Path::new(file))),
-                [fit, flag, file] if fit == "--generated-fit" && flag == "--downloads" => {
-                    (true, Some(Path::new(file)))
+            let mut schema = None;
+            let mut generated_fit = false;
+            let mut downloads = None;
+            let mut rest = tail;
+            while let Some((flag, after)) = rest.split_first() {
+                if flag == "--generated-fit" && !generated_fit {
+                    generated_fit = true;
+                    rest = after;
+                } else if flag == "--downloads" && downloads.is_none() {
+                    let Some((file, after)) = after.split_first() else {
+                        return usage();
+                    };
+                    downloads = Some(Path::new(file));
+                    rest = after;
+                } else if flag == "--schema" && schema.is_none() {
+                    let Some((value, after)) = after.split_first() else {
+                        return usage();
+                    };
+                    let Some(parsed) = parse_schema(value) else {
+                        eprintln!("--schema expects 2 or 3");
+                        return ExitCode::from(2);
+                    };
+                    schema = Some(parsed);
+                    rest = after;
+                } else {
+                    return usage();
                 }
-                _ => return usage(),
-            };
+            }
             write_index(
                 Path::new(checkout),
                 serial,
                 Path::new(out),
+                schema.unwrap_or(index::Schema::V2),
                 generated_fit,
                 downloads,
             )
@@ -131,8 +152,40 @@ fn main() -> ExitCode {
         {
             fit::release(Path::new(builds), Path::new(row), Path::new(out))
         }
-        [command, index, sig, flag, pubkey] if command == "verify-index" && flag == "--key" => {
-            signed::verify(Path::new(index), Path::new(sig), Path::new(pubkey)).map(|_| ())
+        [command, index, sig, tail @ ..] if command == "verify-index" => {
+            let mut pubkey = None;
+            let mut schema = None;
+            let mut rest = tail;
+            while let Some((flag, after)) = rest.split_first() {
+                if flag == "--key" && pubkey.is_none() {
+                    let Some((value, after)) = after.split_first() else {
+                        return usage();
+                    };
+                    pubkey = Some(Path::new(value));
+                    rest = after;
+                } else if flag == "--schema" && schema.is_none() {
+                    let Some((value, after)) = after.split_first() else {
+                        return usage();
+                    };
+                    let Some(parsed) = parse_schema(value) else {
+                        eprintln!("--schema expects 2 or 3");
+                        return ExitCode::from(2);
+                    };
+                    schema = Some(parsed);
+                    rest = after;
+                } else {
+                    return usage();
+                }
+            }
+            let Some(pubkey) = pubkey else {
+                return usage();
+            };
+            let expected_schema = match schema.unwrap_or(index::Schema::V2) {
+                index::Schema::V2 => signed::SCHEMA_V2,
+                index::Schema::V3 => signed::SCHEMA_V3,
+            };
+            signed::verify_for_schema(Path::new(index), Path::new(sig), pubkey, expected_schema)
+                .map(|_| ())
         }
         [help] if help == OsStr::new("--help") || help == OsStr::new("-h") => {
             println!("{USAGE}");
@@ -169,10 +222,19 @@ fn usage() -> ExitCode {
     ExitCode::from(2)
 }
 
+fn parse_schema(value: &OsStr) -> Option<index::Schema> {
+    match value.to_str()? {
+        "2" => Some(index::Schema::V2),
+        "3" => Some(index::Schema::V3),
+        _ => None,
+    }
+}
+
 fn write_index(
     checkout: &Path,
     serial: u64,
     out: &Path,
+    schema: index::Schema,
     generated_fit: bool,
     downloads: Option<&Path>,
 ) -> Result<(), String> {
@@ -194,8 +256,10 @@ fn write_index(
     let generated = OffsetDateTime::now_utc()
         .format(&Rfc3339)
         .map_err(|e| e.to_string())?;
-    index::write(&registry, checkout, serial, &generated, &downloads, out)
-        .map_err(|e| format!("{}: {e}", out.join("index.json").display()))
+    index::write(
+        &registry, checkout, serial, &generated, &downloads, schema, out,
+    )
+    .map_err(|e| format!("{}: {e}", out.join("index.json").display()))
 }
 
 fn escape(reason: &str) -> String {

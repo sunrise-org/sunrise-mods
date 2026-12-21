@@ -28,7 +28,11 @@ const SURFACE: &str = "surface.json";
 /// The version of the rules a verdict was judged by. Raise it with any change to what
 /// [`Tool::judge`] answers, the pinned Sunrise crates it reads a package with included: every
 /// stored verdict is then judged again.
-pub const RULES: u32 = 3;
+pub const RULES: u32 = 4;
+/// Prior rule revision whose `26.3`-on-`26.3` verdicts remain valid during the multi-line rollout
+/// (the content-only MC-line check added in rule 4 agrees with rule 3 when both release and build
+/// are on `26.3`, while any cross-line or non-`26.3` cell is forced to rejudge under rule 4).
+const LEGACY_26_3_RULES: u32 = 3;
 /// The stored list of considered Sunrise releases, beside the verdicts.
 pub const CONSIDERED: &str = "considered.json";
 /// The most the build data may unpack to: its files at the mod tool's bound for one
@@ -53,7 +57,14 @@ trait Judge {
 /// The stored verdict for a release on an offered build, when it was judged from the release's
 /// package and the build's surface by the current rules.
 pub fn verdict(row: Option<&FitRelease>, release: &Release, build: &Offered) -> Option<bool> {
-    let row = row.filter(|row| row.package == release.file.sha256 && row.rules == RULES)?;
+    let row = row.filter(|row| {
+        row.package == release.file.sha256
+            && (row.rules == RULES
+                || (row.rules == LEGACY_26_3_RULES
+                    && release.sunrise.game_line().as_str()
+                        == sunrise_release_sign::LEGACY_GAME_LINE
+                    && build.game_line().as_str() == sunrise_release_sign::LEGACY_GAME_LINE))
+    })?;
     [(&row.fits, true), (&row.does_not_fit, false)]
         .into_iter()
         .find_map(|(cells, verdict)| (cells.get(&build.id)? == &build.surface).then_some(verdict))
@@ -83,6 +94,7 @@ fn write_rows(
                 id: build.id.clone(),
                 commit: build.commit.clone(),
                 surface,
+                game: Some(build.game_line()),
             });
         }
     }
@@ -192,6 +204,7 @@ pub fn run(checkout: &Path, considered: Option<&Path>) -> Result<(), String> {
             .map(|build| Build {
                 id: build.id.clone(),
                 commit: build.commit.clone(),
+                game: Some(build.game_line()),
             })
             .collect(),
     };
@@ -435,6 +448,13 @@ impl<D: Download> Judge for Tool<'_, D> {
         if sha256_hex(&target.surface_bytes) != build.surface.as_str() {
             return Err("the build's surface is not the one it was offered with".into());
         }
+        if target.index.build.game != build.game_line().as_str() {
+            return Err(format!(
+                "the build's SDK is for Minecraft {}, not {}",
+                target.index.build.game,
+                build.game_line().as_str()
+            ));
+        }
         // Asked again on every run, so answered before the package is downloaded.
         if release.kind == Kind::NativeMod && target.tool.is_none() {
             return Ok(None);
@@ -453,7 +473,9 @@ impl<D: Download> Judge for Tool<'_, D> {
             return Ok(Some(false));
         }
         if manifest.native.is_none() {
-            return Ok(Some(true));
+            return Ok(Some(
+                target.index.build.game == release.sunrise.game_line().as_str(),
+            ));
         }
         // A native package is judged by the build's own mod tool, the one the launcher runs: only
         // it knows what that build reads of a package.

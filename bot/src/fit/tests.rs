@@ -1,7 +1,7 @@
 use super::*;
 use std::io;
 
-use crate::schema::BuildName;
+use crate::schema::{BuildName, GameVersion};
 
 fn scratch() -> tempfile::TempDir {
     let target = Path::new(env!("CARGO_MANIFEST_DIR")).join("../target");
@@ -21,6 +21,7 @@ fn offered(build: &Build, surface: &str) -> Offered {
         id: build.id.clone(),
         commit: build.commit.clone(),
         surface: Sha256::parse(surface.repeat(64)).unwrap(),
+        game: Some(build.game_line()),
     }
 }
 
@@ -55,6 +56,7 @@ fn candidates(registry: &Registry) -> Vec<Build> {
         .map(|build| Build {
             id: build.id.clone(),
             commit: build.commit.clone(),
+            game: Some(build.game_line()),
         })
         .collect()
 }
@@ -62,11 +64,15 @@ fn candidates(registry: &Registry) -> Vec<Build> {
 /// The SDK index of `commit` as far as a fit reads it: its content API, game and mixins
 /// revision.
 fn index(commit: &Commit, content_api: String) -> sdk::Index {
+    index_for_game(commit, "26.3", content_api)
+}
+
+fn index_for_game(commit: &Commit, game: &str, content_api: String) -> sdk::Index {
     sdk::Index {
         schema: 1,
         build: sdk::Build {
             commit: commit.as_str().into(),
-            game: "26.3".into(),
+            game: game.into(),
             date: "2026-11-24".into(),
             nightly: None,
         },
@@ -133,10 +139,12 @@ fn current_verdicts_are_kept_and_only_stale_cells_are_judged() {
     let mut judge = Recorded::default();
     write_rows(&registry, &builds, &mut judge, &output).unwrap();
     assert!(judge.calls.is_empty());
-    assert_eq!(
-        fs::read(output.join("Ab3dE9xQ.toml")).unwrap(),
-        fs::read(fixture().join("generated-fit/Ab3dE9xQ.toml")).unwrap()
-    );
+    let expected_row = &written(&fixture().join("generated-fit"), "Ab3dE9xQ").release[0];
+    let actual_row = &written(&output, "Ab3dE9xQ").release[0];
+    assert_eq!(actual_row.rules, RULES);
+    assert_eq!(actual_row.package, expected_row.package);
+    assert_eq!(actual_row.fits, expected_row.fits);
+    assert_eq!(actual_row.does_not_fit, expected_row.does_not_fit);
 
     // A build that moved to another commit is a new build: its surface is read again and
     // every release is judged on it. A release whose package changed is judged on every build.
@@ -459,4 +467,248 @@ fn a_cell_without_a_verdict_is_stored_in_neither_list() {
     write_rows(&registry, &builds, &mut Unjudged, &output).unwrap();
     let row = &written(&output, "Ab3dE9xQ").release[0];
     assert!(row.fits.is_empty() && row.does_not_fit.is_empty());
+}
+
+fn judge_content_for(
+    release_sunrise: &str,
+    build_id: &str,
+    commit: &str,
+    sdk_game: &str,
+) -> Result<Option<bool>, String> {
+    struct PackageOnly(Vec<u8>);
+    impl Download for PackageOnly {
+        fn get(&self, url: &str, file: &Path, _limit: u64) -> Result<(), String> {
+            assert!(url.ends_with(".smod"), "unexpected SDK download: {url}");
+            fs::write(file, &self.0).map_err(|e| e.to_string())
+        }
+    }
+
+    let manifest = "id='wayfinder'\nname='Wayfinder'\nversion='1.2.0'\n";
+    let body = Package::write_files(manifest, &[]).unwrap();
+    let mut registry = registry::load(fixture()).unwrap();
+    let release = registry
+        .projects
+        .values_mut()
+        .next()
+        .unwrap()
+        .releases
+        .values_mut()
+        .next()
+        .unwrap();
+    release.kind = Kind::Mod;
+    release.sunrise = BuildName::parse(release_sunrise.into()).unwrap();
+    release.file.size = body.len() as u64;
+    release.file.sha256 = Sha256::parse(sha256_hex(&body)).unwrap();
+    let commit = Commit::parse(commit.into()).unwrap();
+    let id = BuildName::parse(build_id.into()).unwrap();
+    let build = Offered {
+        game: Some(id.game_line()),
+        id,
+        commit: commit.clone(),
+        surface: Sha256::parse(sha256_hex(&[])).unwrap(),
+    };
+    let target = scratch();
+    Tool {
+        root: target.path(),
+        downloads: PackageOnly(body),
+        packages: BTreeMap::new(),
+        sdks: BTreeMap::from([(
+            commit.clone(),
+            Ok(Rc::new(Sdk {
+                index: index_for_game(&commit, sdk_game, Manifest::parse(manifest).unwrap().api),
+                surface_bytes: vec![],
+                surface: Ok(()),
+                tool: None,
+            })),
+        )]),
+    }
+    .judge(release, &build)
+}
+
+#[test]
+fn content_only_mod_requires_matching_game_version() {
+    let commit_26_3 = format!("0c02067{}", "0".repeat(33));
+    let commit_26_4 = format!("1a2b3c4{}", "0".repeat(33));
+    let commit_26_4_1 = "c".repeat(40);
+    let stable_26_3 = "a".repeat(40);
+    let stable_26_4 = "b".repeat(40);
+
+    assert_eq!(
+        judge_content_for(
+            "nightly-2026-11-23-abcdef0",
+            "nightly-26.3-2026-12-20-0c02067",
+            &commit_26_3,
+            "26.3",
+        ),
+        Ok(Some(true))
+    );
+    assert_eq!(
+        judge_content_for("26.3-0.1.0", "26.3-0.1.0", &stable_26_3, "26.3"),
+        Ok(Some(true))
+    );
+    assert_eq!(
+        judge_content_for(
+            "nightly-2026-11-23-abcdef0",
+            "nightly-26.4-2026-12-20-1a2b3c4",
+            &commit_26_4,
+            "26.4",
+        ),
+        Ok(Some(false))
+    );
+    assert_eq!(
+        judge_content_for(
+            "26.3-0.1.0",
+            "nightly-26.4-2026-12-20-1a2b3c4",
+            &commit_26_4,
+            "26.4",
+        ),
+        Ok(Some(false))
+    );
+    assert_eq!(
+        judge_content_for(
+            "nightly-26.4-2026-12-20-1a2b3c4",
+            "26.4-0.1.0",
+            &stable_26_4,
+            "26.4",
+        ),
+        Ok(Some(true))
+    );
+    assert_eq!(
+        judge_content_for(
+            "nightly-26.4-2026-12-20-1a2b3c4",
+            "26.4.1-0.1.0",
+            &commit_26_4_1,
+            "26.4.1",
+        ),
+        Ok(Some(false))
+    );
+}
+
+#[test]
+fn sdk_game_line_mismatch_with_offered_build_is_an_error() {
+    let commit_26_4 = format!("1a2b3c4{}", "0".repeat(33));
+    let error = judge_content_for(
+        "nightly-26.4-2026-12-20-1a2b3c4",
+        "nightly-26.4-2026-12-20-1a2b3c4",
+        &commit_26_4,
+        "26.3",
+    )
+    .unwrap_err();
+    assert_eq!(error, "the build's SDK is for Minecraft 26.3, not 26.4");
+}
+
+#[test]
+fn write_rows_populates_game_and_legacy_builds_without_game_load() {
+    let target = scratch();
+    let registry = judged(target.path());
+    assert!(registry.builds.iter().all(|b| b.game.is_none()));
+    assert!(
+        registry
+            .builds
+            .iter()
+            .all(|b| b.game_line().as_str() == "26.3")
+    );
+    let builds = candidates(&registry);
+    let output = target.path().join("fit");
+    let mut judge = Recorded::default();
+    write_rows(&registry, &builds, &mut judge, &output).unwrap();
+    let raw: Vec<serde_json::Value> =
+        serde_json::from_slice(&fs::read(output.join("builds.json")).unwrap()).unwrap();
+    assert!(!raw.is_empty());
+    assert!(raw.iter().all(|row| row["game"] == "26.3"));
+    let stored: Vec<Offered> = builds::read(&output.join("builds.json"), |b: &Offered| {
+        (&b.id, &b.commit)
+    })
+    .unwrap();
+    let expected = GameVersion::parse("26.3".into()).unwrap();
+    assert!(stored.iter().all(|b| b.game.as_ref() == Some(&expected)));
+}
+
+#[test]
+fn legacy_rules_3_preserves_26_3_but_forces_rejudge_on_cross_line_and_26_4() {
+    let mut reg_26_3 = registry::load(fixture()).unwrap();
+    let release_26_3 = reg_26_3
+        .projects
+        .values_mut()
+        .next()
+        .unwrap()
+        .releases
+        .values_mut()
+        .next()
+        .unwrap();
+    release_26_3.sunrise = BuildName::parse("26.3-0.1.0".into()).unwrap();
+
+    let mut reg_26_4 = registry::load(fixture()).unwrap();
+    let release_26_4 = reg_26_4
+        .projects
+        .values_mut()
+        .next()
+        .unwrap()
+        .releases
+        .values_mut()
+        .next()
+        .unwrap();
+    release_26_4.sunrise = BuildName::parse("nightly-26.4-2026-12-20-1a2b3c4".into()).unwrap();
+
+    let build_26_3_id = BuildName::parse("26.3-0.1.0".into()).unwrap();
+    let build_26_3 = Offered {
+        game: Some(build_26_3_id.game_line()),
+        id: build_26_3_id,
+        commit: Commit::parse("a".repeat(40)).unwrap(),
+        surface: Sha256::parse("1".repeat(64)).unwrap(),
+    };
+    let build_26_4_id = BuildName::parse("nightly-26.4-2026-12-20-1a2b3c4".into()).unwrap();
+    let build_26_4 = Offered {
+        game: Some(build_26_4_id.game_line()),
+        id: build_26_4_id,
+        commit: Commit::parse(format!("1a2b3c4{}", "0".repeat(33))).unwrap(),
+        surface: Sha256::parse("2".repeat(64)).unwrap(),
+    };
+
+    let row = FitRelease {
+        version: release_26_3.version.clone(),
+        package: release_26_3.file.sha256.clone(),
+        rules: 3,
+        fits: BTreeMap::from([
+            (build_26_3.id.clone(), build_26_3.surface.clone()),
+            (build_26_4.id.clone(), build_26_4.surface.clone()),
+        ]),
+        does_not_fit: BTreeMap::new(),
+    };
+    assert_eq!(verdict(Some(&row), release_26_3, &build_26_3), Some(true));
+    assert_eq!(verdict(Some(&row), release_26_3, &build_26_4), None);
+    assert_eq!(verdict(Some(&row), release_26_4, &build_26_3), None);
+
+    let row_26_4_rules_3 = FitRelease {
+        version: release_26_4.version.clone(),
+        package: release_26_4.file.sha256.clone(),
+        rules: 3,
+        fits: BTreeMap::from([(build_26_4.id.clone(), build_26_4.surface.clone())]),
+        does_not_fit: BTreeMap::new(),
+    };
+    assert_eq!(
+        verdict(Some(&row_26_4_rules_3), release_26_4, &build_26_4),
+        None
+    );
+
+    let row_rules_2 = FitRelease {
+        version: release_26_3.version.clone(),
+        package: release_26_3.file.sha256.clone(),
+        rules: 2,
+        fits: BTreeMap::from([(build_26_3.id.clone(), build_26_3.surface.clone())]),
+        does_not_fit: BTreeMap::new(),
+    };
+    assert_eq!(verdict(Some(&row_rules_2), release_26_3, &build_26_3), None);
+
+    let row_rules_4 = FitRelease {
+        version: release_26_3.version.clone(),
+        package: release_26_3.file.sha256.clone(),
+        rules: RULES,
+        fits: BTreeMap::new(),
+        does_not_fit: BTreeMap::from([(build_26_4.id.clone(), build_26_4.surface.clone())]),
+    };
+    assert_eq!(
+        verdict(Some(&row_rules_4), release_26_3, &build_26_4),
+        Some(false)
+    );
 }

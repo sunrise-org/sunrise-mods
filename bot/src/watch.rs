@@ -1153,6 +1153,7 @@ mod tests {
             .collect();
         github::Release {
             tag_name: tag,
+            target_commitish: None,
             name: None,
             published_at: Some(published.into()),
             draft: false,

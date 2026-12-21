@@ -2,9 +2,8 @@ use std::collections::BTreeMap;
 
 use semver::{Version, VersionReq};
 use serde::{Deserialize, Serialize};
-use sunrise_mod_package::index::stable_tag;
 pub use sunrise_mod_package::manifest::JarRef;
-use sunrise_release_sign::{Channel, is_build};
+use sunrise_release_sign::Channel;
 use time::{
     Date, OffsetDateTime, format_description::well_known::Rfc3339, macros::format_description,
 };
@@ -177,10 +176,81 @@ text_type!(
 );
 
 text_type!(
+    GameVersion,
+    "expected a canonical Minecraft game version (e.g. 26.3, 26.4, 26.4.1)",
+    sunrise_release_sign::is_game_version
+);
+
+pub fn is_stable_build(s: &str) -> bool {
+    s.split_once('-').is_some_and(|(game, version)| {
+        sunrise_release_sign::is_game_version(game)
+            && Version::parse(version).is_ok_and(|v| v.pre.is_empty() && v.build.is_empty())
+    })
+}
+
+pub fn build_game_line(s: &str) -> Option<&str> {
+    for channel in [Channel::Nightly, Channel::Dev] {
+        if let Some(parsed) = sunrise_release_sign::parse_build(channel, s)
+            && CalendarDate::parse(parsed.date.to_owned()).is_ok()
+        {
+            return Some(parsed.game_line());
+        }
+    }
+    if is_stable_build(s) {
+        return s.split_once('-').map(|(game, _)| game);
+    }
+    None
+}
+
+pub fn is_valid_build_v3(s: &str) -> bool {
+    build_game_line(s).is_some()
+}
+
+pub fn is_valid_build_v2(s: &str) -> bool {
+    for channel in [Channel::Nightly, Channel::Dev] {
+        if sunrise_release_sign::parse_build(channel, s)
+            .is_some_and(|b| b.game.is_none() && CalendarDate::parse(b.date.to_owned()).is_ok())
+        {
+            return true;
+        }
+    }
+    s.split_once('-').is_some_and(|(game, version)| {
+        sunrise_release_sign::is_game_version(game)
+            && game.split('.').all(|part| part.parse::<u64>().is_ok())
+            && Version::parse(version).is_ok_and(|v| v.pre.is_empty() && v.build.is_empty())
+    })
+}
+
+pub fn compare_game_version(a: &str, b: &str) -> std::cmp::Ordering {
+    let mut ap = a.split('.');
+    let mut bp = b.split('.');
+    for _ in 0..3 {
+        let pa = ap.next().unwrap_or("0");
+        let pb = bp.next().unwrap_or("0");
+        let ord = (pa.len(), pa).cmp(&(pb.len(), pb));
+        if ord != std::cmp::Ordering::Equal {
+            return ord;
+        }
+    }
+    std::cmp::Ordering::Equal
+}
+
+text_type!(
     BuildName,
     "expected a stable Sunrise tag or an exact Nightly/Dev build ID",
-    |s: &str| { stable_tag(s).is_some() || Channel::of(s).is_some_and(|ch| is_build(ch, s)) }
+    is_valid_build_v3
 );
+
+impl BuildName {
+    pub fn game_line(&self) -> GameVersion {
+        let game = build_game_line(self.as_str()).expect("validated when parsed");
+        GameVersion::parse(game.to_owned()).expect("validated when parsed")
+    }
+
+    pub fn is_v2(&self) -> bool {
+        is_valid_build_v2(self.as_str())
+    }
+}
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -433,4 +503,87 @@ pub struct Revocation {
     pub sha256: Option<Sha256>,
     pub reason: Text,
     pub date: CalendarDate,
+}
+
+#[cfg(test)]
+mod tests {
+    use std::cmp::Ordering;
+
+    use super::*;
+
+    #[test]
+    fn game_version_accepts_canonical_only() {
+        for ok in ["26.3", "26.4", "26.4.1", "26.0", "1.21.4", "0.1"] {
+            assert!(GameVersion::parse(ok.into()).is_ok(), "{ok}");
+        }
+        for bad in ["026.3", "26.04", "26.4.01", "26.00", "26", "26.4.1.2", ""] {
+            assert!(GameVersion::parse(bad.into()).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn builds_distinguish_v2_and_v3_and_extract_game_line() {
+        let legacy = [
+            ("26.3-0.1.0", "26.3"),
+            ("26.4.1-1.2.3", "26.4.1"),
+            ("nightly-2026-12-20-0c02067", "26.3"),
+            ("dev-2026-12-20-0c02067", "26.3"),
+        ];
+        for (id, game) in legacy {
+            let parsed = BuildName::parse(id.into()).expect(id);
+            assert!(parsed.is_v2(), "{id}");
+            assert!(is_valid_build_v3(id), "{id}");
+            assert_eq!(parsed.game_line().as_str(), game);
+            assert_eq!(build_game_line(id), Some(game));
+        }
+
+        let v3_only = [
+            ("nightly-26.3-2026-12-20-0c02067", "26.3"),
+            ("nightly-26.4-2026-12-20-1a2b3c4", "26.4"),
+            ("dev-26.4.1-2026-12-20-2b3c4d5", "26.4.1"),
+            (
+                "99999999999999999999999999.1-0.1.0",
+                "99999999999999999999999999.1",
+            ),
+        ];
+        for (id, game) in v3_only {
+            let parsed = BuildName::parse(id.into()).expect(id);
+            assert!(!parsed.is_v2(), "{id}");
+            assert!(is_valid_build_v3(id), "{id}");
+            assert_eq!(parsed.game_line().as_str(), game);
+        }
+
+        for bad in [
+            "026.3-0.1.0",
+            "26.04-0.1.0",
+            "26.4.01-0.1.0",
+            "26.4.1.2-0.1.0",
+            "nightly-026.4-2026-12-20-1a2b3c4",
+            "nightly-26.04-2026-12-20-1a2b3c4",
+            "dev-26.4.01-2026-12-20-1a2b3c4",
+            "nightly-26.4-2026-02-30-1a2b3c4",
+            "nightly-2026-02-30-1a2b3c4",
+            "26.4-0.1.0-rc.1",
+            "26.4-0.1.0+meta",
+        ] {
+            assert!(!is_valid_build_v2(bad), "{bad}");
+            assert!(!is_valid_build_v3(bad), "{bad}");
+            assert_eq!(build_game_line(bad), None, "{bad}");
+            assert!(BuildName::parse(bad.into()).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn compare_game_version_handles_missing_patch_and_large_parts() {
+        assert_eq!(compare_game_version("26.4", "26.4.0"), Ordering::Equal);
+        assert_eq!(compare_game_version("26.4", "26.4.1"), Ordering::Less);
+        assert_eq!(compare_game_version("26.10", "26.9"), Ordering::Greater);
+        assert_eq!(
+            compare_game_version(
+                "99999999999999999999999999.0",
+                "100000000000000000000000000.0"
+            ),
+            Ordering::Less
+        );
+    }
 }

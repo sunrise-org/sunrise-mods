@@ -34,31 +34,283 @@ jobs:
           set -euo pipefail
           pin=$(grep -o 'sunrise\.git", rev = "[0-9a-f]\{40\}"' bot/Cargo.toml | grep -o '[0-9a-f]\{40\}' | sort -u)
           [[ "$pin" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::bot/Cargo.toml does not pin the Sunrise crates at one commit"; exit 1; }
-          # The builds the judging job offers and stored: each one's commit is the one its
-          # release's signed SDK descriptor names. The build furthest ahead of the pin wins;
-          # one behind or beside the pin (an older line's Nightly) never moves it.
           python3 -I .github/registry-v2/fit_store.py read
-          # The store is a branch of this repository: its text is checked here before any of
-          # it reaches a command, and a reviewer reads the proposed commit before it merges.
-          jq -r '.[] | if (.id | test("^[a-z0-9][a-z0-9.-]*$")) and (.commit | test("^[0-9a-f]{40}$"))
-            then "\(.id) \(.commit)" else error("builds.json: not a build ID and commit") end' \
-            registry/fit/builds.json > "$RUNNER_TEMP/builds"
-          best=0
-          while read -r tag commit; do
-            [[ "$commit" != "$pin" ]] || continue
-            read -r status ahead < <(gh api "repos/sunrise-org/sunrise/compare/$pin...$commit" --jq '"\(.status) \(.ahead_by)"')
-            if [[ "$status" == ahead ]] && (( ahead > best )); then
-              best=$ahead
-              echo "tag=$tag" > "$RUNNER_TEMP/chosen"
-              echo "commit=$commit" >> "$RUNNER_TEMP/chosen"
-            fi
-          done < "$RUNNER_TEMP/builds"
-          echo "pin=$pin" >> "$GITHUB_OUTPUT"
-          if (( best == 0 )); then
-            echo "No game build is ahead of the pin ${pin:0:10}." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          cat "$RUNNER_TEMP/chosen" >> "$GITHUB_OUTPUT"
+          PIN="$pin" python3 -I - <<'PY'
+          import base64
+          import datetime
+          import json
+          import os
+          import re
+          import subprocess
+
+          REPO = "sunrise-org/sunrise"
+          BUILD_ID_RE = re.compile(r"\A[a-z0-9][a-z0-9.-]*\Z")
+          COMMIT_RE = re.compile(r"\A[0-9a-f]{40}\Z")
+          MC_PART = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*))?"
+          MC_RE = re.compile(rf"\A{MC_PART}\Z")
+          VERSIONED_BUILD_RE = re.compile(
+              rf"\A(?:nightly|dev)-({MC_PART})-([0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}})-([0-9a-f]{{7,40}})\Z"
+          )
+          LEGACY_BUILD_RE = re.compile(
+              r"\A(?:nightly|dev)-([0-9]{4}-[0-9]{2}-[0-9]{2})-([0-9a-f]{7,40})\Z"
+          )
+          STABLE_BUILD_RE = re.compile(
+              rf"\A({MC_PART})-(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z"
+          )
+          VERSION_ID_RE = re.compile(r'\bVERSION_ID\s*:\s*&str\s*=\s*"([^"\r\n]+)"')
+          RFC3339_RE = re.compile(
+              r"\A\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})\Z"
+          )
+          HTTP_STATUS_RE = re.compile(r"\bHTTP (\d{3})\b")
+          VALID_COMPARE_STATUSES = {"ahead", "behind", "identical", "diverged"}
+
+
+          def sanitize_log(text: object) -> str:
+              cleaned = "".join(
+                  "\\n" if ch == "\n"
+                  else "\\r" if ch == "\r"
+                  else f"\\x{ord(ch):02x}" if ord(ch) < 32 or ord(ch) == 127
+                  else ch
+                  for ch in str(text)
+              )
+              return cleaned.replace("::", "%3A%3A").replace("##[", "%23%23%5B")
+
+
+          def warn(msg: str) -> None:
+              print(f"::warning::{sanitize_log(msg)}", flush=True)
+
+
+          def fail(msg: str) -> None:
+              print(f"::error::{sanitize_log(msg)}", flush=True)
+              raise SystemExit(1)
+
+
+          def is_clean_str(value: object) -> bool:
+              return isinstance(value, str) and "\n" not in value and "\r" not in value
+
+
+          def parse_mc(mc_str: object, context: str) -> tuple[tuple[int, int, int], str]:
+              if not is_clean_str(mc_str) or not MC_RE.fullmatch(mc_str):
+                  fail(f"{context}: invalid canonical Minecraft version {mc_str!r}")
+              parts = [int(p) for p in mc_str.split(".")]
+              return (parts[0], parts[1], parts[2] if len(parts) == 3 else 0), mc_str
+
+
+          def parse_build_id_mc(build_id: str) -> tuple[tuple[int, int, int], str, bool]:
+              if m := VERSIONED_BUILD_RE.fullmatch(build_id):
+                  try:
+                      datetime.date.fromisoformat(m.group(2))
+                  except ValueError:
+                      fail(f"builds.json: invalid build date in {build_id!r}")
+                  mc_tuple, mc_str = parse_mc(m.group(1), f"builds.json id {build_id!r}")
+                  return mc_tuple, mc_str, False
+              if m := LEGACY_BUILD_RE.fullmatch(build_id):
+                  try:
+                      datetime.date.fromisoformat(m.group(1))
+                  except ValueError:
+                      fail(f"builds.json: invalid build date in {build_id!r}")
+                  return (26, 3, 0), "26.3", False
+              if m := STABLE_BUILD_RE.fullmatch(build_id):
+                  mc_tuple, mc_str = parse_mc(m.group(1), f"builds.json id {build_id!r}")
+                  return mc_tuple, mc_str, True
+              fail(f"builds.json: build id {build_id!r} does not yield a valid canonical MC version")
+
+
+          def parse_rfc3339(ts: object, context: str) -> datetime.datetime:
+              if not is_clean_str(ts) or not RFC3339_RE.fullmatch(ts):
+                  fail(f"{context}: invalid RFC 3339 timestamp {ts!r}")
+              normalized = ts[:-1] + "+00:00" if ts[-1] in ("Z", "z") else ts
+              try:
+                  dt = datetime.datetime.fromisoformat(normalized)
+              except ValueError as exc:
+                  fail(f"{context}: invalid timestamp {ts!r}: {exc}")
+              if dt.tzinfo is None:
+                  fail(f"{context}: timestamp missing timezone {ts!r}")
+              return dt.astimezone(datetime.timezone.utc)
+
+
+          def gh_api(endpoint: str, allow_statuses: frozenset[int] = frozenset()):
+              proc = subprocess.run(
+                  ["gh", "api", endpoint],
+                  capture_output=True,
+                  text=True,
+                  check=False,
+              )
+              if proc.returncode == 0:
+                  try:
+                      return json.loads(proc.stdout), 200, ""
+                  except json.JSONDecodeError as exc:
+                      fail(f"GitHub API {endpoint} returned invalid JSON: {exc}")
+              status = None
+              if m := HTTP_STATUS_RE.search(proc.stderr):
+                  status = int(m.group(1))
+              if status is None and proc.stdout.strip():
+                  try:
+                      body = json.loads(proc.stdout)
+                  except json.JSONDecodeError:
+                      body = None
+                  if isinstance(body, dict):
+                      raw_status = body.get("status")
+                      if isinstance(raw_status, int) and not isinstance(raw_status, bool) and 100 <= raw_status <= 599:
+                          status = raw_status
+                      elif isinstance(raw_status, str) and re.fullmatch(r"\A[1-5][0-9]{2}\Z", raw_status):
+                          status = int(raw_status)
+              detail = proc.stderr.strip() or proc.stdout.strip() or f"exit {proc.returncode}"
+              if status in allow_statuses:
+                  return None, status, detail
+              fail(f"GitHub API {endpoint} failed (HTTP {status if status is not None else 'unknown'}): {detail}")
+
+
+          def compare_refs(base: str, head: str, context: str):
+              endpoint = f"repos/{REPO}/compare/{base}...{head}"
+              data, status, detail = gh_api(endpoint, allow_statuses=frozenset({404, 422}))
+              if data is None:
+                  warn(f"Skipping {context}: compare {base}...{head} returned HTTP {status} ({detail})")
+                  return None
+              if not isinstance(data, dict):
+                  fail(f"GitHub API {endpoint} returned non-object payload")
+              cmp_status = data.get("status")
+              ahead_by = data.get("ahead_by")
+              if not isinstance(cmp_status, str) or cmp_status not in VALID_COMPARE_STATUSES:
+                  fail(f"Unexpected compare status {cmp_status!r} for {endpoint}")
+              if not isinstance(ahead_by, int) or isinstance(ahead_by, bool) or ahead_by < 0:
+                  fail(f"Unexpected compare ahead_by {ahead_by!r} for {endpoint}")
+              return cmp_status, ahead_by
+
+
+          def fetch_commit_time(sha: str, *, allow_stale: bool, context: str):
+              endpoint = f"repos/{REPO}/commits/{sha}"
+              allow = frozenset({404, 422}) if allow_stale else frozenset()
+              data, status, detail = gh_api(endpoint, allow_statuses=allow)
+              if data is None:
+                  warn(f"Skipping {context}: commit {sha} returned HTTP {status} ({detail})")
+                  return None
+              if not isinstance(data, dict):
+                  fail(f"GitHub API {endpoint} returned non-object payload")
+              commit_obj = data.get("commit")
+              committer = commit_obj.get("committer") if isinstance(commit_obj, dict) else None
+              date_str = committer.get("date") if isinstance(committer, dict) else None
+              return parse_rfc3339(date_str, f"commit {sha}")
+
+
+          def fetch_pin_mc(pin: str, pin_fallback):
+              endpoint = f"repos/{REPO}/contents/crates/sunrise-core/src/version.rs?ref={pin}"
+              data, status, detail = gh_api(endpoint, allow_statuses=frozenset({404}))
+              if data is None:
+                  if pin_fallback is not None:
+                      warn(f"version.rs not found at pin {pin[:10]} (HTTP {status}); using builds.json MC line {pin_fallback[1]}")
+                      return pin_fallback
+                  fail(f"Could not determine MC version for pin {pin}: version.rs returned HTTP {status} ({detail}) and pin is absent from builds.json")
+              if not isinstance(data, dict):
+                  fail(f"GitHub API {endpoint} returned non-object payload")
+              content = data.get("content")
+              encoding = data.get("encoding", "base64")
+              if not isinstance(content, str) or encoding != "base64":
+                  fail(f"Unexpected version.rs contents payload at pin {pin}")
+              try:
+                  source = base64.b64decode(content).decode("utf-8")
+              except (ValueError, UnicodeDecodeError) as exc:
+                  fail(f"Could not decode version.rs at pin {pin}: {exc}")
+              m = VERSION_ID_RE.search(source)
+              if not m:
+                  fail(f"Could not find VERSION_ID in version.rs at pin {pin}")
+              return parse_mc(m.group(1), f"version.rs at pin {pin}")
+
+
+          pin = os.environ["PIN"]
+          if not is_clean_str(pin) or not COMMIT_RE.fullmatch(pin):
+              fail(f"Invalid pin commit {pin!r}")
+
+          try:
+              with open("registry/fit/builds.json", encoding="utf-8") as fh:
+                  rows = json.load(fh)
+          except (OSError, json.JSONDecodeError) as exc:
+              fail(f"Could not read registry/fit/builds.json: {exc}")
+          if not isinstance(rows, list):
+              fail("builds.json: top-level JSON must be an array")
+
+          deduped = {}
+          pin_fallback = None
+          for idx, row in enumerate(rows):
+              if not isinstance(row, dict):
+                  fail(f"builds.json[{idx}]: entry must be an object")
+              build_id = row.get("id")
+              commit = row.get("commit")
+              if not is_clean_str(build_id) or not BUILD_ID_RE.fullmatch(build_id):
+                  fail(f"builds.json[{idx}]: invalid build id {build_id!r}")
+              if not is_clean_str(commit) or not COMMIT_RE.fullmatch(commit):
+                  fail(f"builds.json[{idx}]: invalid commit {commit!r}")
+              id_mc_tuple, id_mc_str, is_stable = parse_build_id_mc(build_id)
+              if "game" in row and row["game"] is not None:
+                  game_mc_tuple, game_mc_str = parse_mc(row["game"], f"builds.json[{idx}] game")
+                  if game_mc_tuple != id_mc_tuple or game_mc_str != id_mc_str:
+                      fail(f"builds.json[{idx}]: game {game_mc_str!r} does not match id {build_id!r} ({id_mc_str!r})")
+                  mc_tuple, mc_str = game_mc_tuple, game_mc_str
+              else:
+                  mc_tuple, mc_str = id_mc_tuple, id_mc_str
+              if commit == pin:
+                  if pin_fallback is None or mc_tuple > pin_fallback[0]:
+                      pin_fallback = (mc_tuple, mc_str)
+                  continue
+              key = (mc_tuple, 1 if is_stable else 0, build_id)
+              prev = deduped.get(commit)
+              if prev is None or key > prev[0]:
+                  deduped[commit] = (key, build_id, commit, mc_tuple, mc_str)
+
+          pin_mc, pin_mc_str = fetch_pin_mc(pin, pin_fallback)
+          pin_epoch = fetch_commit_time(pin, allow_stale=False, context="pin")
+
+          best = None
+          for _, tag, commit, mc_tuple, mc_str in deduped.values():
+              if mc_tuple < pin_mc:
+                  continue
+              cmp_pin = compare_refs(pin, commit, f"candidate {tag}")
+              if cmp_pin is None:
+                  continue
+              status, ahead_by = cmp_pin
+              if status in ("behind", "identical"):
+                  continue
+              cand_epoch = fetch_commit_time(commit, allow_stale=True, context=f"candidate {tag}")
+              if cand_epoch is None:
+                  continue
+              if mc_tuple == pin_mc and status == "diverged" and cand_epoch <= pin_epoch:
+                  continue
+              cmp_main = compare_refs(commit, "main", f"candidate {tag} against main")
+              on_main = cmp_main is not None and cmp_main[0] in ("ahead", "identical")
+              protected_branch = None
+              if not on_main:
+                  for prefix in ("dev", "nightly", "release"):
+                      branch = f"{prefix}/{mc_str}"
+                      cmp_branch = compare_refs(commit, branch, f"candidate {tag} against {branch}")
+                      if cmp_branch is not None and cmp_branch[0] in ("ahead", "identical"):
+                          protected_branch = branch
+                          break
+              on_protected_line = protected_branch is not None
+              eligible = (
+                  (mc_tuple > pin_mc and (on_main or on_protected_line or status == "ahead"))
+                  or (mc_tuple == pin_mc and status == "ahead")
+                  or (mc_tuple == pin_mc and status == "diverged" and cand_epoch > pin_epoch and (on_main or on_protected_line))
+              )
+              if not eligible:
+                  continue
+              rank = (mc_tuple, 1 if on_main else 0, cand_epoch, ahead_by, commit)
+              if best is None or rank > best[0]:
+                  reason = "main" if on_main else (protected_branch if protected_branch is not None else "ahead")
+                  best = (rank, tag, commit, status, reason)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"pin={pin}\n")
+              if best is not None:
+                  _, tag, commit, status, reason = best
+                  out.write(f"tag={tag}\n")
+                  out.write(f"commit={commit}\n")
+                  out.write(f"status={status}\n")
+                  out.write(f"reason={reason}\n")
+
+          if best is None:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write(f"No game build is eligible to advance the pin {pin[:10]} (MC {pin_mc_str}).\n")
+          PY
       # A branch is one proposal for one commit and is never replaced. A closed pull request
       # was refused and stays closed. The pull request's checks wait for a maintainer's
       # approval, as for every pull request a workflow's token opens (docs/registry-v2.md).
@@ -68,6 +320,8 @@ jobs:
           PIN: ${{ steps.build.outputs.pin }}
           TAG: ${{ steps.build.outputs.tag }}
           COMMIT: ${{ steps.build.outputs.commit }}
+          STATUS: ${{ steps.build.outputs.status }}
+          REASON: ${{ steps.build.outputs.reason }}
         run: |
           set -euo pipefail
           branch="bot-pin/$COMMIT"
@@ -88,6 +342,14 @@ jobs:
               echo "::error::Could not push $branch. If the branch exists, delete it to propose the pin again."
               exit 1
             fi
-            pulls=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -X POST -f base=main -f head="$branch" -f title="$title" -f body="The registry offers the game build \`$TAG\` at \`$COMMIT\`, ahead of the commit the registry tool's Sunrise crates are pinned at (\`$PIN\`). This moves the pin and its lockfile entries to that build, so releases made for it are read with its own package reader. Nothing else changes." --jq '[.]')
+            if [[ "$STATUS" == diverged ]]; then
+              relation="on \`$REASON\` and diverged from the commit the registry tool's Sunrise crates are pinned at (\`$PIN\`)"
+            elif [[ -n "$REASON" && "$REASON" != ahead ]]; then
+              relation="ahead of the commit the registry tool's Sunrise crates are pinned at (\`$PIN\`) on \`$REASON\`"
+            else
+              relation="ahead of the commit the registry tool's Sunrise crates are pinned at (\`$PIN\`)"
+            fi
+            body="The registry offers the game build \`$TAG\` at \`$COMMIT\`, ${relation}. This moves the pin and its lockfile entries to that build, so releases made for it are read with its own package reader. Nothing else changes."
+            pulls=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -X POST -f base=main -f head="$branch" -f title="$title" -f body="$body" --jq '[.]')
           fi
           jq -r '.[0] | "The pin at \(env.TAG) is #\(.number) (\(.state))."' <<< "$pulls" >> "$GITHUB_STEP_SUMMARY"

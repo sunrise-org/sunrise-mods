@@ -105,11 +105,135 @@ jobs:
           set -euo pipefail
           python3 -I .github/registry-v2/fit_store.py read --optional
           [[ -f registry/fit/considered.json ]] || echo '[]' > registry/fit/considered.json
-          gh api 'repos/sunrise-org/sunrise/releases?per_page=100' > "$RUNNER_TEMP/releases.json"
-          new=$(jq -r --slurpfile considered registry/fit/considered.json \
-            -f .github/registry-v2/new_releases.jq "$RUNNER_TEMP/releases.json")
-          echo "${new:-No new Sunrise release.}" >> "$GITHUB_STEP_SUMMARY"
-          echo "new=$(wc -w <<< "$new")" >> "$GITHUB_OUTPUT"
+          max_pages=10
+          page_dir="$RUNNER_TEMP/releases-pages"
+          rm -rf "$page_dir"
+          mkdir -p "$page_dir"
+          page_files=()
+          for (( page = 1; page <= max_pages; page++ )); do
+            page_file="$page_dir/page-${page}.json"
+            gh api "repos/sunrise-org/sunrise/releases?per_page=100&page=${page}" > "$page_file"
+            count=$(jq -r 'if type == "array" then length else error("expected release array") end' "$page_file")
+            page_files+=("$page_file")
+            if (( count < 100 )); then
+              break
+            fi
+            if (( page == max_pages )); then
+              echo "::warning::Reached release pagination cap (${max_pages} pages); older releases beyond page ${max_pages} were not checked."
+            fi
+          done
+          jq -s 'add // []' "${page_files[@]}" > "$RUNNER_TEMP/releases.json"
+          python3 -I - <<'PY'
+          import json
+          import os
+          import subprocess
+
+
+          def sanitize(text: object) -> str:
+              cleaned = "".join(
+                  "\\n" if ch == "\n"
+                  else "\\r" if ch == "\r"
+                  else f"\\x{ord(ch):02x}" if ord(ch) < 32 or ord(ch) == 127
+                  else f"\\u{ord(ch):04x}" if 0x80 <= ord(ch) <= 0x9F or ch in ("\u2028", "\u2029")
+                  else ch
+                  for ch in str(text)
+              )
+              return (
+                  cleaned.replace("::", "%3A%3A")
+                  .replace("##[", "%23%23%5B")
+                  .replace("`", "%60")
+                  .replace("<", "&lt;")
+                  .replace(">", "&gt;")
+                  .replace("[", "%5B")
+                  .replace("]", "%5D")
+              )
+
+
+          def fail(msg: str) -> None:
+              print(f"::error::{sanitize(msg)}", flush=True)
+              raise SystemExit(1)
+
+
+          releases_path = os.path.join(os.environ["RUNNER_TEMP"], "releases.json")
+          try:
+              with open("registry/fit/considered.json", encoding="utf-8") as fh:
+                  considered = json.load(fh)
+              with open(releases_path, encoding="utf-8") as fh:
+                  releases = json.load(fh)
+          except (OSError, json.JSONDecodeError) as exc:
+              fail(f"Could not read release inputs: {exc}")
+
+          if not isinstance(considered, list):
+              fail("considered.json: top-level JSON must be an array")
+          for idx, row in enumerate(considered):
+              if not isinstance(row, dict) or not isinstance(row.get("tag"), str) or not isinstance(row.get("target"), str):
+                  fail(f"considered.json[{idx}]: expected object with string tag and target")
+
+          if not isinstance(releases, list):
+              fail("releases.json: top-level JSON must be an array")
+          for idx, rel in enumerate(releases):
+              if not isinstance(rel, dict):
+                  fail(f"releases.json[{idx}]: entry must be an object")
+              draft = rel.get("draft")
+              assets = rel.get("assets")
+              if not isinstance(draft, bool):
+                  fail(f"releases.json[{idx}]: expected boolean draft")
+              if not isinstance(assets, list) or not all(isinstance(a, dict) and isinstance(a.get("name"), str) for a in assets):
+                  fail(f"releases.json[{idx}]: expected assets array of objects with string name")
+              if not draft and any(a["name"] == "sdk.json" for a in assets):
+                  if not isinstance(rel.get("tag_name"), str) or not isinstance(rel.get("target_commitish"), str):
+                      fail(f"releases.json[{idx}]: expected string tag_name and target_commitish")
+
+          proc = subprocess.run(
+              [
+                  "jq",
+                  "--slurpfile",
+                  "considered",
+                  "registry/fit/considered.json",
+                  "-f",
+                  ".github/registry-v2/new_releases.jq",
+                  releases_path,
+              ],
+              capture_output=True,
+              check=False,
+          )
+          if proc.returncode != 0:
+              err = (
+                  proc.stderr.decode("utf-8", errors="replace").strip()
+                  or proc.stdout.decode("utf-8", errors="replace").strip()
+              )
+              fail(f"new_releases.jq failed: {err}")
+
+          slurp = subprocess.run(
+              ["jq", "-s", "."],
+              input=proc.stdout,
+              capture_output=True,
+              check=False,
+          )
+          if slurp.returncode != 0:
+              err = (
+                  slurp.stderr.decode("utf-8", errors="replace").strip()
+                  or slurp.stdout.decode("utf-8", errors="replace").strip()
+              )
+              fail(f"jq slurp failed: {err}")
+
+          try:
+              raw_entries = json.loads(slurp.stdout.decode("utf-8"))
+          except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+              fail(f"new_releases.jq returned non-JSON output: {exc}")
+          if not isinstance(raw_entries, list) or not all(isinstance(entry, str) for entry in raw_entries):
+              fail("new_releases.jq returned non-string entry")
+          entries = [sanitize(entry) for entry in raw_entries]
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              if entries:
+                  summary.write("\n".join(entries) + "\n")
+              else:
+                  summary.write("No new Sunrise release.\n")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"new={len(entries)}\n")
+          PY
       - name: Warn that this run could not look
         if: steps.look.outcome == 'failure'
         run: echo "::warning::Could not look for new Sunrise releases; the next run looks again."

@@ -25,12 +25,15 @@ jobs:
       unsigned: ${{ steps.prepare.outputs.unsigned }}
       pages: ${{ steps.prepare.outputs.pages }}
       sha256: ${{ steps.prepare.outputs.sha256 }}
+      v3_unsigned: ${{ steps.prepare.outputs.v3_unsigned }}
+      v3_pages: ${{ steps.prepare.outputs.v3_pages }}
+      v3_sha256: ${{ steps.prepare.outputs.v3_sha256 }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
       - uses: ./.github/actions/registry-tool
-      - name: Generate and validate the v2 catalogue
+      - name: Generate and validate the v2 and v3 catalogues
         id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,25 +42,29 @@ jobs:
           bot=target/release/registry-bot
           serial=$(date -u +%s)
           if [[ ! -f registry/index-key.pub || "$GITHUB_REF" != refs/heads/main ]]; then
-            "$bot" index . --serial "$serial" --out v2-stage
-            echo 'Registry v2 was checked offline. Publication needs the public key and main.' >> "$GITHUB_STEP_SUMMARY"
+            "$bot" index . --serial "$serial" --out v2-stage --schema 2
+            "$bot" index . --serial "$serial" --out v3-stage --schema 3
+            echo 'Registry v2 and v3 were checked offline. Publication needs the public key and main.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          # Nothing is judged or downloaded here: the index is assembled from main and the
-          # verdicts the fit job has stored. A cell it has not judged yet is left out.
+          # Assemble both catalogues from main and stored fit verdicts using one shared monotonic serial.
           python3 -I .github/registry-v2/fit_store.py read
-          # Download counts are a nicety: when GitHub can't be asked, the index leaves them out.
           counts=()
           if python3 -I .github/registry-v2/downloads.py . "$RUNNER_TEMP/downloads.json"; then
             counts=(--downloads "$RUNNER_TEMP/downloads.json")
           else
-            echo '::warning::Could not read download counts; this index leaves them out.'
+            echo '::warning::Could not read download counts; these indexes leave them out.'
           fi
-          "$bot" index . --serial "$serial" --out v2-stage --generated-fit "${counts[@]}"
+          "$bot" index . --serial "$serial" --out v2-stage --schema 2 --generated-fit "${counts[@]}"
+          "$bot" index . --serial "$serial" --out v3-stage --schema 3 --generated-fit "${counts[@]}"
           tar -C v2-stage -cf "$RUNNER_TEMP/v2-pages.tar" pages
+          tar -C v3-stage -cf "$RUNNER_TEMP/v3-pages.tar" pages
           echo "sha256=$(sha256sum < v2-stage/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "unsigned=unsigned-v2-index-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
           echo "pages=v2-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "v3_sha256=$(sha256sum < v3-stage/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "v3_unsigned=unsigned-v3-index-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "v3_pages=v3-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: steps.prepare.outputs.unsigned != ''
         with:
@@ -70,10 +77,22 @@ jobs:
           name: ${{ steps.prepare.outputs.pages }}
           path: ${{ runner.temp }}/v2-pages.tar
           if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.prepare.outputs.v3_unsigned != ''
+        with:
+          name: ${{ steps.prepare.outputs.v3_unsigned }}
+          path: v3-stage/index.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.prepare.outputs.v3_pages != ''
+        with:
+          name: ${{ steps.prepare.outputs.v3_pages }}
+          path: ${{ runner.temp }}/v3-pages.tar
+          if-no-files-found: error
 
   sign:
     needs: registry_v2
-    if: github.ref == 'refs/heads/main' && needs.registry_v2.outputs.unsigned != ''
+    if: github.ref == 'refs/heads/main' && needs.registry_v2.outputs.unsigned != '' && needs.registry_v2.outputs.v3_unsigned != ''
     runs-on: ubuntu-latest
     environment: registry-signing
     permissions:
@@ -82,6 +101,7 @@ jobs:
       deployments: read
     outputs:
       signed: ${{ steps.sign.outputs.name }}
+      v3_signed: ${{ steps.sign.outputs.v3_name }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -110,32 +130,47 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: ${{ needs.registry_v2.outputs.unsigned }}
-          path: payload
-      - name: Verify the artifact hash and sign the index
+          path: payload-v2
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ needs.registry_v2.outputs.v3_unsigned }}
+          path: payload-v3
+      - name: Verify the artifact hashes and sign the indexes
         id: sign
         env:
           EXPECTED_SHA256: ${{ needs.registry_v2.outputs.sha256 }}
+          EXPECTED_V3_SHA256: ${{ needs.registry_v2.outputs.v3_sha256 }}
           REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
         run: |
           set -euo pipefail
-          [[ -f registry/index-key.pub && "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
-          printf '%s  payload/index.json\n' "$EXPECTED_SHA256" | sha256sum --check --status
+          [[ -f registry/index-key.pub && "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ && "$EXPECTED_V3_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  payload-v2/index.json\n' "$EXPECTED_SHA256" | sha256sum --check --status
+          printf '%s  payload-v3/index.json\n' "$EXPECTED_V3_SHA256" | sha256sum --check --status
           umask 077
           key=$(mktemp)
           trap 'rm -f "$key"' EXIT
           printf '%s\n' "${REGISTRY_SIGNING_KEY:?missing registry signing key}" > "$key"
           unset REGISTRY_SIGNING_KEY
-          "$RUNNER_TEMP/minisign-linux/x86_64/minisign" -S -s "$key" -m payload/index.json -t 'Sunrise mod registry v2'
+          "$RUNNER_TEMP/minisign-linux/x86_64/minisign" -S -s "$key" -m payload-v2/index.json -t 'Sunrise mod registry v2'
+          "$RUNNER_TEMP/minisign-linux/x86_64/minisign" -S -s "$key" -m payload-v3/index.json -t 'Sunrise mod registry v3'
           echo "name=signed-v2-index-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "v3_name=signed-v3-index-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ steps.sign.outputs.name }}
           path: |
-            payload/index.json
-            payload/index.json.minisig
+            payload-v2/index.json
+            payload-v2/index.json.minisig
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ steps.sign.outputs.v3_name }}
+          path: |
+            payload-v3/index.json
+            payload-v3/index.json.minisig
           if-no-files-found: error
 
-  # Authenticates the signed candidate, stages the site and runs the deploy guard on it.
+  # Authenticates the signed candidates, stages the site and runs the deploy guards on both schemas.
   stage:
     needs: [registry_v2, sign]
     if: always() && !cancelled() && github.ref == 'refs/heads/main'
@@ -149,8 +184,10 @@ jobs:
     outputs:
       attempt: ${{ github.run_attempt }}
       record: ${{ steps.guard.outputs.record }}
-      v2_failed: ${{ steps.guard.outputs.v2_failed }}
+      record_v3: ${{ steps.guard.outputs.record_v3 }}
+      pair_failed: ${{ steps.guard.outputs.pair_failed }}
       snapshot: ${{ steps.guard.outputs.snapshot }}
+      snapshot_v3: ${{ steps.guard.outputs.snapshot_v3 }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -171,49 +208,82 @@ jobs:
         continue-on-error: true
         with:
           name: ${{ needs.sign.outputs.signed }}
-          path: candidate
+          path: candidate-v2
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         id: images
         if: needs.sign.result == 'success'
         continue-on-error: true
         with:
           name: ${{ needs.registry_v2.outputs.pages }}
-      - name: Authenticate the candidate or recover the last complete v2 snapshot, and check its serial against the deployed one
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        id: signed_v3
+        if: needs.sign.result == 'success'
+        continue-on-error: true
+        with:
+          name: ${{ needs.sign.outputs.v3_signed }}
+          path: candidate-v3
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        id: images_v3
+        if: needs.sign.result == 'success'
+        continue-on-error: true
+        with:
+          name: ${{ needs.registry_v2.outputs.v3_pages }}
+      - name: Authenticate the v2 and v3 candidates or recover snapshots, and check serials
         id: guard
         env:
           GH_TOKEN: ${{ github.token }}
           PREPARE: ${{ needs.registry_v2.result }}
           SIGNED: ${{ steps.signed.outcome }}
           IMAGES: ${{ steps.images.outcome }}
+          SIGNED_V3: ${{ steps.signed_v3.outcome }}
+          IMAGES_V3: ${{ steps.images_v3.outcome }}
         run: |
           set -euo pipefail
           mkdir site
+          failed=false
           if [[ ! -f registry/index-key.pub ]]; then
             if [[ "$PREPARE" != success ]]; then
-              echo 'v2_failed=true' >> "$GITHUB_OUTPUT"
+              failed=true
             fi
           else
             verifier="$RUNNER_TEMP/index-verifier/release/registry-bot"
-            args=()
+            pair_out="$RUNNER_TEMP/pair.out"
+            : > "$pair_out"
+            v2_cand=candidate-v2
             if [[ "$SIGNED" != success || "$IMAGES" != success ]]; then
-              args=(--candidate unavailable-v2-candidate)
+              v2_cand=unavailable-v2-candidate
             fi
-            if ! python3 -I .github/registry-v2/live.py --bot "$verifier" --assemble site "${args[@]}"; then
-              echo 'NO_AUTHENTICATED_V2_SNAPSHOT: preserving the existing Pages site without deploying.' >> "$GITHUB_STEP_SUMMARY"
+            v3_cand=candidate-v3
+            if [[ "$SIGNED_V3" != success || "$IMAGES_V3" != success ]]; then
+              v3_cand=unavailable-v3-candidate
+            fi
+            if ! GITHUB_OUTPUT="$pair_out" python3 -I .github/registry-v2/live.py --bot "$verifier" \
+              --assemble-pair site \
+              --candidate-v2 "$v2_cand" --pages-v2 v2-pages.tar \
+              --candidate-v3 "$v3_cand" --pages-v3 v3-pages.tar; then
+              echo 'NO_AUTHENTICATED_PAIR: preserving the existing Pages site without deploying.' >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
             echo "snapshot=v2-snapshot-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
-            args=()
-            if grep -qx 'carried=true' "$GITHUB_OUTPUT"; then
-              args=(--carried)
-              echo 'v2_failed=true' >> "$GITHUB_OUTPUT"
-              echo 'The new catalogue failed. Deploying the previous authenticated snapshot again.' >> "$GITHUB_STEP_SUMMARY"
+            echo "snapshot_v3=v3-snapshot-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+            pair_guard_args=()
+            if grep -qx 'carried=true' "$pair_out"; then
+              pair_guard_args=(--carried)
+              failed=true
+              echo 'The new v2/v3 catalogue pair failed. Deploying the previous authenticated v2/v3 pair again.' >> "$GITHUB_STEP_SUMMARY"
             fi
-            python3 -I .github/registry-v2/live.py --bot "$verifier" --guard-deploy site/v2 "${args[@]}"
+            GITHUB_OUTPUT="$pair_out" python3 -I .github/registry-v2/live.py --bot "$verifier" \
+              --guard-deploy-pair site "${pair_guard_args[@]}"
+            v2_record=$(grep '^record=' "$pair_out" | tail -n 1 | cut -d= -f2-)
+            v3_record=$(grep '^record_v3=' "$pair_out" | tail -n 1 | cut -d= -f2-)
+            [[ -n "$v2_record" && -n "$v3_record" ]]
+            echo "record=$v2_record" >> "$GITHUB_OUTPUT"
+            echo "record_v3=$v3_record" >> "$GITHUB_OUTPUT"
           fi
-          # A merge while this run works does not stop it: the run publishes its own commit and the
-          # queued run for the newer commit publishes after it. Checked once, last, because the
-          # verification spans network requests: a commit that left main in the meantime is not deployed.
+          if [[ "$failed" == true ]]; then
+            echo 'pair_failed=true' >> "$GITHUB_OUTPUT"
+          fi
+          # Checked last after network verification so a commit that left main is never deployed.
           python3 -I .github/registry-v2/live.py --publishable "$GITHUB_SHA"
       # Launchers read Sunrise's release list from here when GitHub's API is rate-limiting their
       # network. This workflow is the site's only writer, so the copy is made here: on every
@@ -230,12 +300,18 @@ jobs:
         with:
           name: github-pages-${{ github.run_attempt }}
           path: site
-      # The next publish's guard and this run's confirm-live read the snapshot.
+      # The next publish's guard and this run's confirm-live read both snapshots.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: steps.guard.outputs.snapshot != ''
         with:
           name: ${{ steps.guard.outputs.snapshot }}
           path: site/v2/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.guard.outputs.snapshot_v3 != ''
+        with:
+          name: ${{ steps.guard.outputs.snapshot_v3 }}
+          path: site/v3/
           if-no-files-found: error
 
   # deploy-pages does not see an artifact uploaded by its own job, so the deployment is a job of
@@ -269,7 +345,7 @@ jobs:
   # so they never see a mixed pair; this makes a site that did not take the deployment a red run.
   confirm-live:
     needs: [stage, deploy]
-    if: always() && !cancelled() && needs.deploy.result == 'success' && needs.stage.outputs.snapshot != ''
+    if: always() && !cancelled() && needs.deploy.result == 'success' && (needs.stage.outputs.snapshot != '' || needs.stage.outputs.snapshot_v3 != '')
     runs-on: ubuntu-latest
     permissions:
       attestations: read
@@ -289,39 +365,100 @@ jobs:
         with:
           name: registry-verifier
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        id: download_v2
+        if: needs.stage.outputs.snapshot != ''
+        continue-on-error: true
         with:
           name: ${{ needs.stage.outputs.snapshot }}
-          path: deployed
-      - name: Wait until the site serves the deployed signed index
+          path: deployed-v2
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        id: download_v3
+        if: always() && !cancelled() && needs.stage.outputs.snapshot_v3 != ''
+        continue-on-error: true
+        with:
+          name: ${{ needs.stage.outputs.snapshot_v3 }}
+          path: deployed-v3
+      - name: Wait until the site serves the deployed signed indexes
+        if: always() && !cancelled()
+        env:
+          SNAPSHOT_V2: ${{ needs.stage.outputs.snapshot }}
+          SNAPSHOT_V3: ${{ needs.stage.outputs.snapshot_v3 }}
+          DL_V2: ${{ steps.download_v2.outcome }}
+          DL_V3: ${{ steps.download_v3.outcome }}
         run: |
           set -euo pipefail
-          python3 -I .github/registry-v2/live.py --bot "$RUNNER_TEMP/index-verifier/release/registry-bot" \
-            --confirm-live deployed
+          verifier="$RUNNER_TEMP/index-verifier/release/registry-bot"
+          rc_v2=0
+          rc_v3=0
+          if [[ -n "$SNAPSHOT_V2" ]]; then
+            if [[ "$DL_V2" == success ]]; then
+              python3 -I .github/registry-v2/live.py --schema 2 --bot "$verifier" --confirm-live deployed-v2 || rc_v2=$?
+              if (( rc_v2 != 0 )); then
+                echo "::error::Live confirmation failed for registry v2 (exit $rc_v2)."
+              fi
+            else
+              rc_v2=1
+              echo "::error::Failed to download v2 snapshot artifact (outcome: ${DL_V2:-unknown})."
+            fi
+          fi
+          if [[ -n "$SNAPSHOT_V3" ]]; then
+            if [[ "$DL_V3" == success ]]; then
+              python3 -I .github/registry-v2/live.py --schema 3 --bot "$verifier" --confirm-live deployed-v3 || rc_v3=$?
+              if (( rc_v3 != 0 )); then
+                echo "::error::Live confirmation failed for registry v3 (exit $rc_v3)."
+              fi
+            else
+              rc_v3=1
+              echo "::error::Failed to download v3 snapshot artifact (outcome: ${DL_V3:-unknown})."
+            fi
+          fi
+          if (( rc_v2 != 0 || rc_v3 != 0 )); then
+            exit 1
+          fi
 
-  # The next deploy's guard reads this when the bulk snapshot artifact cannot be fetched.
+  # The next deploy's guard reads these when the bulk snapshot artifacts cannot be fetched.
   record-deployment:
     needs: [stage, deploy]
-    if: always() && !cancelled() && needs.deploy.result == 'success' && needs.stage.outputs.record != ''
+    if: always() && !cancelled() && needs.deploy.result == 'success' && (needs.stage.outputs.record != '' || needs.stage.outputs.record_v3 != '')
     runs-on: ubuntu-latest
     permissions:
       statuses: write
     steps:
-      - name: Record the deployed serial and index digest on the commit
+      - name: Record the deployed serials and index digests on the commit
         env:
           GH_TOKEN: ${{ github.token }}
           RECORD: ${{ needs.stage.outputs.record }}
+          RECORD_V3: ${{ needs.stage.outputs.record_v3 }}
           DEPLOY_ATTEMPT: ${{ needs.stage.outputs.attempt }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -X POST -f state=success \
-            -f context=registry-v2/deployed -f description="$RECORD" \
-            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$DEPLOY_ATTEMPT"
+          set -euo pipefail
+          target="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$DEPLOY_ATTEMPT"
+          rc_v2=0
+          rc_v3=0
+          if [[ -n "$RECORD" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -X POST -f state=success \
+              -f context=registry-v2/deployed -f description="$RECORD" -f target_url="$target" || rc_v2=$?
+          fi
+          if [[ -n "$RECORD_V3" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -X POST -f state=success \
+              -f context=registry-v3/deployed -f description="$RECORD_V3" -f target_url="$target" || rc_v3=$?
+          fi
+          if (( rc_v2 != 0 )); then
+            echo "::error::Failed to post registry-v2/deployed commit status (exit $rc_v2)."
+          fi
+          if (( rc_v3 != 0 )); then
+            echo "::error::Failed to post registry-v3/deployed commit status (exit $rc_v3)."
+          fi
+          if (( rc_v2 != 0 || rc_v3 != 0 )); then
+            exit 1
+          fi
 
-  report-v2-failure:
+  report-pair-failure:
     needs: [stage, deploy]
-    if: always() && !cancelled() && needs.deploy.result == 'success' && needs.stage.outputs.v2_failed == 'true'
+    if: always() && !cancelled() && needs.deploy.result == 'success' && needs.stage.outputs.pair_failed == 'true'
     runs-on: ubuntu-latest
     permissions: {}
     steps:
       - run: |
-          echo 'The previous snapshot was deployed again: the new index did not publish.'
+          echo 'The previous authenticated v2/v3 pair was deployed again: the new v2/v3 catalogue pair did not publish.'
           exit 1
