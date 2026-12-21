@@ -5,7 +5,8 @@
     "outcome": {
       "offered": {
         "id": "dev-2026-11-26-ba1f24e",
-        "commit": "ba1f24e4ad41246b558230aa665539dc768b1287"
+        "commit": "ba1f24e4ad41246b558230aa665539dc768b1287",
+        "game": "26.3"
       }
     }
   },
@@ -15,7 +16,8 @@
     "outcome": {
       "offered": {
         "id": "dev-2026-12-02-814d486",
-        "commit": "814d486a73389a36d02a4e5b1e04e43edd13a439"
+        "commit": "814d486a73389a36d02a4e5b1e04e43edd13a439",
+        "game": "26.3"
       }
     }
   },
@@ -25,7 +27,8 @@
     "outcome": {
       "offered": {
         "id": "nightly-2026-11-20-9425651",
-        "commit": "94256510f74e6843754e0a93fd9e4da7e45b1056"
+        "commit": "94256510f74e6843754e0a93fd9e4da7e45b1056",
+        "game": "26.3"
       }
     }
   },
@@ -35,7 +38,8 @@
     "outcome": {
       "offered": {
         "id": "nightly-2026-11-16-234db8d",
-        "commit": "234db8df6210165318b2b604dea50275357bfaeb"
+        "commit": "234db8df6210165318b2b604dea50275357bfaeb",
+        "game": "26.3"
       }
     }
   },
@@ -45,7 +49,8 @@
     "outcome": {
       "offered": {
         "id": "nightly-2026-11-17-2d81263",
-        "commit": "2d8126336e579777eabf9b2fd8b3d476236a04f2"
+        "commit": "2d8126336e579777eabf9b2fd8b3d476236a04f2",
+        "game": "26.3"
       }
     }
   },
@@ -55,7 +60,8 @@
     "outcome": {
       "offered": {
         "id": "nightly-2026-11-19-520fc48",
-        "commit": "520fc4882de3abb8ecd8b98293f4d7263bc88181"
+        "commit": "520fc4882de3abb8ecd8b98293f4d7263bc88181",
+        "game": "26.3"
       }
     }
   },
