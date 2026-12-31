@@ -1,0 +1,20 @@
+version = "5.0.1"
+kind = "native-mod"
+tag = "v5.0.1"
+published = "2026-12-05T12:32:53Z"
+sunrise = "dev-2026-12-02-814d486"
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml@refs/tags/release-v1"
+repository = 1474529560
+dependencies = []
+
+[file]
+url = "https://github.com/Xmilon/sunrise-geckolib/releases/download/v5.0.1/geckolib-5.0.1.smod"
+size = 94054
+sha256 = "8976d1bc7e4e1e27be27e6495066cff9de3e9914ca82a7bb9bc38d746b1f1a6a"
+attestation = "https://github.com/Xmilon/sunrise-geckolib/releases/download/v5.0.1/geckolib-5.0.1.smod.sigstore.json"
+
+[page]
+url = "https://github.com/Xmilon/sunrise-geckolib/releases/download/v5.0.1/geckolib-5.0.1.page.tar"
+size = 245760
+sha256 = "4af8c82de351e69c37466807646c5b24bf2ebe23a5ce9b91de8547819f578f20"
+attestation = "https://github.com/Xmilon/sunrise-geckolib/releases/download/v5.0.1/geckolib-5.0.1.page.tar.sigstore.json"

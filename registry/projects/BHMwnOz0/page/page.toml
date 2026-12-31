@@ -1,0 +1,20 @@
+name = "GeckoLib"
+summary = "Bedrock geo models, animations and controllers for entities, blocks, items and armour"
+description = "GeckoLib is an animation engine for mod authors. It loads Bedrock geometry and animation JSON from resource packs and plays them with Molang, keyframes, 30+ easings, sound, particle and event keyframes and animation controllers, drawing them on entities, block entities, items and armour. It does nothing until another mod uses it."
+authors = [
+    "Tslat",
+    "Zigy",
+    "Witixin",
+    "Gecko",
+    "The Sunrise contributors",
+    "Xmilon",
+]
+license = "MIT"
+homepage = "https://github.com/Xmilon/sunrise-geckolib"
+issues = "https://github.com/Xmilon/sunrise-geckolib/issues"
+icon = "icon.png"
+categories = ["library"]
+
+[[screenshots]]
+path = "model.png"
+caption = "An original test model (hand-written geometry, animation and texture), drawn and animated by GeckoLib on a zombie in a small test mod"
