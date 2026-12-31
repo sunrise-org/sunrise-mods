@@ -1,0 +1,9 @@
+id = "4GCfPhbE"
+slug = "rim"
+mod = "rim"
+kind = "native-mod"
+owners = ["BRONX-BR01"]
+repository = 1490518905
+path = "."
+workflow = "sunrise-org/sunrise-mods/.github/workflows/release.yml"
+registered = "2026-12-15"
